@@ -57,7 +57,7 @@
 		"zone.js": "~0.15.0"
 	},
 	"devDependencies": {
-		"@angular-devkit/build-angular": "^21.2.31",
+		"@angular/build": "^21.2.31",
 		"@angular/cli": "^21.2.27",
 		"@angular/compiler-cli": "^21.2.27",
 		"@commitlint/cli": "^17.0.3",

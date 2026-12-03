@@ -3,8 +3,8 @@
 ///
 
 import { Component, OnInit, OnDestroy, AfterViewInit, Input } from '@angular/core';
-import * as MapboxDraw from '@mapbox/mapbox-gl-draw';
-import * as StaticMode from '@mapbox/mapbox-gl-draw-static-mode';
+import MapboxDraw from '@mapbox/mapbox-gl-draw';
+import StaticMode from '@mapbox/mapbox-gl-draw-static-mode';
 import { Observable } from 'rxjs';
 
 
