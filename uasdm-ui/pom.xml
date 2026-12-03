@@ -35,8 +35,8 @@
                         <goal>install-node-and-npm</goal>
                     </goals>
                     <configuration>
-                        <nodeVersion>v22.21.1</nodeVersion>
-                        <npmVersion>10.9.4</npmVersion>
+                        <nodeVersion>v22.23.3</nodeVersion>
+                        <npmVersion>10.9.9</npmVersion>
                     </configuration>
                 </execution>
 
