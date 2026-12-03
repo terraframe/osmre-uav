@@ -76,7 +76,7 @@
           },
           "defaultConfiguration": "development",
           "options": {
-            "buildTarget": "your-application-name:build",
+            "buildTarget": "uasdm:build",
             "ssl": true,
             "proxyConfig": "src/proxy.conf.js"
           }
