@@ -10,7 +10,7 @@ import { PageResult } from '@shared/model/page';
 import { Subject } from 'rxjs';
 import { GenericTableColumn, GenericTableConfig, TableEvent } from '@shared/model/generic-table';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
-import { NgFor, NgClass, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { SelectModule } from 'primeng/select';
 import { RouterLink } from '@angular/router';
 @Component({
@@ -18,7 +18,7 @@ import { RouterLink } from '@angular/router';
     selector: 'generic-table',
     templateUrl: './generic-table.component.html',
     styleUrls: ['./generic-table.css'],
-    imports: [TableModule, PrimeTemplate, NgFor, NgClass, NgIf, NgSwitch, NgSwitchCase, SelectModule, RouterLink, NgSwitchDefault]
+    imports: [TableModule, PrimeTemplate, NgClass, SelectModule, RouterLink]
 })
 export class GenericTableComponent implements OnInit, OnDestroy {
     page: PageResult<Object> = {

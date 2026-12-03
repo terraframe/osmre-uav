@@ -13,82 +13,115 @@
 
 		<ng-template pTemplate="header" let-columns>
 			<tr>
-				<th *ngFor="let col of columns" [pSortableColumn]="col.field"
-					[pSortableColumnDisabled]="!col.sortable || col.type === 'STRING-ARRAY' || col.field === 'product'"
-					[ngClass]="{'actions-col' : col.type === 'ACTIONS', 'map-service-col' : col.type === 'STRING-ARRAY'}"
-					pResizableColumn [style]="{'min-width':'200px'}">
-					{{col.header}}
-					<p-sortIcon *ngIf="col.sortable" [field]="col.field" ariaLabel="Activate to sort"
-						style="float:right;" ariaLabelDesc="Activate to sort in descending order"
-						ariaLabelAsc="Activate to sort in ascending order">
-					</p-sortIcon>
-				</th>
+				@for (col of columns; track col) {
+					<th [pSortableColumn]="col.field"
+						[pSortableColumnDisabled]="!col.sortable || col.type === 'STRING-ARRAY' || col.field === 'product'"
+						[ngClass]="{'actions-col' : col.type === 'ACTIONS', 'map-service-col' : col.type === 'STRING-ARRAY'}"
+						pResizableColumn [style]="{'min-width':'200px'}">
+						{{col.header}}
+						@if (col.sortable) {
+							<p-sortIcon [field]="col.field" ariaLabel="Activate to sort"
+								style="float:right;" ariaLabelDesc="Activate to sort in descending order"
+								ariaLabelAsc="Activate to sort in ascending order">
+							</p-sortIcon>
+						}
+					</th>
+				}
 			</tr>
 			<tr>
-				<th *ngFor="let col of columns" [ngSwitch]="col.type" [style]="{'min-width':'200px'}">
-					<ng-container *ngIf="col.filter !== false">
-						<input *ngSwitchCase="'URL'" pInputText type="text" placeholder="Filter by URL..."
-							(input)="handleInput(dt, $event.target, col, 'contains')">
-						<input *ngSwitchCase="'LOCALIZED'" pInputText type="text" placeholder="Filter by text..."
-							(input)="handleInput(dt, $event.target, col, 'contains')">
-						<input *ngSwitchCase="'TEXT'" pInputText type="text" placeholder="Filter by text..."
-							(input)="handleInput(dt, $event.target, col, 'contains')">
-						<input *ngSwitchCase="'NUMBER'" pInputText type="number" placeholder="Filter by number..."
-							(input)="handleInput(dt, $event.target, col, 'equals')">
-						<p-select *ngSwitchCase="'BOOLEAN'" appendTo="body" [options]="booleanOptions"
-							placeholder="Filter by category..."
-							(onChange)="handleInput(dt, $event, col, 'equals')" optionLabel="label"
-							optionValue="value" [virtualScroll]="true"></p-select>
-					</ng-container>
-				</th>
+				@for (col of columns; track col) {
+					<th [style]="{'min-width':'200px'}">
+						@if (col.filter !== false) {
+							@switch (col.type) {
+								@case ('URL') {
+									<input pInputText type="text" placeholder="Filter by URL..."
+										(input)="handleInput(dt, $event.target, col, 'contains')">
+								}
+								@case ('LOCALIZED') {
+									<input pInputText type="text" placeholder="Filter by text..."
+										(input)="handleInput(dt, $event.target, col, 'contains')">
+								}
+								@case ('TEXT') {
+									<input pInputText type="text" placeholder="Filter by text..."
+										(input)="handleInput(dt, $event.target, col, 'contains')">
+								}
+								@case ('NUMBER') {
+									<input pInputText type="number" placeholder="Filter by number..."
+										(input)="handleInput(dt, $event.target, col, 'equals')">
+								}
+								@case ('BOOLEAN') {
+									<p-select appendTo="body" [options]="booleanOptions"
+										placeholder="Filter by category..."
+										(onChange)="handleInput(dt, $event, col, 'equals')" optionLabel="label"
+										optionValue="value" [virtualScroll]="true"></p-select>
+								}
+							}
+						}
+					</th>
+				}
 			</tr>
 		</ng-template>
 
 		<ng-template pTemplate="body" let-rowData let-columns="columns">
 			<tr>
-				<td *ngFor="let col of columns" [ngSwitch]="getColumnType(rowData, col)" class="ui-resizable-column"
-					[ngClass]="{'actions-col' : col.type === 'ACTIONS', 'map-service-col' : col.type === 'STRING-ARRAY'}"
-					[style]="col.type === 'ACTIONS' ? 'width: 100px; text-align: center;' : ''"
-					[style]="{'min-width':'200px'}">
-					<ng-container *ngSwitchCase="'URL'">
-						<a [routerLink]="['/' + col.baseUrl + '/' + rowData[col.urlField]]">
-							{{rowData[col.field]}}
-						</a>
-					</ng-container>
-					<ng-container *ngSwitchCase="'ACTIONS'">
-						<a *ngIf="config.view" class="fa fa-eye ico-edit" (click)="onClick('view', rowData, col)"
-							[title]="'View ' + config.label"></a>
-						<a *ngIf="config.edit" class="fa fa-pencil-alt ico-edit" (click)="onClick('edit', rowData, col)"
-							[title]="'Edit ' + config.label"></a>
-						<a *ngIf="config.remove" class="fa fa-trash-alt ico-remove"
-							(click)="onClick('remove', rowData, col)" [title]="'Remove ' + config.label"></a>
-					</ng-container>
-					<ng-container *ngSwitchCase="'CONSTANT'">
-						<a *ngIf="rowData[col.field] != null" (click)="onClick('custom', rowData, col)">
-							{{col.text}}
-						</a>
-					</ng-container>
-					<ng-container *ngSwitchCase="'STRING-ARRAY'">
-						<ul>
-							<li *ngFor="let service of rowData[col.field]; let i = index">
-								{{service}}
-								<span *ngIf="i < rowData[col.field].length-1">
-									<br>
-									<br>
-								</span>
-							</li>
-						</ul>
-					</ng-container>
-					<ng-container *ngSwitchCase="'NONE'">
-					</ng-container>
-					<ng-container *ngSwitchCase="'LOCALIZED'">
-						{{rowData[col.field].localizedValue}}
-					</ng-container>
-
-					<ng-container *ngSwitchDefault>
-						{{rowData[col.field]}}
-					</ng-container>
-				</td>
+				@for (col of columns; track col) {
+					<td class="ui-resizable-column"
+						[ngClass]="{'actions-col' : col.type === 'ACTIONS', 'map-service-col' : col.type === 'STRING-ARRAY'}"
+						[style]="col.type === 'ACTIONS' ? 'width: 100px; text-align: center;' : ''"
+						[style]="{'min-width':'200px'}">
+						@switch (getColumnType(rowData, col)) {
+							@case ('URL') {
+								<a [routerLink]="['/' + col.baseUrl + '/' + rowData[col.urlField]]">
+									{{rowData[col.field]}}
+								</a>
+							}
+							@case ('ACTIONS') {
+								@if (config.view) {
+									<a class="fa fa-eye ico-edit" (click)="onClick('view', rowData, col)"
+										[title]="'View ' + config.label"></a>
+								}
+								@if (config.edit) {
+									<a class="fa fa-pencil-alt ico-edit" (click)="onClick('edit', rowData, col)"
+										[title]="'Edit ' + config.label"></a>
+								}
+								@if (config.remove) {
+									<a class="fa fa-trash-alt ico-remove"
+										(click)="onClick('remove', rowData, col)" [title]="'Remove ' + config.label"></a>
+								}
+							}
+							@case ('CONSTANT') {
+								@if (rowData[col.field] != null) {
+									<a (click)="onClick('custom', rowData, col)">
+										{{col.text}}
+									</a>
+								}
+							}
+							@case ('STRING-ARRAY') {
+								<ul>
+									@for (service of rowData[col.field]; track $index; let i = $index) {
+										<li>
+											{{service}}
+											@if (i < rowData[col.field].length-1) {
+												<span>
+													<br>
+													<br>
+												</span>
+											}
+										</li>
+									}
+								</ul>
+							}
+							@case ('NONE') {
+							}
+							@case ('LOCALIZED') {
+								{{rowData[col.field].localizedValue}}
+							}
+							@default {
+								{{rowData[col.field]}}
+							}
+						}
+					</td>
+				}
 			</tr>
 		</ng-template>
 		<!-- 		<ng-template pTemplate="paginatorleft"> -->
@@ -99,8 +132,10 @@
 	</p-table>
 
 	<div style="width:100%;text-align:right;">
-		<button *ngIf="config.create" (click)="onClick('create', null, null)" style="margin: 10px 0 0;"
-			class="btn btn-primary">Add new {{config.label}}</button>
+		@if (config.create) {
+			<button (click)="onClick('create', null, null)" style="margin: 10px 0 0;"
+				class="btn btn-primary">Add new {{config.label}}</button>
+		}
 	</div>
 
 </div>

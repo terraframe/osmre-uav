@@ -10,7 +10,7 @@ import {
     fadeInOnEnterAnimation,
     fadeOutOnLeaveAnimation
  } from 'angular-animations';
-import { NgIf, NgFor, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 // HOW TO USE:
 // Set the component in a template:
@@ -34,7 +34,7 @@ import { NgIf, NgFor, NgClass } from '@angular/common';
         fadeOutOnLeaveAnimation()
     ],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [NgIf, NgFor, NgClass]
+    imports: [NgClass]
 })
 export class ModalStepIndicatorComponent {
 

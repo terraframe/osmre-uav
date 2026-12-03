@@ -13,7 +13,7 @@ import EnvironmentUtil from '@core/utility/environment-util';
 import { environment } from 'src/environments/environment';
 import { LngLatBounds } from 'maplibre-gl';
 import { FormsModule } from '@angular/forms';
-import { NgIf, NgFor, KeyValuePipe } from '@angular/common';
+import { KeyValuePipe } from '@angular/common';
 import { TypeaheadDirective } from 'ngx-bootstrap/typeahead';
 import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-field.component';
 import { NgxPaginationModule } from 'ngx-pagination';
@@ -29,7 +29,7 @@ const enum VIEW_MODE {
     selector: 'layer-panel',
     templateUrl: './layer-panel.component.html',
     styleUrls: [],
-    imports: [FormsModule, NgIf, TypeaheadDirective, NgFor, BooleanFieldComponent, NgxPaginationModule, KeyValuePipe, SafeHtmlPipe]
+    imports: [FormsModule, TypeaheadDirective, BooleanFieldComponent, NgxPaginationModule, KeyValuePipe, SafeHtmlPipe]
 })
 export class LayerPanelComponent implements OnInit, OnDestroy {
 
