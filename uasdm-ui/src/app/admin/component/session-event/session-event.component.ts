@@ -28,7 +28,7 @@ export class SessionEventComponent implements OnInit {
 		pageNumber: 1,
 		pageSize: 20
 	};
-	p: number = 1;
+	p = 1;
 
 	constructor(private service: SessionEventService) { }
 

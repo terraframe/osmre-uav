@@ -31,8 +31,8 @@ export class CreateImageSetModalComponent implements OnInit, OnDestroy {
     item: SiteEntity = null;
     sets: ImageSet[] = [];
 
-    useExisting: boolean = false;
-    newName: string = "";
+    useExisting = false;
+    newName = "";
     name: string = null;
     files: string[] = [];
 

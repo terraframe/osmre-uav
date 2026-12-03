@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 
 import { EventService, IEventListener } from '../../service/event.service';
 
@@ -14,8 +14,8 @@ import { EventService, IEventListener } from '../../service/event.service';
     styleUrls: [],
     imports: []
 })
-export class LoadingBarComponent implements OnInit, IEventListener {
-  showIndicator: boolean = false;
+export class LoadingBarComponent implements OnInit, IEventListener, OnDestroy {
+  showIndicator = false;
 
   constructor(private service: EventService) { }
 

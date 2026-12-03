@@ -30,18 +30,18 @@ import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-f
 })
 export class PlatformComponent implements OnInit {
     
-    isAdmin:boolean = false;
+    isAdmin = false;
     
     original: Platform;
     platform: Platform;
-    newInstance: boolean = false;
+    newInstance = false;
 
     message: string = null;
 
     manufacturers: Classification[] = [];
     types: Classification[] = [];
     sensors: { oid: string, name: string }[] = [];
-    mode: string = 'READ';
+    mode = 'READ';
 
     constructor(private service: PlatformService, private sensorService: SensorService,
         private classificationService: ClassificationService, private authService: AuthService,

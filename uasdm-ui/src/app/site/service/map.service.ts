@@ -47,9 +47,9 @@ export class MapService {
     }
 
     mbForwardGeocode(searchText: string): Promise<any> {
-        let params: HttpParams = new HttpParams();
+        const params: HttpParams = new HttpParams();
 
-        let url = "https://api.mapbox.com/geocoding/v5/mapbox.places/" + searchText + ".json?proximity=-74.70850,40.78375&access_token=" + this.configuration.getMapboxKey();
+        const url = "https://api.mapbox.com/geocoding/v5/mapbox.places/" + searchText + ".json?proximity=-74.70850,40.78375&access_token=" + this.configuration.getMapboxKey();
 
         return this.http
             .get(url, { params: params })
@@ -57,7 +57,7 @@ export class MapService {
     }
 
     tilejson(url: string): Promise<TileJson> {
-        let params: HttpParams = new HttpParams();
+        const params: HttpParams = new HttpParams();
 
         return this.http
             .get<TileJson>(url)

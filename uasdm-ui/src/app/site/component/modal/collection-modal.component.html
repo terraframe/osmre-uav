@@ -289,7 +289,7 @@
                   [replaceName]="'geo.txt'" [label]="'Reupload'">
                 </artifact-upload>
                 -->
-                @if (item.name == 'geo.txt') {
+                @if (item.name === 'geo.txt') {
                   <button type="button" class="btn btn-primary" (click)="handleUpload()"
                     style="margin: 5px 0;">
                     Reupload

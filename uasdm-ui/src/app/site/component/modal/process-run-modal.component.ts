@@ -4,7 +4,7 @@
 
 
 import { BrowserModule } from '@angular/platform-browser';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 import { ErrorHandler } from '@shared/component';
@@ -25,8 +25,8 @@ import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-f
     styleUrls: [],
     imports: [FormsModule, BooleanFieldComponent]
 })
-export class ProcessRunModalComponent implements OnInit, OnDestroy {
-	message: string = "";
+export class ProcessRunModalComponent implements OnInit, OnDestroy, AfterViewInit {
+	message = "";
 
 	configuration: ProcessConfig = null;
 

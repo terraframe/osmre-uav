@@ -57,9 +57,7 @@ export class StacItem {
     asset?: string;
     enabled?: boolean;
     links: StacLink[];
-    assets: {
-        [key: string]: StacAsset
-    }
+    assets: Record<string, StacAsset>
     thumbnail?: string;
 }
 
@@ -94,7 +92,7 @@ export enum LayerColor {
 export class ToggleableLayer {
     id: string;
     type: ToggleableLayerType;
-    layerName: string = "";
+    layerName = "";
     active?: boolean;
     item?: any
     asset?: MapAsset;
@@ -105,9 +103,9 @@ export class StacLayer {
     id: string;
     layerName: string;
     active: boolean;
-    startDate: string = "";
+    startDate = "";
 
-    endDate: string = "";
+    endDate = "";
 
     /*
      * Criteria

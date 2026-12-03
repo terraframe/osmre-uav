@@ -44,7 +44,7 @@ export class ImageSetService {
 
 	remove(id: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -60,7 +60,7 @@ export class ImageSetService {
 
 	removeImage(id: string, imageId: string): Promise<ImageSet> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -76,7 +76,7 @@ export class ImageSetService {
 
 	togglePublish(id: string): Promise<ImageSet> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -92,7 +92,7 @@ export class ImageSetService {
 
 	toggleLock(id: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -108,7 +108,7 @@ export class ImageSetService {
 
 	create(id: string, isNew: boolean, name: string, documentId: string): Promise<ImageSet> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 

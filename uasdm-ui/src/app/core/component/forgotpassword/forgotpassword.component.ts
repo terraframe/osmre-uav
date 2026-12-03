@@ -23,7 +23,7 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
 })
 export class ForgotPasswordComponent implements OnInit {
 	username: string;
-	emailIsSent: boolean = false;
+	emailIsSent = false;
 	message: string = null;
 
 	constructor(private service: ForgotPasswordService, private router: Router) { }

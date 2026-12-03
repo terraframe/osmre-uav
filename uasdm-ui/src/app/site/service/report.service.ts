@@ -20,7 +20,7 @@ export class ReportService implements GenericTableService {
 
     constructor(private http: HttpClient, private noErrorHttpClient: HttpBackendClient, private eventService: EventService) { }
 
-    page(criteria: Object): Promise<PageResult<Report>> {
+    page(criteria: object): Promise<PageResult<Report>> {
         let params: HttpParams = new HttpParams();
         params = params.set('criteria', JSON.stringify(criteria));
 

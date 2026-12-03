@@ -40,7 +40,7 @@ export class DateService {
   
   getDateString(date:Date): string {
     if(date instanceof Date){
-      let year = date.getFullYear();
+      const year = date.getFullYear();
       let month:number|string = date.getMonth()+1;
       let dt:number|string = date.getDate();
       

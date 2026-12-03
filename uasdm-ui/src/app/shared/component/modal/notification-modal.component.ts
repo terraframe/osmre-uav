@@ -19,13 +19,13 @@ export class NotificationModalComponent implements OnInit, OnDestroy {
     /*
      * Message
      */
-    @Input() message: string = '';
+    @Input() message = '';
     
-    @Input() messageTitle: string = '';
+    @Input() messageTitle = '';
 
     @Input() data: any;
 
-    @Input() submitText: string = 'Submit';
+    @Input() submitText = 'Submit';
 
     @Input() type: ModalTypes = ModalTypes.warning;
 

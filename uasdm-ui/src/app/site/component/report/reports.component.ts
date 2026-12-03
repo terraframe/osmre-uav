@@ -26,12 +26,12 @@ import { GenericTableComponent } from '@shared/component/generic-table/generic-t
 })
 export class ReportsComponent implements OnInit {
     message: string = null;
-    admin: boolean = false;
+    admin = false;
 
     config: GenericTableConfig;
     cols: GenericTableColumn[] = [
         {
-            header: 'Collection', field: 'collectionName', baseUrl: 'site/viewer/entity', urlField: 'collection', type: 'URL', sortable: true, columnType: (row: Object) => {
+            header: 'Collection', field: 'collectionName', baseUrl: 'site/viewer/entity', urlField: 'collection', type: 'URL', sortable: true, columnType: (row: object) => {
                 if (!row['exists']) {
                     return 'TEXT';
                 }

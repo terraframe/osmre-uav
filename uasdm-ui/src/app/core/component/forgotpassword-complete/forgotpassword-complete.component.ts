@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { ForgotPasswordService } from '../../service/forgotpassword.service';
@@ -20,10 +20,10 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
     styleUrls: ['./forgotpassword-complete.component.css'],
     imports: [FormsModule, MustMatchDirective, LocalizeComponent, PasswordValidatorDirective, PasswordStrengthBarComponent, LocalizePipe]
 })
-export class ForgotPasswordCompleteComponent implements OnInit {
+export class ForgotPasswordCompleteComponent implements OnInit, OnDestroy {
 	newPassword: string;
 	token: string;
-	passwordIsReset: boolean = false;
+	passwordIsReset = false;
 	private sub: any;
 
 	constructor(

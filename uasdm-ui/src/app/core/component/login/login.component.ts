@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { BsModalRef } from 'ngx-bootstrap/modal';
@@ -27,10 +27,10 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
     styleUrls: ['./login.component.css'],
     imports: [LoginHeaderComponent, FormsModule, RouterLink, LocalizeComponent, LocalizePipe]
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   context: string;
-  username: string = '';
-  password: string = '';
+  username = '';
+  password = '';
 
   private bsModalRef: BsModalRef;
 
@@ -52,8 +52,8 @@ export class LoginComponent {
       if (params['errorMsg'] != null) {
         this.bsModalRef = this.modalService.show(ErrorModalComponent, { backdrop: true, class: 'modal-xl' });
 
-        let encodedError = params['errorMsg'];
-        let decodedError = encodedError.replaceAll("+", " ");
+        const encodedError = params['errorMsg'];
+        const decodedError = encodedError.replaceAll("+", " ");
 
         this.bsModalRef.content.message = decodedError;
       }

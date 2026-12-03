@@ -22,14 +22,14 @@ export class OrganizationSyncService implements GenericTableService {
     constructor(private http: HttpClient, private noErrorHttpClient: HttpBackendClient, private eventService: EventService) { }
 
     getAll(): Promise<OrganizationSync[]> {
-        let params: HttpParams = new HttpParams();
+        const params: HttpParams = new HttpParams();
 
         return this.http
             .get<OrganizationSync[]>(environment.apiUrl + '/api/organization-synchronization/get-all', { params: params })
             .toPromise();
     }
 
-    page(criteria: Object): Promise<PageResult<OrganizationSync>> {
+    page(criteria: object): Promise<PageResult<OrganizationSync>> {
         let params: HttpParams = new HttpParams();
         params = params.set('criteria', JSON.stringify(criteria));
 
@@ -55,7 +55,7 @@ export class OrganizationSyncService implements GenericTableService {
 
     newInstance(): Promise<OrganizationSync> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -71,7 +71,7 @@ export class OrganizationSyncService implements GenericTableService {
 
     remove(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -87,7 +87,7 @@ export class OrganizationSyncService implements GenericTableService {
 
     execute(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -105,7 +105,7 @@ export class OrganizationSyncService implements GenericTableService {
 
     apply(sync: OrganizationSync): Promise<OrganizationSync> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 

@@ -35,7 +35,7 @@
                   }</li>
                 }
                 <li style="word-break: break-all;">Message: <b>{{task.message}}</b></li>
-                @if (taskCategory == 'Upload') {
+                @if (taskCategory === 'Upload') {
                   <li>Sensor: <b>{{task.sensorName}}</b></li>
                 }
               </ul>
@@ -63,7 +63,7 @@
                 <li>Message: <b>{{task.message}}</b></li>
                 <li>Created on: <b>{{task.createDate | idmdate}}</b></li>
                 <li>Last update: <b>{{task.lastUpdateDate | idmdate}}</b></li>
-                @if (taskCategory == 'Upload') {
+                @if (taskCategory === 'Upload') {
                   <li>Sensor: <b>{{task.sensorName}}</b></li>
                 }
               </ul>

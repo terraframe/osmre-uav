@@ -21,7 +21,7 @@ export class EventService {
     }
 
     public deregisterListener( listener: IEventListener ): boolean {
-        let indexOfItem = this.listeners.indexOf( listener );
+        const indexOfItem = this.listeners.indexOf( listener );
 
         if ( indexOfItem === -1 ) {
             return false;

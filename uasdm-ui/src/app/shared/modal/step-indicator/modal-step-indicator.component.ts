@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, Input, ChangeDetectionStrategy, SimpleChanges } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy, SimpleChanges, OnInit, OnChanges, OnDestroy } from '@angular/core';
 
 import { Step, StepConfig } from './modal-step-indicator';
 
@@ -29,7 +29,7 @@ import { NgClass } from '@angular/common';
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [NgClass]
 })
-export class ModalStepIndicatorComponent {
+export class ModalStepIndicatorComponent implements OnInit, OnChanges, OnDestroy {
 
     @Input() stepConfig: StepConfig
 

@@ -50,7 +50,7 @@ export class EmailComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-        let that = this;
+        const that = this;
         
 		this.service.apply(this.email).then(email => {
 			this.email = email;

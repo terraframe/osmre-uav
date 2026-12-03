@@ -32,15 +32,15 @@ export class EntityModalComponent implements OnInit {
      * parent id of the node being created
      */
 	parentId: string;
-	userName: string = "";
+	userName = "";
 
 	entity: SiteEntity;
 
 	attributes: AttributeType[];
 
-	admin: boolean = false;
+	admin = false;
 
-	newInstance: boolean = false;
+	newInstance = false;
 
 	message: string = null;
 

@@ -24,7 +24,7 @@ export class SensorService implements GenericTableService {
 
     constructor(private http: HttpClient, private noErrorHttpClient: HttpBackendClient, private eventService: EventService) { }
 
-    page(criteria: Object): Promise<PageResult<Sensor>> {
+    page(criteria: object): Promise<PageResult<Sensor>> {
         let params: HttpParams = new HttpParams();
         params = params.set('criteria', JSON.stringify(criteria));
 
@@ -33,7 +33,7 @@ export class SensorService implements GenericTableService {
     }
 
     getAll(): Promise<{ oid: string, name: string }[]> {
-        let params: HttpParams = new HttpParams();
+        const params: HttpParams = new HttpParams();
 
         this.eventService.start();
 
@@ -62,7 +62,7 @@ export class SensorService implements GenericTableService {
 
     newInstance(): Promise<Sensor> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -78,7 +78,7 @@ export class SensorService implements GenericTableService {
 
     remove(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -94,7 +94,7 @@ export class SensorService implements GenericTableService {
 
     apply(sensor: Sensor): Promise<Sensor> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 

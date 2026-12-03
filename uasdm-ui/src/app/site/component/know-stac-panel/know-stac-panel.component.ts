@@ -44,7 +44,7 @@ export class KnowStacPanelComponent implements OnInit, OnDestroy {
 	@Input() properties: StacProperty[] = null;
 
 
-	visible: boolean = false;
+	visible = false;
 
 	context: string;
 

@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-field.component';
 
-type SupportedRow = { type: string; formats: string };
+interface SupportedRow { type: string; formats: string }
 
 @Component({
 	standalone: true,
@@ -48,14 +48,14 @@ export class TusUploadModalComponent implements OnInit, OnDestroy {
 
 	progress: UploadProgress | null = null
 
-	isUploading: boolean = false
-	isSuccessful: boolean = false
+	isUploading = false
+	isSuccessful = false
 
 	validation: string = null;
 
 	message: string | null = null;
 
-	extensions: string = ".zip,.gz"
+	extensions = ".zip,.gz"
 
 	metadata: UploadMetadata | null = null;
 

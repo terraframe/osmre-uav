@@ -22,7 +22,7 @@ export class AccountService implements GenericTableService {
 
     constructor(private eventService: EventService, private http: HttpClient) { }
 
-    page(criteria: Object): Promise<PageResult<User>> {
+    page(criteria: object): Promise<PageResult<User>> {
         let params: HttpParams = new HttpParams();
         params = params.set('criteria', JSON.stringify(criteria));
 
@@ -32,7 +32,7 @@ export class AccountService implements GenericTableService {
 
     edit(oid: string): Promise<Account> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -48,7 +48,7 @@ export class AccountService implements GenericTableService {
 
     newInvite(): Promise<Account> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -64,7 +64,7 @@ export class AccountService implements GenericTableService {
 
     remove(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -80,7 +80,7 @@ export class AccountService implements GenericTableService {
 
     apply(user: User, roleIds: string[]): Promise<User> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -95,7 +95,7 @@ export class AccountService implements GenericTableService {
     }
 
     inviteUser(invite: UserInvite, roleIds: string[]): Promise<void> {
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -110,7 +110,7 @@ export class AccountService implements GenericTableService {
     }
 
     inviteComplete(user: User, token: string): Promise<void> {
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 

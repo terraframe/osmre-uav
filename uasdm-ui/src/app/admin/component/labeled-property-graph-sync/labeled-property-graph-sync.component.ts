@@ -29,15 +29,15 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class LPGSyncComponent implements OnInit, OnDestroy {
 
-    isAdmin: boolean = false;
+    isAdmin = false;
 
     original: LPGSync;
     sync: LPGSync;
-    newInstance: boolean = false;
+    newInstance = false;
 
     message: string = null;
 
-    mode: string = 'READ';
+    mode = 'READ';
 
     types: any[] = null;
     entries: LabeledPropertyGraphTypeEntry[] = null;

@@ -13,7 +13,7 @@ export class ODMRun {
 }
 
 export interface RuntimeEstimate {runtime: number, confidence: number, similarJobs: number};
-export type RuntimeDisplay = { primary: string; secondary?: string; };
+export interface RuntimeDisplay { primary: string; secondary?: string; }
 
 function formatRuntime(seconds: number): string {
     // Round to nearest minute first

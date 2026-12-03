@@ -67,14 +67,14 @@ export class SystemLogosComponent implements OnInit {
     getIcons(): void {
         this.service.getIcons().then(icons => {
 
-            var filtered = icons.filter(function (el) { return el.oid != "banner"; });
+            const filtered = icons.filter(function (el) { return el.oid != "banner"; });
             this.icons = filtered;
         });
     }
 
     edit(icon: SystemLogo): void {
 
-        let bsModalRef = this.modalService.show(SystemLogoComponent, {
+        const bsModalRef = this.modalService.show(SystemLogoComponent, {
             animated: true,
             backdrop: true, class: 'modal-xl',
             ignoreBackdropClick: true,

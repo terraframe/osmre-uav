@@ -25,13 +25,13 @@ export class PasswordStrengthBarComponent implements OnChanges {
 	private static measureStrength(pass: string) {
 		let score = 0;
 		// award every unique letter until 5 repetitions  
-		let letters = {};
+		const letters = {};
 		for (let i = 0; i < pass.length; i++) {
 			letters[pass[i]] = (letters[pass[i]] || 0) + 1;
 			score += 5.0 / letters[pass[i]];
 		}
 		// bonus points for mixing it up  
-		let variations = {
+		const variations = {
 			digits: /\d/.test(pass),
 			lower: /[a-z]/.test(pass),
 			upper: /[A-Z]/.test(pass),
@@ -39,7 +39,7 @@ export class PasswordStrengthBarComponent implements OnChanges {
 		};
 
 		let variationCount = 0;
-		for (let check in variations) {
+		for (const check in variations) {
 			variationCount += (variations[check]) ? 1 : 0;
 		}
 		score += (variationCount - 1) * 10;
@@ -63,11 +63,11 @@ export class PasswordStrengthBarComponent implements OnChanges {
 		};
 	}
 
-	ngOnChanges(changes: { [propName: string]: SimpleChange }): void {
-		var password = changes['passwordToCheck'].currentValue;
+	ngOnChanges(changes: Record<string, SimpleChange>): void {
+		const password = changes['passwordToCheck'].currentValue;
 		this.setBarColors(5, '#DDD');
 		if (password) {
-			let c = this.getColor(PasswordStrengthBarComponent.measureStrength(password));
+			const c = this.getColor(PasswordStrengthBarComponent.measureStrength(password));
 			this.setBarColors(c.idx, c.col);
 		}
 	}

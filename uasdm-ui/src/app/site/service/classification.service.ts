@@ -29,7 +29,7 @@ export class ClassificationService implements GenericTableService {
     constructor(private http: HttpClient, private noErrorHttpClient: HttpBackendClient, private eventService: EventService) {
     }
 
-    page(criteria: Object, baseUrl: string): Promise<PageResult<Classification>> {
+    page(criteria: object, baseUrl: string): Promise<PageResult<Classification>> {
 
         let params: HttpParams = new HttpParams();
         params = params.set('criteria', JSON.stringify(criteria));
@@ -39,7 +39,7 @@ export class ClassificationService implements GenericTableService {
     }
 
     getAll(baseUrl: string): Promise<Classification[]> {
-        let params: HttpParams = new HttpParams();
+        const params: HttpParams = new HttpParams();
 
         this.eventService.start();
 
@@ -67,7 +67,7 @@ export class ClassificationService implements GenericTableService {
 
     newInstance(baseUrl: string): Promise<Classification> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -83,7 +83,7 @@ export class ClassificationService implements GenericTableService {
 
     remove(baseUrl: string, oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -99,7 +99,7 @@ export class ClassificationService implements GenericTableService {
 
     apply(baseUrl: string, classification: Classification): Promise<Classification> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 

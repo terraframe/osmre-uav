@@ -20,7 +20,7 @@ export class ForgotPasswordService {
 	constructor(private http: HttpClient, private eventService: EventService) { }
 
 	submit(username: string): Promise<void> {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -35,7 +35,7 @@ export class ForgotPasswordService {
 	}
 
 	complete(newPassword: string, token: string): Promise<void> {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 

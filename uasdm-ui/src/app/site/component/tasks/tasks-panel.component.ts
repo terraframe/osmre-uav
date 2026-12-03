@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, OnDestroy } from '@angular/core';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 
@@ -25,17 +25,17 @@ import { IdmDatePipe } from '@shared/pipe/idmdate.pipe';
     styleUrls: ['./tasks-panel.css'],
     imports: [NgClass, CollapseDirective, IdmDatePipe]
 })
-export class TasksPanelComponent implements OnInit {
+export class TasksPanelComponent implements OnInit, OnDestroy {
 
 	@Input() taskGroupType: TaskGroupType;
 	@Input() groupTypeId: number;
 	@Input() taskCategory: string;
     
-	showUploads: boolean = false;
-	showProcess: boolean = false;
-	showStore: boolean = false;
-	showODMOutput: boolean = false;
-	showError: boolean = false;
+	showUploads = false;
+	showProcess = false;
+	showStore = false;
+	showODMOutput = false;
+	showError = false;
 
     /*
      * Reference to the modal current showing
@@ -57,9 +57,9 @@ export class TasksPanelComponent implements OnInit {
 	ngOnInit(): void {
 	  if (this.taskGroupType != null && this.taskGroupType.tasks != null)
 	  {
-		  for (var i = 0; i < this.taskGroupType.tasks.length; ++i)
+		  for (let i = 0; i < this.taskGroupType.tasks.length; ++i)
 		  {
-		    let task = this.taskGroupType.tasks[i];
+		    const task = this.taskGroupType.tasks[i];
 		    
 		    if (task.actions.length > 0)
 		    {
@@ -105,7 +105,7 @@ export class TasksPanelComponent implements OnInit {
 		this.bsModalRef.content.type = 'DANGER';
 		this.bsModalRef.content.submitText = 'Delete';
 
-		(<BasicConfirmModalComponent>this.bsModalRef.content).onConfirm.subscribe(task => {
+		(this.bsModalRef.content as BasicConfirmModalComponent).onConfirm.subscribe(task => {
 			this.deleteTask(task);
 		});
 
@@ -116,7 +116,7 @@ export class TasksPanelComponent implements OnInit {
 			.then(() => {
 				let pos = null;
 				for (let i = 0; i < this.taskGroupType.tasks.length; i++) {
-					let thisTask = this.taskGroupType.tasks[i];
+					const thisTask = this.taskGroupType.tasks[i];
 
 					if (thisTask.oid === task.oid) {
 						pos = i;

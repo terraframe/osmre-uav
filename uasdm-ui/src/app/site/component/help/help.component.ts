@@ -36,21 +36,21 @@ const enum VIEW_MODE {
 })
 export class HelpComponent implements OnInit {
 
-    public isBugReportCollapsed: boolean = true;
-    public isFeatureCollapsed: boolean = true;
-    public isQuestionCollapsed: boolean = true;
+    public isBugReportCollapsed = true;
+    public isFeatureCollapsed = true;
+    public isQuestionCollapsed = true;
 
-    reportEmail: string = "example@address.com";
+    reportEmail = "example@address.com";
 
     public data: HelpPageContentResponse = { markdown: "", organization: null };
     public renderedMarkdown = '';
-    public showRenderedMarkdown: boolean = true;
+    public showRenderedMarkdown = true;
 
-    public isAdmin: boolean = false;
+    public isAdmin = false;
 
-    public isEditing: boolean = false;
-    public editMarkdown: string = '';
-    public isSaving: boolean = false;
+    public isEditing = false;
+    public editMarkdown = '';
+    public isSaving = false;
 
     public defaultMarkdownTemplate = `## [Bureau Name] Help Desk
 
@@ -266,8 +266,8 @@ Add any bureau-specific policies, escalation guidance, onboarding notes, or spec
         this.fetchData(true);
     }
 
-    fetchData(andStartEdit: boolean = false) {
-        let orgCode = this.data?.organization?.code;
+    fetchData(andStartEdit = false) {
+        const orgCode = this.data?.organization?.code;
 
         this.helpService.content(orgCode).subscribe(response => {
             this.data = response;

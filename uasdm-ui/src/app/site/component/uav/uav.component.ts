@@ -27,16 +27,16 @@ import { FilterPipe } from '@shared/pipe/filter.pipe';
 })
 export class UAVComponent implements OnInit {
     
-    isAdmin:boolean = false;
+    isAdmin = false;
     
     original: UAV;
     uav: UAV;
-    newInstance: boolean = false;
+    newInstance = false;
 
     message: string = null;
 
     platforms: { oid: string, name: string }[] = [];
-    mode: string = 'READ';
+    mode = 'READ';
 
     constructor(private service: UAVService, private platformService: PlatformService, private authService: AuthService,
         private route: ActivatedRoute, private router: Router

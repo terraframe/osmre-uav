@@ -37,10 +37,10 @@ export class LocalizationService {
     }
 
     public decode(key: string): string {
-        let index = key.lastIndexOf(".");
+        const index = key.lastIndexOf(".");
 
         if (index !== -1) {
-            let temp = [key.slice(0, index), key.slice(index + 1)];
+            const temp = [key.slice(0, index), key.slice(index + 1)];
 
             return this.localize(temp[0], temp[1]);
         } else {

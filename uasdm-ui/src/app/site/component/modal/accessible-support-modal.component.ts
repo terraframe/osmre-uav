@@ -127,7 +127,7 @@ export class AccessibleSupportModalComponent implements OnInit {
     }
 
     handleDelete(item: SiteEntity): void {
-        let modalRef: BsModalRef = this.modalService.show(BasicConfirmModalComponent, {
+        const modalRef: BsModalRef = this.modalService.show(BasicConfirmModalComponent, {
             animated: true,
             backdrop: true, class: 'modal-xl',
             ignoreBackdropClick: true,

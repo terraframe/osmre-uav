@@ -38,7 +38,7 @@ export class SystemLogoService {
 
     remove(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 

@@ -24,7 +24,7 @@ export class ProgressService {
   }
   
   public deregisterListener(listener: IProgressListener): boolean {
-    let indexOfItem = this.listeners.indexOf(listener);
+    const indexOfItem = this.listeners.indexOf(listener);
 
     if (indexOfItem === -1) {
       return false;

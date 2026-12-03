@@ -30,7 +30,7 @@ export class EmailService {
 	}
 
 	apply(email: Email): Promise<Email> {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 

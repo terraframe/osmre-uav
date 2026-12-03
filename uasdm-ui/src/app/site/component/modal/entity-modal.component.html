@@ -63,7 +63,7 @@
               @if (attribute.type === 'text-area') {
                 <div>
                   <label class="form-label">{{attribute.label}}</label>
-                  @if (attribute.name == 'projectType') {
+                  @if (attribute.name === 'projectType') {
                     <select [(ngModel)]="entity[attribute.name]" [name]="attribute.name" [disabled]="attribute.readonly"
                       [required]="attribute.required">
                       <option></option>
@@ -72,7 +72,7 @@
                       }
                     </select>
                   }
-                  @if (attribute.name != 'projectType') {
+                  @if (attribute.name !== 'projectType') {
                     <textarea [(ngModel)]="entity[attribute.name]" [name]="attribute.name" [disabled]="attribute.readonly"
                     class="form-control" [required]="attribute.required"></textarea>
                   }

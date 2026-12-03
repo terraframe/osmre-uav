@@ -43,7 +43,7 @@ export class AccountsComponent implements OnInit {
 	];
 	refresh: Subject<void>;
 
-	isAdmin: boolean = false;
+	isAdmin = false;
 
 	/*
 	 * Reference to the modal current showing
@@ -100,7 +100,7 @@ export class AccountsComponent implements OnInit {
 		this.bsModalRef.content.type = 'DANGER';
 		this.bsModalRef.content.submitText = 'Delete';
 
-		(<BasicConfirmModalComponent>this.bsModalRef.content).onConfirm.subscribe(data => {
+		(this.bsModalRef.content as BasicConfirmModalComponent).onConfirm.subscribe(data => {
 			this.remove(data);
 		});
 	}
@@ -157,7 +157,7 @@ export class AccountsComponent implements OnInit {
 	}
 
 	uploadUsers(): void {
-		let bsModalRef = this.modalService.show(UserImportComponent, {
+		const bsModalRef = this.modalService.show(UserImportComponent, {
 			animated: true,
 			backdrop: true, class: 'modal-xl',
 			ignoreBackdropClick: true,

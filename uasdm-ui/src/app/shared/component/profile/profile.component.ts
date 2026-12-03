@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component} from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 
 import { BsModalRef } from 'ngx-bootstrap/modal';
 
@@ -27,7 +27,7 @@ import { LocalizePipe } from '../../pipe/localize.pipe';
     styles: ['.modal-form .check-block .chk-area { margin: 10px 0px 0 0;}'],
     imports: [FormsModule, MustMatchDirective, LocalizeComponent, BooleanFieldComponent, PasswordValidatorDirective, PasswordStrengthBarComponent, LocalizePipe]
 })
-export class ProfileComponent {
+export class ProfileComponent implements OnInit {
   public profile:Profile = {
     oid: '',
     username: '',
@@ -39,7 +39,7 @@ export class ProfileComponent {
     bureau: ''
   };
   
-  externalProfile: boolean = false;
+  externalProfile = false;
   
   constructor(private authService: AuthService, private service:ProfileService, public bsModalRef: BsModalRef) {}
   

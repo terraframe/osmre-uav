@@ -16,7 +16,7 @@ import { Subject, Subscription } from 'rxjs';
 import { ContextMenuComponent, ContextMenuService, ContextMenuModule } from '@perfectmemory/ngx-contextmenu';
 
 
-const PAGE_SIZE: number = 100;
+const PAGE_SIZE = 100;
 
 enum TreeNodeType {
 	OBJECT = 0, LINK = 1
@@ -48,7 +48,7 @@ export class OrganizationHierarchyModalComponent implements OnInit, OnDestroy {
 	 */
 	nodes: PaginatedTreeNode<Organization>[] = [];
 
-	disabled: boolean = true;
+	disabled = true;
 
 	rootCode: string = null;
 

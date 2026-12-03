@@ -40,7 +40,7 @@ export class StacItemPanelComponent implements OnInit, OnDestroy {
 	/* 
 	 * Model for text being searched
 	 */
-	search: string = "";
+	search = "";
 
 	@Output() confirm: EventEmitter<ToggleableLayer> = new EventEmitter<ToggleableLayer>();
 
@@ -235,7 +235,7 @@ export class StacItemPanelComponent implements OnInit, OnDestroy {
 	}
 
 	createImageFromBlob(image: Blob, item: StacItem) {
-		let reader = new FileReader();
+		const reader = new FileReader();
 		reader.addEventListener("load", () => {
 			// this.imageToShow = reader.result;
 			this.thumbnails[item.id] = reader.result;

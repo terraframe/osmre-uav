@@ -52,9 +52,9 @@ export class RunProcessModalComponent implements OnInit, OnDestroy {
 
   estimate: RuntimeEstimate;
 
-  public loading: boolean = true;
+  public loading = true;
 
-  public loadingEstimate: boolean = false;
+  public loadingEstimate = false;
 
   /*
    * Called on confirm
@@ -137,7 +137,7 @@ export class RunProcessModalComponent implements OnInit, OnDestroy {
     this.bsModalRef.hide();
   }
 
-  isVideo(strict: boolean = false): boolean {
+  isVideo(strict = false): boolean {
     if (strict && this.entity && this.entity.format) return this.entity.format.toLowerCase().includes('video_');
     else return !(this.entity && this.entity.format) || this.entity.format.toLowerCase().includes('video_');
   }

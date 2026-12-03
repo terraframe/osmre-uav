@@ -13,7 +13,7 @@ export class IdmDatePipe implements PipeTransform {
     constructor(@Inject(LOCALE_ID) private locale: string) {
     }
 
-    transform(date: Date | string, format: string = "MMM dd, yyyy hh:mm:ss a", useLocaleTimeZone: boolean = true): string {
+    transform(date: Date | string, format = "MMM dd, yyyy hh:mm:ss a", useLocaleTimeZone = true): string {
         date = new Date(date);
 
         let transformed: string = null;

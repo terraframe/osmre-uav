@@ -59,7 +59,7 @@ export class ProductService {
 
 	remove(id: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -75,7 +75,7 @@ export class ProductService {
 
 	togglePublish(id: string): Promise<ProductDetail> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -91,7 +91,7 @@ export class ProductService {
 
 	toggleLock(id: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -107,7 +107,7 @@ export class ProductService {
 
 	create(id: string, productName: string): Promise<Product> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 

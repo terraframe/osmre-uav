@@ -35,7 +35,7 @@ export class ArtifactPageComponent implements OnInit, OnDestroy {
 	@Input() entity: SiteEntity;
 	@Input() standaloneProduct?: ProductDetail;
 	@Input() processRunning: boolean;
-	@Input() edit: boolean = false;
+	@Input() edit = false;
 
 	@Input() config = {
 		processPtcloud: false,

@@ -23,7 +23,7 @@ export class LPGSyncService implements GenericTableService {
     constructor(private http: HttpClient, private noErrorHttpClient: HttpBackendClient, private eventService: EventService) { }
 
     getAll(): Promise<LPGSync[]> {
-        let params: HttpParams = new HttpParams();
+        const params: HttpParams = new HttpParams();
 
         return this.http
             .get<LPGSync[]>(environment.apiUrl + '/api/labeled-property-graph-synchronization/get-all', { params: params })
@@ -40,7 +40,7 @@ export class LPGSyncService implements GenericTableService {
     }
 
 
-    page(criteria: Object): Promise<PageResult<LPGSync>> {
+    page(criteria: object): Promise<PageResult<LPGSync>> {
         let params: HttpParams = new HttpParams();
         params = params.set('criteria', JSON.stringify(criteria));
 
@@ -83,7 +83,7 @@ export class LPGSyncService implements GenericTableService {
 
     newInstance(): Promise<LPGSync> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -99,7 +99,7 @@ export class LPGSyncService implements GenericTableService {
 
     remove(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -115,7 +115,7 @@ export class LPGSyncService implements GenericTableService {
 
     execute(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -131,7 +131,7 @@ export class LPGSyncService implements GenericTableService {
 
     createTiles(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -148,7 +148,7 @@ export class LPGSyncService implements GenericTableService {
 
     updateRemoteVersion(oid: string, versionId: string, versionNumber: number): Promise<LPGSync> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -169,7 +169,7 @@ export class LPGSyncService implements GenericTableService {
 
     apply(sync: LPGSync): Promise<LPGSync> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -186,7 +186,7 @@ export class LPGSyncService implements GenericTableService {
 
     getTypes(url: string): Promise<any[]> {
 
-        let params: HttpParams = new HttpParams();
+        const params: HttpParams = new HttpParams();
 
         if (!url.endsWith('/')) {
             url += '/';

@@ -72,14 +72,14 @@ export class CollectionModalComponent implements OnInit, OnDestroy {
   previous = [] as SiteEntity[];
   folders: SiteEntity[] = [];
   thumbnails: any = {};
-  processRunning: boolean = false;
+  processRunning = false;
   message: string;
   statusMessage: string;
-  processable: boolean = false;
-  enableSelectableImages: boolean = false;
+  processable = false;
+  enableSelectableImages = false;
   tabName: string;
-  showOrthoRerunMessage: boolean = false;
-  canReprocessImagery: boolean = false;
+  showOrthoRerunMessage = false;
+  canReprocessImagery = false;
   sets: ImageSet[] = [];
 
   private dataRequestCancel$ = new Subject<void>();
@@ -90,7 +90,7 @@ export class CollectionModalComponent implements OnInit, OnDestroy {
   urlCopied = false;
   private urlCopiedTimeout: ReturnType<typeof setTimeout> | null = null;
 
-  constPageSize: number = 25;
+  constPageSize = 25;
 
   page: SiteObjectsResultSet = new SiteObjectsResultSet();
 
@@ -191,7 +191,7 @@ export class CollectionModalComponent implements OnInit, OnDestroy {
   }
 
   labelForFormat(format: string) {
-    var meta = COLLECTION_FORMATS.find((m) => m.value === format);
+    const meta = COLLECTION_FORMATS.find((m) => m.value === format);
 
     return meta == null ? format : meta.label;
   }
@@ -485,7 +485,7 @@ export class CollectionModalComponent implements OnInit, OnDestroy {
   }
 
   editMetadata(): void {
-    let modalRef = this.modalService.show(MetadataModalComponent, {
+    const modalRef = this.modalService.show(MetadataModalComponent, {
       animated: true,
       backdrop: true,
       ignoreBackdropClick: true,
@@ -499,7 +499,7 @@ export class CollectionModalComponent implements OnInit, OnDestroy {
   }
 
   handleAccessManagement(): void {
-    let modalRef = this.modalService.show(UserAccessModalComponent, {
+    const modalRef = this.modalService.show(UserAccessModalComponent, {
       animated: true,
       backdrop: true,
       ignoreBackdropClick: true,

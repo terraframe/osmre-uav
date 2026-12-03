@@ -21,8 +21,8 @@ import { UasdmHeaderComponent } from '@shared/component/header/header.component'
 })
 export class SystemInfoComponent implements OnInit {
     
-    userName: string = "";
-    admin: boolean = false;
+    userName = "";
+    admin = false;
 
     private bsModalRef: BsModalRef;
     

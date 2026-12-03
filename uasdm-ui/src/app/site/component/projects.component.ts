@@ -96,7 +96,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   // imageToShow: any;
-  userName: string = "";
+  userName = "";
 
   /*
    * Template for the delete confirmation
@@ -111,7 +111,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   /* 
    * Model for text being searched
    */
-  search: string = "";
+  search = "";
 
   /* 
    * Root nodes of the tree
@@ -143,19 +143,19 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   /* 
    * Flag denoting if the user is an admin
    */
-  admin: boolean = false;
+  admin = false;
 
   /* 
    * Flag denoting if the user is a worker
    */
-  worker: boolean = false;
+  worker = false;
 
   /* 
    * Flag denoting the draw control is active
    */
-  active: boolean = false;
+  active = false;
 
-  loadingSites: boolean = true;
+  loadingSites = true;
 
   page: PageResult<SiteEntity> = {
     pageNumber: 1,
@@ -212,10 +212,10 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
    * Filter by bureau
    */
   filter: Filter = {};
-  hasFilter: boolean = false;
+  hasFilter = false;
   // bureaus: { value: string, label: string }[] = [];
   bounds: LngLatBounds = null;
-  sort: string = "name";
+  sort = "name";
 
   mapLayers: ToggleableLayer[] = [];
 
@@ -242,26 +242,26 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     };
 
   // map of the child type metadata
-  childMap: { [key: string]: any[] } = {};
+  childMap: Record<string, any[]> = {};
 
   // list of geojson (not including the geometries) objects of the children locations
   children: any[] = [];
 
   // Cache of all of the selected metadata types. Used to prevent needing multiple trips to the server
-  metadataCache: { [key: string]: any } = {};
+  metadataCache: Record<string, any> = {};
 
   // List of direct types of the selected location
-  types: Set<any> = new Set();
+  types = new Set<any>();
 
   // Type of panel being displayed
   panelType: PANEL_TYPE = PANEL_TYPE.SITE;
 
   // Content of the location panel
-  content: string = "";
+  content = "";
 
-  tilesLoaded: boolean = false;
+  tilesLoaded = false;
 
-  activeTab: string = "";
+  activeTab = "";
 
   collection: StacCollection = null;
 
@@ -316,7 +316,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
           // Add Mapbox results to any local results
           match.forEach(obj => {
-            let newObj = {
+            const newObj = {
               id: obj.id,
               hierarchy: [],
               label: obj.place_name,
@@ -450,23 +450,23 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       // e.point is the x, y coordinates of the mousemove event relative
       // to the top-left corner of the map.
       // e.lngLat is the longitude, latitude geographical position of the event
-      let coord = e.lngLat.wrap();
+      const coord = e.lngLat.wrap();
 
       // EPSG:3857 = WGS 84 / Pseudo-Mercator
       // EPSG:4326 = WGS 84 
       // let coord4326 = window.proj4(window.proj4.defs("EPSG:3857"), window.proj4.defs("EPSG:4326"), [coord.lng, coord.lat]);
       // let text = "Long: " + coord4326[0] + " Lat: " + coord4326[1];
 
-      let text = "Lat: " + coord.lat + " Long: " + coord.lng;
-      let mousemovePanel = document.getElementById("mousemove-panel");
+      const text = "Lat: " + coord.lat + " Long: " + coord.lng;
+      const mousemovePanel = document.getElementById("mousemove-panel");
       mousemovePanel.textContent = text;
 
 
-      let features = this.map.queryRenderedFeatures(e.point, { layers: ["points"] });
+      const features = this.map.queryRenderedFeatures(e.point, { layers: ["points"] });
 
       if (this.current == null || this.current.type === SELECTION_TYPE.LOCATION) {
         if (features.length > 0) {
-          let focusFeatureId = features[0].properties.oid; // just the first
+          const focusFeatureId = features[0].properties.oid; // just the first
           this.map.setFilter("hover-points", ["all",
             ["==", "oid", focusFeatureId]
           ])
@@ -496,7 +496,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       let features = this.map.queryRenderedFeatures(e.point, { layers: ["points"] });
 
       if (features.length > 0) {
-        let focusFeatureId = features[0].properties.oid; // just the first
+        const focusFeatureId = features[0].properties.oid; // just the first
 
         const index = this.nodes.findIndex(n => n.id === focusFeatureId);
 
@@ -559,9 +559,9 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
     // MapboxGL doesn"t have a good way to detect when moving off the map
-    let sidebar = document.getElementById("navigator-left-sidebar");
+    const sidebar = document.getElementById("navigator-left-sidebar");
     sidebar.addEventListener("mouseenter", function () {
-      let mousemovePanel = document.getElementById("mousemove-panel");
+      const mousemovePanel = document.getElementById("mousemove-panel");
       mousemovePanel.textContent = "";
     });
 
@@ -579,7 +579,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       this.bsModalRef.content.message = this.configuration.getAppDisclaimer();
       this.bsModalRef.content.submitText = "I Accept";
 
-      (<NotificationModalComponent>this.bsModalRef.content).onConfirm.subscribe(data => {
+      (this.bsModalRef.content as NotificationModalComponent).onConfirm.subscribe(data => {
         this.cookieService.set("acceptedDisclaimer", "true");
       });
     }
@@ -784,7 +784,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     const conditions = this.getConditions();
 
     this.mapService.features(conditions).then(data => {
-      (<any>this.map.getSource("sites")).setData(data.features);
+      (this.map.getSource("sites") as any).setData(data.features);
 
       if (zoom) {
         this.allPointsBounds = new LngLatBounds([data.bbox[0], data.bbox[1]], [data.bbox[2], data.bbox[3]]);
@@ -858,7 +858,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   handleCreate(parent: SiteEntity, type: string): void {
-    let parentId = parent != null ? parent.id : null;
+    const parentId = parent != null ? parent.id : null;
 
     this.service.newChild(parentId, type).then(data => {
       this.bsModalRef = this.modalService.show(EntityModalComponent, {
@@ -950,7 +950,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   refreshEntity(node: SiteEntity, nodes: SiteEntity[]): void {
 
     if (nodes != null) {
-      let indexOf = nodes.findIndex(i => i.id === node.id);
+      const indexOf = nodes.findIndex(i => i.id === node.id);
 
       if (indexOf !== -1) {
         nodes[indexOf] = node;
@@ -993,7 +993,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     this.bsModalRef.content.type = "DANGER";
     this.bsModalRef.content.submitText = "Delete";
 
-    (<BasicConfirmModalComponent>this.bsModalRef.content).onConfirm.subscribe(data => {
+    (this.bsModalRef.content as BasicConfirmModalComponent).onConfirm.subscribe(data => {
       this.remove(data);
     });
   }
@@ -1119,7 +1119,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   handleClick($event: any): void {
-    let result = $event.item;
+    const result = $event.item;
 
     if (result.type === 'SITE') {
 
@@ -1165,7 +1165,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  handleViewSite(id: string, easeTo: boolean = true): Promise<SiteEntity[]> {
+  handleViewSite(id: string, easeTo = true): Promise<SiteEntity[]> {
     return this.service.view(id).then(response => {
       const node = response.item;
       const breadcrumbs = response.breadcrumbs;
@@ -1277,7 +1277,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
 
-  removeImageLayer(id: string, hasLabel: boolean = false) {
+  removeImageLayer(id: string, hasLabel = false) {
     this.map.removeLayer(id);
 
     if (hasLabel) {
@@ -1296,7 +1296,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     //    -111.12342302258116
     // 39.32107716199166
 
-    var bounds = new LngLatBounds([-111.12439336274211, 39.32066259372583, -111.12342302258116, 39.32107716199166]);
+    const bounds = new LngLatBounds([-111.12439336274211, 39.32066259372583, -111.12342302258116, 39.32107716199166]);
 
     this.map.fitBounds(bounds);
   }
@@ -1324,7 +1324,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
 
-  selectNode(node: SiteEntity, parent: SiteEntity, easeTo: boolean = true): Promise<SiteEntity[]> {
+  selectNode(node: SiteEntity, parent: SiteEntity, easeTo = true): Promise<SiteEntity[]> {
 
     if (easeTo && node != null && node.geometry != null && node.geometry.type === "Point") {
       //this.map.fitBounds(this.allPointsBounds, { padding: 50 });
@@ -1451,7 +1451,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
             // This hack exists because the handleExtentChange method gets called immediately after we do fitBounds
             // and it gets called with some really closely zoomed-in bbox which dumps our nodes we just fetched...
-            let that = this;
+            const that = this;
             window.setTimeout(function () {
               that.current = null;
             }, 500);
@@ -1476,7 +1476,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       }
 
       this.service.getItems(node.id, null, this.getConditions()).then(nodes => {
-        var indexOf = this.breadcrumbs.findIndex(i => i.type === SELECTION_TYPE.SITE && i.data.id === node.id);
+        const indexOf = this.breadcrumbs.findIndex(i => i.type === SELECTION_TYPE.SITE && i.data.id === node.id);
 
         this.current = breadcrumb;
         this.breadcrumbs.splice(indexOf + 1);
@@ -1486,7 +1486,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     else if (breadcrumb.type === SELECTION_TYPE.LOCATION) {
       const row: any = breadcrumb.data;
 
-      var indexOf = this.breadcrumbs.findIndex(i => i.type === SELECTION_TYPE.LOCATION && i.data.properties.uid === row.properties.uid);
+      const indexOf = this.breadcrumbs.findIndex(i => i.type === SELECTION_TYPE.LOCATION && i.data.properties.uid === row.properties.uid);
 
       this.breadcrumbs.splice(indexOf);
 
@@ -1579,8 +1579,8 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   createHierarchyLayer(type: any, color: string, opacity: number, attribute: string): void {
 
-    let protocol = window.location.protocol;
-    let host = window.location.host;
+    const protocol = window.location.protocol;
+    const host = window.location.host;
 
     // Add a new vector source and layer
     const config = {
@@ -1845,7 +1845,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     this.types = new Set();
     this.children = [];
 
-    let i = 0;
+    const i = 0;
 
     children.forEach(c => {
       const type = c.properties.type;
@@ -1910,7 +1910,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     });
     this.bsModalRef.content.init(this.filter);
 
-    (<FilterModalComponent>this.bsModalRef.content).onFilterChange.subscribe(filter => {
+    (this.bsModalRef.content as FilterModalComponent).onFilterChange.subscribe(filter => {
       this.filter = filter;
 
       const conditions = this.getConditions();
@@ -1988,7 +1988,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
       this.collection.links.filter(link => link.rel === 'item').forEach(link => {
 
-        features.push(centroid(bboxPolygon(<any>link.bbox), {
+        features.push(centroid(bboxPolygon((link.bbox as any)), {
           name: link.title,
           type: ToggleableLayerType.KNOWSTAC,
           id: link.id
@@ -2000,7 +2000,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       this.productViews.forEach(view => {
 
         view.products.filter(p => p.boundingBox != null).forEach(product => {
-          let bbox = product.boundingBox;
+          const bbox = product.boundingBox;
 
           features.push(centroid(bboxPolygon([bbox[0], bbox[2], bbox[1], bbox[3]]), {
             name: product.name + " - " + product.productName,
@@ -2011,7 +2011,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       });
     }
 
-    (<any>this.map.getSource("items")).setData(featureCollection(features));
+    (this.map.getSource("items") as any).setData(featureCollection(features));
   }
 
   handleCollectionChange(collection: StacCollection): void {
@@ -2025,7 +2025,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
         const collectionBbox: any = collection.extent.spatial.bbox[0];
 
         // Update the collection layer
-        (<any>this.map.getSource("collection")).setData(featureCollection([bboxPolygon(collectionBbox)]));
+        (this.map.getSource("collection") as any).setData(featureCollection([bboxPolygon(collectionBbox)]));
 
         // if (this.collection == null || this.collection.id !== collection.id) {
         //   console.log('[collectionChange] FitBounds:', collectionBbox)
@@ -2034,7 +2034,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
         // }
       }
       else {
-        (<any>this.map.getSource("collection")).setData(featureCollection([]));
+        (this.map.getSource("collection") as any).setData(featureCollection([]));
       }
 
       this.collection = collection;
@@ -2108,7 +2108,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     if (link.bbox != null) {
       // console.log('[handleViewExtent] FitBounds:', link.bbox)
 
-      this.map.fitBounds(<any>link.bbox);
+      this.map.fitBounds((link.bbox as any));
     }
   }
 
@@ -2116,15 +2116,15 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
     if (layer.type === ToggleableLayerType.KNOWSTAC) {
       // console.log('[handleGotoExtent] KnowStac FitBounds:', layer.item.bbox)
 
-      this.map.fitBounds(<any>layer.item.bbox);
+      this.map.fitBounds((layer.item.bbox as any));
     }
     else if (layer.type === ToggleableLayerType.PRODUCT) {
       const product: Product = layer.item;
 
       if (product.boundingBox != null) {
-        let bbox = product.boundingBox;
+        const bbox = product.boundingBox;
 
-        let bounds = new LngLatBounds([bbox[0], bbox[2]], [bbox[1], bbox[3]]);
+        const bounds = new LngLatBounds([bbox[0], bbox[2]], [bbox[1], bbox[3]]);
 
         // console.log('[handleGotoExtent] Product FitBounds:', bounds)
 
@@ -2136,9 +2136,9 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
       const set: ImageSet = layer.item;
 
       if (set.boundingBox != null) {
-        let bbox = JSON.parse(set.boundingBox);
+        const bbox = JSON.parse(set.boundingBox);
 
-        let bounds = new LngLatBounds([bbox[0], bbox[2]], [bbox[1], bbox[3]]);
+        const bounds = new LngLatBounds([bbox[0], bbox[2]], [bbox[1], bbox[3]]);
 
         this.map.fitBounds(bounds, { padding: 50 });
       }
@@ -2295,9 +2295,9 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
       if (layer.type === ToggleableLayerType.IMAGE_SET) {
         if (layer.item.boundingBox != null) {
-          let bbox = JSON.parse(layer.item.boundingBox);
+          const bbox = JSON.parse(layer.item.boundingBox);
 
-          let bounds = new LngLatBounds([bbox[0], bbox[1]], [bbox[2], bbox[3]]);
+          const bounds = new LngLatBounds([bbox[0], bbox[1]], [bbox[2], bbox[3]]);
 
           this.map.fitBounds(bounds, { padding: 50 });
         }

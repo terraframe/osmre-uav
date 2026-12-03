@@ -45,7 +45,7 @@ export class ManagementService {
 		key: string,
 		pageNumber: number,
 		pageSize: number,
-		presigned: boolean = false
+		presigned = false
 	): Promise<SiteObjectsResultSet> {
 		return firstValueFrom(this.getObjects$(id, key, pageNumber, pageSize, presigned));
 	}
@@ -55,7 +55,7 @@ export class ManagementService {
 		key: string,
 		pageNumber: number,
 		pageSize: number,
-		presigned: boolean = false
+		presigned = false
 	): Observable<SiteObjectsResultSet> {
 		let params: HttpParams = new HttpParams();
 		params = params.set('id', id);
@@ -127,7 +127,7 @@ export class ManagementService {
 	}
 
 	removeArtifacts(id: string, productName: string, folder: string): Promise<CollectionArtifacts> {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -148,7 +148,7 @@ export class ManagementService {
 	}
 
 	removeProduct(id: string, productName: string): Promise<void> {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -168,7 +168,7 @@ export class ManagementService {
 	}
 
 	setPrimaryProduct(id: string, productName: string): Promise<void> {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -223,7 +223,7 @@ export class ManagementService {
 			.toPromise()
 	}
 
-	roots(id: string, conditions: { hierarchy: any, array: { field: string, value: any }[] }, sort?: string, pageNumber: number = 1, pageSize: number = 20): Promise<PageResult<SiteEntity>> {
+	roots(id: string, conditions: { hierarchy: any, array: { field: string, value: any }[] }, sort?: string, pageNumber = 1, pageSize = 20): Promise<PageResult<SiteEntity>> {
 		let params: HttpParams = new HttpParams();
 
 		if (id != null) {
@@ -249,7 +249,7 @@ export class ManagementService {
 
 	edit(id: string): Promise<{ item: SiteEntity, attributes: AttributeType[] }> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -265,7 +265,7 @@ export class ManagementService {
 
 	setExclude(id: string, exclude: boolean): Promise<SiteEntity> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -281,7 +281,7 @@ export class ManagementService {
 
 	runProcess(id: string, configuration: ProcessConfig): Promise<{ item: SiteEntity, attributes: AttributeType[] }> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -302,7 +302,7 @@ export class ManagementService {
 
 	update(entity: SiteEntity): Promise<SiteEntity> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -320,11 +320,11 @@ export class ManagementService {
 
 		let url = '/api/project/new-default-child';
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
-		let params = {} as any;
+		const params = {} as any;
 
 		if (parentId != null) {
 			params.parentId = parentId;
@@ -352,12 +352,12 @@ export class ManagementService {
 
 	applyWithParent(entity: SiteEntity, parentId: string): Promise<SiteEntity> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
 
-		let params = { entity: entity } as any;
+		const params = { entity: entity } as any;
 
 		if (parentId != null) {
 			params.parentId = parentId;
@@ -401,7 +401,7 @@ export class ManagementService {
 
 	remove(id: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -417,7 +417,7 @@ export class ManagementService {
 
 	removeObject(componentId: string, key: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -433,7 +433,7 @@ export class ManagementService {
 
 	removeUploadTask(uploadId: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -449,7 +449,7 @@ export class ManagementService {
 
 	removeTask(taskId: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -570,7 +570,7 @@ export class ManagementService {
 
 	downloadPresigned(url: string, useSpinner: boolean): Observable<Blob> {
 
-		let params: HttpParams = new HttpParams();
+		const params: HttpParams = new HttpParams();
 
 		if (useSpinner) {
 			this.eventService.start();
@@ -695,7 +695,7 @@ export class ManagementService {
 
 	applyMetadata(selection: Selection): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -711,7 +711,7 @@ export class ManagementService {
 
 	createCollection(selections: Selection[]): Promise<{ oid: string }> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -726,7 +726,7 @@ export class ManagementService {
 	}
 
 	createStandaloneProductGroup(productGroup: { productGroupName: string; metadata: any; }) {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -742,7 +742,7 @@ export class ManagementService {
 
 	pushToEros(collectionId: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -800,7 +800,7 @@ export class ManagementService {
 	}
 
 	bureaus(): Promise<{ value: string, label: string }[]> {
-		let params: HttpParams = new HttpParams();
+		const params: HttpParams = new HttpParams();
 
 		return this.http
 			.get<{ value: string, label: string }[]>(environment.apiUrl + '/uav/bureaus', { params: params })
@@ -840,7 +840,7 @@ export class ManagementService {
 	}
 
 	removeUpload(uploadUrl: string): Promise<void> {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -858,7 +858,7 @@ export class ManagementService {
 	}
 
 	cancelUploadTask(uploadId: string): Promise<void> {
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 

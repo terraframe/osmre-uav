@@ -21,7 +21,7 @@ import { RouterLink } from '@angular/router';
     imports: [TableModule, PrimeTemplate, NgClass, SelectModule, RouterLink]
 })
 export class GenericTableComponent implements OnInit, OnDestroy {
-    page: PageResult<Object> = {
+    page: PageResult<object> = {
         resultSet: [],
         count: 0,
         pageNumber: 1,
@@ -38,7 +38,7 @@ export class GenericTableComponent implements OnInit, OnDestroy {
 
     @Output() click = new EventEmitter<TableEvent>();
 
-    loading: boolean = true;
+    loading = true;
 
     booleanOptions: any = [];
 
@@ -79,7 +79,7 @@ export class GenericTableComponent implements OnInit, OnDestroy {
         }, 1000);
     }
 
-    onClick(type: string, row: Object, col: GenericTableColumn): void {
+    onClick(type: string, row: object, col: GenericTableColumn): void {
         this.click.emit({
             type: type,
             row: row,
@@ -87,7 +87,7 @@ export class GenericTableComponent implements OnInit, OnDestroy {
         });
     }
 
-    getColumnType(row: Object, col: GenericTableColumn): string {
+    getColumnType(row: object, col: GenericTableColumn): string {
         if (col.columnType != null) {
             return col.columnType(row);
         }

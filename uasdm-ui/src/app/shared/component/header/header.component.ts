@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { BsModalRef } from 'ngx-bootstrap/modal';
@@ -27,11 +27,11 @@ import { BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective
     styleUrls: ['./header.css'],
     imports: [RouterLink, BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective, RouterLinkActive]
 })
-export class UasdmHeaderComponent {
+export class UasdmHeaderComponent implements OnInit {
     context: string;
-    userName: string = "";
-    admin: boolean = false;
-    externalProfile: boolean = false;
+    userName = "";
+    admin = false;
+    externalProfile = false;
     bsModalRef: BsModalRef;
     //notificationCount: number = 0;
 

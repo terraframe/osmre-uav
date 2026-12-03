@@ -40,11 +40,11 @@ export class ProductModalComponent implements OnInit {
 
 	thumbnails: any = {};
 	items: any[] = [];
-	showSite: boolean = false;
+	showSite = false;
 	message: string;
 	initData: any;
 	rawImagePreviewModal: BsModalRef;
-	activeTab: string = "images";
+	activeTab = "images";
 
 	constructor(private pService: ProductService, private service: ManagementService, public bsModalRef: BsModalRef, private modalService: BsModalService) { }
 
@@ -77,16 +77,16 @@ export class ProductModalComponent implements OnInit {
 	getArtifactPageEntity(): SiteEntity {
 		if (!this.isStandalone()) { return this.product.entities[this.product.entities.length-1]; }
 
-		let entity = JSON.parse(JSON.stringify(this.product.entities[this.product.entities.length-1]));
+		const entity = JSON.parse(JSON.stringify(this.product.entities[this.product.entities.length-1]));
 		entity.uav = this.product.uav;
 		entity.sensor = this.product.sensor;
 		return entity;
 	}
 
 	editMetadata(): void {
-		let entity = this.product.entities[this.product.entities.length-1];
+		const entity = this.product.entities[this.product.entities.length-1];
 
-		let modalRef = this.modalService.show(MetadataModalComponent, {
+		const modalRef = this.modalService.show(MetadataModalComponent, {
 			animated: true,
 			backdrop: true,
 			ignoreBackdropClick: true,
@@ -100,7 +100,7 @@ export class ProductModalComponent implements OnInit {
 	}
 
 	createImageFromBlob(image: Blob, id: string) {
-		let reader = new FileReader();
+		const reader = new FileReader();
 		reader.addEventListener("load", () => {
 			// this.imageToShow = reader.result;
 			this.thumbnails[id] = reader.result;

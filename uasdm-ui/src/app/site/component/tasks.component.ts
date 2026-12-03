@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, OnInit, DestroyRef } from '@angular/core';
+import { Component, OnInit, DestroyRef, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { BsModalRef } from 'ngx-bootstrap/modal';
@@ -33,16 +33,16 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   styleUrls: ['./tasks.css'],
   imports: [NgClass, CollapseDirective, TasksPanelComponent, NgxPaginationModule, UasdmHeaderComponent, NgTemplateOutlet]
 })
-export class TasksComponent implements OnInit {
+export class TasksComponent implements OnInit, OnDestroy {
 
-  userName: string = "";
-  totalTaskCount: number = 0;
-  activeTab: string = "all";
-  showSite: boolean = false;
+  userName = "";
+  totalTaskCount = 0;
+  activeTab = "all";
+  showSite = false;
   initData: any;
-  showUploads: boolean = false;
-  showProcess: boolean = false;
-  showStore: boolean = false;
+  showUploads = false;
+  showProcess = false;
+  showStore = false;
   tasks: any;
   taskPage: PageResult<TaskGroup> = { count: 0, pageSize: 10, pageNumber: 1, resultSet: [] };
   errorStatuses = ["Failed"];
@@ -54,7 +54,7 @@ export class TasksComponent implements OnInit {
   /*
    * Token used to determine if a change has occured in the page before loading the polling values
    */
-  token: number = 0;
+  token = 0;
 
   /*
    * Reference to the modal current showing
@@ -151,9 +151,9 @@ export class TasksComponent implements OnInit {
 
     if (!event.target.parentNode.classList.contains("active")) {
 
-      let lis = event.target.parentNode.parentNode.getElementsByTagName("li");
+      const lis = event.target.parentNode.parentNode.getElementsByTagName("li");
       for (let i = 0; i < lis.length; i++) {
-        let li = lis[i];
+        const li = lis[i];
 
         li.classList.forEach(cls => {
           if (cls === 'active') {
@@ -183,12 +183,12 @@ export class TasksComponent implements OnInit {
 
 
     for (let i = 0; i < tasks.length; i++) {
-      let task = tasks[i];
+      const task = tasks[i];
 
 
       if (task.type === 'gov.geoplatform.uasdm.bus.WorkflowTask') {
 
-        let taskGroupTypeIndex = collection.groups.findIndex(value => { return value.type === 'UPLOAD' });
+        const taskGroupTypeIndex = collection.groups.findIndex(value => { return value.type === 'UPLOAD' });
 
         if (taskGroupTypeIndex === -1) {
           collection.groups.push({ tasks: [task], status: task.status, type: 'UPLOAD' })
@@ -202,7 +202,7 @@ export class TasksComponent implements OnInit {
         || task.type === 'gov.geoplatform.uasdm.lidar.LidarProcessingTask'
       ) {
 
-        let taskGroupTypeIndex = collection.groups.findIndex(value => { return value.type === 'PROCESS' });
+        const taskGroupTypeIndex = collection.groups.findIndex(value => { return value.type === 'PROCESS' });
 
         if (taskGroupTypeIndex === -1) {
           collection.groups.push({ tasks: [task], status: task.status, type: 'PROCESS' })
@@ -213,7 +213,7 @@ export class TasksComponent implements OnInit {
       }
       else if (task.type === 'gov.geoplatform.uasdm.odm.ODMUploadTask') {
 
-        let taskGroupTypeIndex = collection.groups.findIndex(value => { return value.type === 'STORE' });
+        const taskGroupTypeIndex = collection.groups.findIndex(value => { return value.type === 'STORE' });
 
         if (taskGroupTypeIndex === -1) {
           collection.groups.push({ tasks: [task], status: task.status, type: 'STORE' })
@@ -340,7 +340,7 @@ export class TasksComponent implements OnInit {
     });
   }
 
-  private openCollectionModal(collectionId: string, updateUrl: boolean = true): void {
+  private openCollectionModal(collectionId: string, updateUrl = true): void {
     this.openedCollectionId = collectionId;
 
     if (updateUrl) {

@@ -23,7 +23,7 @@ export class UAVService implements GenericTableService {
     constructor(private http: HttpClient, private noErrorHttpClient: HttpBackendClient, private eventService: EventService) { }
 
 
-    page(criteria: Object): Promise<PageResult<UAV>> {
+    page(criteria: object): Promise<PageResult<UAV>> {
         let params: HttpParams = new HttpParams();
         params = params.set('criteria', JSON.stringify(criteria));
 
@@ -47,7 +47,7 @@ export class UAVService implements GenericTableService {
 
     newInstance(): Promise<{ uav: UAV, bureaus: { value: string, label: string }[] }> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -62,7 +62,7 @@ export class UAVService implements GenericTableService {
 
     remove(oid: string): Promise<void> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 
@@ -77,7 +77,7 @@ export class UAVService implements GenericTableService {
 
     apply(uav: UAV): Promise<UAV> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 

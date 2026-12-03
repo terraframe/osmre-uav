@@ -58,7 +58,7 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
     @Input() site: SiteEntity;
 
     @Input() center: LngLat = new LngLat(-78.880453, 42.897852);
-    @Input() zoom: number = 2;
+    @Input() zoom = 2;
 
     coordinate: {
         longitude: number,
@@ -73,7 +73,7 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
     /* 
      * Model for text being searched
      */
-    search: string = "";
+    search = "";
 
     constructor(
         private configuration: ConfigurationService,
@@ -83,11 +83,11 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
 
             this.mapService.mbForwardGeocode(this.search).then(response => {
                 const match = response.features;
-                let results = [];
+                const results = [];
 
                 // Add Mapbox results to any local results
                 match.forEach(obj => {
-                    let newObj = {
+                    const newObj = {
                         id: obj.id,
                         hierarchy: [],
                         label: obj.place_name,
@@ -115,7 +115,7 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
         //     }
         // }, 1000 );
 
-        let config = {
+        const config = {
             container: 'map-attribute-div',
             style: 'mapbox://styles/mapbox/outdoors-v11',
             zoom: this.zoom,
@@ -148,7 +148,7 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
 
     initMap(): void {
 
-        let modes = MapboxDraw.modes;
+        const modes = MapboxDraw.modes;
         modes.static = StaticMode;
 
         this.draw = new MapboxDraw({
@@ -180,7 +180,7 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
     addLayers(): void {
 
         if (this.site.geometry != null) {
-            let feature = {
+            const feature = {
                 id: this.site.id,
                 type: 'Feature',
                 properties: {
@@ -215,7 +215,7 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
     onDrawCreate(event: any): void {
         if (event.features != null && event.features.length > 0) {
 
-            let feature = event.features[0];
+            const feature = event.features[0];
             feature.id = this.site.id;
 
             this.updateGeometry(feature)
@@ -243,7 +243,7 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
 
             this.site.geometry.coordinates = [this.coordinate.longitude, this.coordinate.latitude];
 
-            var ids = this.draw.set({
+            const ids = this.draw.set({
                 type: 'FeatureCollection',
                 features: [{
                     id: this.site.id,
@@ -280,7 +280,7 @@ export class MapAttributeComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     handleClick($event: any): void {
-        let result = $event.item;
+        const result = $event.item;
 
         if (result.center) {
             this.map.flyTo({

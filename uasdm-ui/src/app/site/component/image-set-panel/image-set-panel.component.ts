@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, Input, SimpleChanges, OnDestroy, inject } from '@angular/core';
+import { Component, Input, SimpleChanges, OnDestroy, inject, OnChanges } from '@angular/core';
 import { Location, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, UrlTree } from '@angular/router';
@@ -34,7 +34,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     styleUrl: './image-set-panel.component.scss',
     imports: [FormsModule, NgClass, SafeHtmlPipe]
 })
-export class ImageSetPanelComponent implements OnDestroy {
+export class ImageSetPanelComponent implements OnDestroy, OnChanges {
     private store = inject(Store);
 
     @Input() selection: ViewerSelection;
@@ -53,12 +53,12 @@ export class ImageSetPanelComponent implements OnDestroy {
 
     thumbnails: any = {};
 
-    loading: boolean = false;
+    loading = false;
 
-    requestId: number = 0;
+    requestId = 0;
 
     context: string;
-    isAdmin: boolean = false;
+    isAdmin = false;
 
 
     constructor(
@@ -165,7 +165,7 @@ export class ImageSetPanelComponent implements OnDestroy {
 
 
     createImageFromBlob(image: Blob, document: ProductDocument) {
-        let reader = new FileReader();
+        const reader = new FileReader();
         reader.addEventListener("load", () => {
             // this.imageToShow = reader.result;
             this.thumbnails[document.id] = reader.result;

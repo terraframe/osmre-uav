@@ -20,7 +20,7 @@ export class ProcessingReportComponent {
 	constructor() { }
 	
 	generate(): void {
-		var dateArg = this.date ? "?date=" + this.date : "";
+		const dateArg = this.date ? "?date=" + this.date : "";
 		
 		window.location.href = environment.apiUrl + "/api/processing-report/generate" + dateArg;
 	}

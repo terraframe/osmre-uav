@@ -30,10 +30,10 @@ export class OrganizationFieldComponent implements OnInit, OnDestroy {
     @Input() rootCode: string;
 
     @Input() name: string;
-    @Input() disabled: boolean = false;
-    @Input() required: boolean = false;
-    @Input() customStyles: string = "";
-    @Input() classNames: string = "";
+    @Input() disabled = false;
+    @Input() required = false;
+    @Input() customStyles = "";
+    @Input() classNames = "";
     @Input() container: string = null;
 
     @Output() valueChange = new EventEmitter<{ code: string, label: LocalizedValue }>();
@@ -54,8 +54,8 @@ export class OrganizationFieldComponent implements OnInit, OnDestroy {
     }
 
 
-    loading: boolean = false;
-    text: string = "";
+    loading = false;
+    text = "";
 
     typeahead: Observable<any> = null;
     subscription: Subscription = null;

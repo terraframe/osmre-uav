@@ -20,13 +20,13 @@ export class ArtifactUploadItemComponent {
   @Input() folder: string;
 
   // Optional. If specified, we will tell the user they are reuploading to a file that already exists.
-  @Input() label: string = "Upload";
+  @Input() label = "Upload";
 
   // Optional. If specified, we will rename the uploaded file, which is useful if the uploaded file is intended to replace an existing file.
   @Input() replaceName: string = null;
 
   // Optional. If specified, we will direct the user to upload a file of one of the specified file types. Multiple types can be provided with a comma. Example: .xls,.xlsx
-  @Input() accept: string = "";
+  @Input() accept = "";
 
   @Output() error = new EventEmitter<HttpErrorResponse>();
 

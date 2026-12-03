@@ -302,7 +302,7 @@ export class Message {
 	message: string;
 	type: string;
 	collectionId?: string;
-	data: { [key: string]: any };
+	data: Record<string, any>;
 }
 
 // export class Message {

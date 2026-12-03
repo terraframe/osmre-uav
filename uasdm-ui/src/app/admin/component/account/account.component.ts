@@ -55,13 +55,13 @@ export class AccountComponent implements OnInit {
 	}
 
 	onSubmit(): void {
-		let roleIds: string[] = [];
+		const roleIds: string[] = [];
 
 		for (let i = 0; i < this.account.groups.length; i++) {
-			let group = this.account.groups[i];
+			const group = this.account.groups[i];
 
 			for (let j = 0; j < group.roles.length; j++) {
-				let role = group.roles[j];
+				const role = group.roles[j];
 
 				if (role.assigned) {
 					roleIds.push(role.roleId);

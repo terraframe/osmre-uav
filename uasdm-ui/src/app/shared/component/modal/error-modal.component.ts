@@ -18,7 +18,7 @@ export class ErrorModalComponent {
     /*
      * Message
      */
-    @Input() message: string = 'Unable to complete your action';
+    @Input() message = 'Unable to complete your action';
 
     constructor( public bsModalRef: BsModalRef, public modalService: BsModalService, @Inject(DOCUMENT) private document: Document ) { }
 
@@ -26,7 +26,7 @@ export class ErrorModalComponent {
         this.bsModalRef.hide();
 
         // If another modal is open, bootstrap can remove this class from the body and screw up scrolling.
-        var modal = this.document.querySelector("modal-container.modal");
+        const modal = this.document.querySelector("modal-container.modal");
         if (modal) {
             window.setTimeout(() => {
                 this.document.body.classList.add('modal-open');

@@ -22,7 +22,7 @@ export class ProfileService {
 
     get(): Promise<Profile> {
 
-        let headers = new HttpHeaders( {
+        const headers = new HttpHeaders( {
             'Content-Type': 'application/json'
         } );
 
@@ -34,7 +34,7 @@ export class ProfileService {
 
     apply( profile: Profile ): Promise<Profile> {
 
-        let headers = new HttpHeaders( {
+        const headers = new HttpHeaders( {
             'Content-Type': 'application/json'
         } );
 
@@ -50,7 +50,7 @@ export class ProfileService {
 
     unlock( oid: string ): Promise<void> {
 
-        let headers = new HttpHeaders( {
+        const headers = new HttpHeaders( {
             'Content-Type': 'application/json'
         } );
 

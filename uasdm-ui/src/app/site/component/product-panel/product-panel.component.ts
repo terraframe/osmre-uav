@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, Input, Output, EventEmitter, SimpleChanges, OnDestroy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SimpleChanges, OnDestroy, OnChanges } from '@angular/core';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 
@@ -34,7 +34,7 @@ import { SafeHtmlPipe } from '@shared/pipe/safe-html.pipe';
     styleUrl: './product-panel.component.scss',
     imports: [FormsModule, NgClass, PopoverDirective, SafeHtmlPipe]
 })
-export class ProductPanelComponent implements OnDestroy {
+export class ProductPanelComponent implements OnDestroy, OnChanges {
 
     @Input() selection: ViewerSelection;
 
@@ -64,19 +64,19 @@ export class ProductPanelComponent implements OnDestroy {
         { label: "Collection Date", value: "collectionDate" }
     ];
 
-    sortField: string = "name";
+    sortField = "name";
 
     /*
      * Reference to the modal current showing
     */
     private bsModalRef: BsModalRef;
 
-    loading: boolean = false;
+    loading = false;
 
-    requestId: number = 0;
+    requestId = 0;
 
     context: string;
-    isAdmin: boolean = false;
+    isAdmin = false;
 
 
     constructor(private configuration: ConfigurationService,
@@ -211,7 +211,7 @@ export class ProductPanelComponent implements OnDestroy {
     }
 
     createImageFromBlob(image: Blob, product: Product) {
-        let reader = new FileReader();
+        const reader = new FileReader();
         reader.addEventListener("load", () => {
             // this.imageToShow = reader.result;
             this.thumbnails[product.id] = reader.result;
@@ -223,7 +223,7 @@ export class ProductPanelComponent implements OnDestroy {
     }
 
     hasOrthoLayer(product: Product): boolean {
-        let len = product.layers.length;
+        const len = product.layers.length;
         for (let i = 0; i < len; ++i) {
             if (product.layers[i].classification === 'ORTHO' && product.layers[i].key != null && product.layers[i].key.length > 0) {
                 return true;
@@ -234,7 +234,7 @@ export class ProductPanelComponent implements OnDestroy {
     }
 
     hasDemLayer(product: Product): boolean {
-        let len = product.layers.length;
+        const len = product.layers.length;
         for (let i = 0; i < len; ++i) {
             if ((product.layers[i].classification === 'DEM_DSM' || product.layers[i].classification === 'DEM_DTM') && product.layers[i].key != null && product.layers[i].key.length > 0) {
                 return true;
@@ -289,7 +289,7 @@ export class ProductPanelComponent implements OnDestroy {
 
     handlePointcloud(product: Product): void {
         if (product.hasPointcloud) {
-            let componentId: string = product.entities[product.entities.length - 1].id;
+            const componentId: string = product.entities[product.entities.length - 1].id;
 
             window.open(this.configuration.getContextPath() + "/api/pointcloud/potree/" + componentId + "/" + product.productName);
         }
@@ -310,7 +310,7 @@ export class ProductPanelComponent implements OnDestroy {
         this.bsModalRef.content.type = 'DANGER';
         this.bsModalRef.content.submitText = 'Delete';
 
-        (<BasicConfirmModalComponent>this.bsModalRef.content).onConfirm.subscribe(data => {
+        (this.bsModalRef.content as BasicConfirmModalComponent).onConfirm.subscribe(data => {
             this.remove(view);
         });
     }

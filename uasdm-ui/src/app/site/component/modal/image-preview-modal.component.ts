@@ -22,8 +22,8 @@ import { SafeHtmlPipe } from '@shared/pipe/safe-html.pipe';
 export class ImagePreviewModalComponent {
 
     message: string = null;
-    open: boolean = true;
-    loading: boolean = true;
+    open = true;
+    loading = true;
     imageToShow: any;
     private imageBlob?: Blob;
     productId: string;
@@ -49,7 +49,7 @@ export class ImagePreviewModalComponent {
 
     createImageFromBlob( image: Blob ) {
         this.imageBlob = image;
-        let reader = new FileReader();
+        const reader = new FileReader();
         reader.addEventListener( "load", () => {
             this.imageToShow = reader.result;
         }, false );
@@ -64,7 +64,7 @@ export class ImagePreviewModalComponent {
         this.loading = true;
 
         // 0 here is the entire image. Larger number retrieves a smaller image from the cog.
-        let imageSize = 2;
+        const imageSize = 2;
         
         this.service.download( productId, key, false ).subscribe( blob => {
             this.createImageFromBlob( blob );
@@ -81,7 +81,7 @@ export class ImagePreviewModalComponent {
         this.loading = true;
 
         // 0 here is the entire image. Larger number retrieves a smaller image from the cog.
-        let imageSize = 2;
+        const imageSize = 2;
         
         this.service.downloadProductPreview( productId, false ).subscribe( blob => {
             this.createImageFromBlob( blob );

@@ -29,7 +29,7 @@ export class UserAccessService {
 
 	grantAccess(componentId: string, identifier: string): Promise<UserAccess> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -49,7 +49,7 @@ export class UserAccessService {
 
 	removeAccess(componentId: string, identifier: string): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 

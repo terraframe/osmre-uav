@@ -33,17 +33,17 @@ export class SensorComponent implements OnInit {
     
 	public COLLECTION_FORMATS = COLLECTION_FORMATS;
 
-    isAdmin:boolean = false;
+    isAdmin = false;
     
     original: Sensor;
 	sensor: Sensor;
-	newInstance: boolean = false;
+	newInstance = false;
 
 	message: string = null;
 
 	wavelengths: Classification[] = [];
 	types: Classification[] = [];
-    mode: string = 'READ';
+    mode = 'READ';
 
 	constructor(private service: SensorService, private classificationService: ClassificationService, private route: ActivatedRoute, private router: Router,
 		private authService: AuthService) { 

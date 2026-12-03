@@ -104,7 +104,7 @@ export class ImageryPanelComponent implements OnInit, OnDestroy, OnChanges {
 	}
 
 	createImageFromBlob(image: Blob, layer: ToggleableLayer) {
-		let reader = new FileReader();
+		const reader = new FileReader();
 		reader.addEventListener("load", () => {
 			// this.imageToShow = reader.result;
 			this.thumbnails[layer.id] = reader.result;

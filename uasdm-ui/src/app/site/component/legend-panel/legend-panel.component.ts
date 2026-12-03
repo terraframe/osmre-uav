@@ -21,11 +21,11 @@ export class LegendPanelComponent implements OnChanges, OnInit {
 
 	@Input() views: CollectionProductView[] = [];
 
-	open: boolean = false;
+	open = false;
 
-	loaded: boolean = false;
+	loaded = false;
 
-	hasOpened: boolean = false;
+	hasOpened = false;
 
 	readonly LayerColor = LayerColor;
 

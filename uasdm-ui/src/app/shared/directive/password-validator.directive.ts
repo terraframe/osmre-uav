@@ -16,11 +16,11 @@ import { Directive } from '@angular/core';
 })
 export class PasswordValidatorDirective implements Validator {
 
-	validate(control: AbstractControl): { [key: string]: any } | null {
+	validate(control: AbstractControl): Record<string, any> | null {
 
 		if (control.value != null && control.value !== '') {
 
-			let isValid: boolean = true;
+			let isValid = true;
 
 			if (!RegExp('(?=.*[0-9].*[0-9]).*').test(control.value)) {
 				isValid = false;

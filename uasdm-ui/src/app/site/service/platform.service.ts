@@ -23,7 +23,7 @@ export class PlatformService implements GenericTableService {
 
     constructor(private http: HttpClient, private noErrorHttpClient: HttpBackendClient, private eventService: EventService) { }
 
-    page(criteria: Object): Promise<PageResult<Platform>> {
+    page(criteria: object): Promise<PageResult<Platform>> {
         let params: HttpParams = new HttpParams();
         params = params.set('criteria', JSON.stringify(criteria));
 
@@ -33,7 +33,7 @@ export class PlatformService implements GenericTableService {
     }
 
     getAll(): Promise<{ oid: string, name: string }[]> {
-        let params: HttpParams = new HttpParams();
+        const params: HttpParams = new HttpParams();
 
         this.eventService.start();
 
@@ -61,7 +61,7 @@ export class PlatformService implements GenericTableService {
     }
 
     newInstance(): Promise<Platform> {
-		let params: HttpParams = new HttpParams();
+		const params: HttpParams = new HttpParams();
 
         this.eventService.start();
 
@@ -89,7 +89,7 @@ export class PlatformService implements GenericTableService {
 
     apply(platform: Platform): Promise<Platform> {
 
-        let headers = new HttpHeaders({
+        const headers = new HttpHeaders({
             'Content-Type': 'application/json'
         });
 

@@ -19,15 +19,15 @@ export class BasicConfirmModalComponent implements OnInit, OnDestroy {
     /*
      * Message
      */
-    @Input() message: string = 'Are you sure?';
+    @Input() message = 'Are you sure?';
 
     @Input() subText: string = null;
 
     @Input() data: any;
 
-    @Input() submitText: string = 'Submit';
+    @Input() submitText = 'Submit';
 
-    @Input() cancelText: string = 'Cancel'; 
+    @Input() cancelText = 'Cancel'; 
 
     @Input() type: ModalTypes = ModalTypes.warning;
 

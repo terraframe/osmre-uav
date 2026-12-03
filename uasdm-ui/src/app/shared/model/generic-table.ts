@@ -5,7 +5,7 @@
 import { PageResult } from "./page";
 
 export interface GenericTableService {
-    page(criteria: Object, baseUrl?: string): Promise<PageResult<Object>>;
+    page(criteria: object, baseUrl?: string): Promise<PageResult<object>>;
 }
 
 export class GenericTableConfig {
@@ -32,6 +32,6 @@ export class GenericTableColumn {
 
 export class TableEvent {
     type: string;
-    row?: Object;
+    row?: object;
     col?: GenericTableColumn;
 }

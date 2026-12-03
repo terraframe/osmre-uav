@@ -23,10 +23,10 @@ export class EquipmentComponent implements OnInit {
 
     bsModalRef: BsModalRef;
     
-    isSensorTypeCollapsed: boolean = true;
-    isSensorWavelengthCollapsed: boolean = true;
-    isPlatformTypeCollapsed: boolean = true;
-    isPlatformManufacturerCollapsed: boolean = true;
+    isSensorTypeCollapsed = true;
+    isSensorWavelengthCollapsed = true;
+    isPlatformTypeCollapsed = true;
+    isPlatformManufacturerCollapsed = true;
     
     constructor() { }
 

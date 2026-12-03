@@ -39,8 +39,8 @@ export class MetadataPageComponent implements OnInit {
 	 * Datasource to get search responses
 	 */
 	dataSource: Observable<any>;
-	search: string = '';
-	field: string = 'serialNumber';
+	search = '';
+	field = 'serialNumber';
 
 	uav: MetadataOptions = null;
 

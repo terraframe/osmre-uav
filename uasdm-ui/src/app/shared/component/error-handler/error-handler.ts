@@ -10,7 +10,7 @@ import { ErrorModalComponent } from '@shared/component';
 export class ErrorHandler {
     static getMessageFromError(err: any): string {
     
-      var unspecified = "An unspecified error has occurred.  Please try your operation again.  If the problem continues, alert your technical support staff.";
+      const unspecified = "An unspecified error has occurred.  Please try your operation again.  If the problem continues, alert your technical support staff.";
     
       if (err == null)
       {
@@ -35,7 +35,7 @@ export class ErrorHandler {
       
       if (msg != null && msg.includes("##tferrormsg##"))
       {
-        var split = msg.split("##tferrormsg##");
+        const split = msg.split("##tferrormsg##");
         return split[2];
       }
       
@@ -53,7 +53,7 @@ export class ErrorHandler {
         return null;
       }
       
-      let bsModalRef = modalService.show(ErrorModalComponent, { backdrop: true, class: 'modal-xl' });
+      const bsModalRef = modalService.show(ErrorModalComponent, { backdrop: true, class: 'modal-xl' });
       
       bsModalRef.content.message = ErrorHandler.getMessageFromError(err);
       

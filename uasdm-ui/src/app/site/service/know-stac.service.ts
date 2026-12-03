@@ -271,7 +271,7 @@ export class KnowStacService {
 
 		// return promise;
 
-		let params: HttpParams = new HttpParams();
+		const params: HttpParams = new HttpParams();
 
 		return firstValueFrom(this.http.get<StacProperty[]>(this.config.getKnowStacURL() + 'api/stac-property/get-all', { params: params })).catch(e => {
 			const bsModalRef = this.modalService.show(ErrorModalComponent, { backdrop: true });

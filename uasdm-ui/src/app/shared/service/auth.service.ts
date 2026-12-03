@@ -25,9 +25,9 @@ export class AuthService {
 	constructor(private service: CookieService, private sessionService: SessionService) {
 
 		if (this.service.check("user")) {
-			let cookieData: string = this.service.get("user")
+			const cookieData: string = this.service.get("user")
 
-			let cookieDataJSON: any = JSON.parse(cookieData);
+			const cookieDataJSON: any = JSON.parse(cookieData);
 
 
 			this.store.dispatch(SessionActions.setUser({

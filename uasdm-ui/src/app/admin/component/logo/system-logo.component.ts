@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Subject } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
@@ -25,12 +25,12 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
     styles: [],
     imports: [FormsModule, FileUploadModule, NgClass, LocalizeComponent, LocalizePipe]
 })
-export class SystemLogoComponent implements OnInit {
+export class SystemLogoComponent implements OnInit, AfterViewInit {
     oid: string;
     message: string = null;
 
     public uploader: FileUploader;
-    public dropActive: boolean = false;
+    public dropActive = false;
 
     @ViewChild( 'uploadEl' )
     private uploadElRef: ElementRef;
@@ -50,7 +50,7 @@ export class SystemLogoComponent implements OnInit {
 		
 		this.onSuccess = new Subject();
 
-        let options: FileUploaderOptions = {
+        const options: FileUploaderOptions = {
             autoUpload: false,
             queueLimit: 1,
             removeAfterUpload: true,
@@ -77,12 +77,12 @@ export class SystemLogoComponent implements OnInit {
     }
 
     ngAfterViewInit() {
-        let that = this;
+        const that = this;
 
         this.uploader.onAfterAddingFile = ( item => {
             this.uploadElRef.nativeElement.value = ''
 
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = function( e: any ) {
                 that.file = reader.result;
             };

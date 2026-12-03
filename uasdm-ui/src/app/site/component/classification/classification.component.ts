@@ -29,11 +29,11 @@ export class ClassificationComponent implements OnInit {
 	metadata: ClassificationComponentMetadata;
 	classification: Classification;
 	original: Classification;
-	newInstance: boolean = false;
+	newInstance = false;
 
 	message: string = null;
 
-	mode: string = 'READ';
+	mode = 'READ';
 
 	constructor(private service: ClassificationService, private route: ActivatedRoute, private router: Router) { }
 

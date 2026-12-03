@@ -29,9 +29,9 @@ export class MetadataModalComponent implements OnInit, OnDestroy {
 
 	message: string = null;
 
-	disabled: boolean = false;
+	disabled = false;
 
-	isOldFormat: boolean = false;
+	isOldFormat = false;
 
 	page: Page = null;
 

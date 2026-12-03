@@ -17,7 +17,7 @@ import { PhoneNumberUtil } from 'google-libphonenumber';
 })
 export class PhoneNumberValidatorDirective implements Validator {
 
-	validate(control: AbstractControl): { [key: string]: any } | null {
+	validate(control: AbstractControl): Record<string, any> | null {
 		if (control.value != null && control.value !== '') {
 			try {
 				const phoneUtil = PhoneNumberUtil.getInstance();

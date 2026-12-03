@@ -35,8 +35,8 @@ import { LPGSyncTableComponent } from '../labeled-property-graph-sync/labeled-pr
 })
 export class SystemConfigurationComponent implements OnInit {
 
-    userName: string = "";
-    admin: boolean = false;
+    userName = "";
+    admin = false;
 
     private bsModalRef: BsModalRef;
     organizations: PageResult<Organization> = {
@@ -78,7 +78,7 @@ export class SystemConfigurationComponent implements OnInit {
             ignoreBackdropClick: true,
         });
 
-        (<EmailComponent>this.bsModalRef.content).onSuccess.subscribe(data => {
+        (this.bsModalRef.content as EmailComponent).onSuccess.subscribe(data => {
             this.bsModalRef.hide();
         });
     }

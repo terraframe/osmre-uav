@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, AfterViewInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
@@ -39,10 +39,10 @@ export class Page {
     styleUrls: ['./upload-modal.component.css'],
     imports: [FormsModule, BooleanFieldComponent, MetadataPageComponent]
 })
-export class CreateCollectionModalComponent implements OnInit, OnDestroy {
-	message: string = "";
+export class CreateCollectionModalComponent implements OnInit, OnDestroy, AfterViewInit {
+	message = "";
 
-	disabled: boolean = false;
+	disabled = false;
 
 	/*
 	 * List of hierarchies
@@ -74,7 +74,7 @@ export class CreateCollectionModalComponent implements OnInit, OnDestroy {
 	/*
 	 * Current page  
 	 */
-	hierarchyChange: boolean = false;
+	hierarchyChange = false;
 
 	/*
 	 * Current page  
@@ -95,7 +95,7 @@ export class CreateCollectionModalComponent implements OnInit, OnDestroy {
 		]
 	};
 
-	loading: boolean = false;
+	loading = false;
 
 	constructor(private event: EventService, private service: ManagementService, private metadataService: MetadataService, public bsModalRef: BsModalRef) {
 	}

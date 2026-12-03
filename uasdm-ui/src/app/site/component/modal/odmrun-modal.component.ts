@@ -4,7 +4,7 @@
 
   
 import { BrowserModule } from '@angular/platform-browser';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 import { ErrorHandler } from '@shared/component';
@@ -26,14 +26,14 @@ import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-f
     styleUrls: ['./odmrun-modal.component.css'],
     imports: [FormsModule, BooleanFieldComponent]
 })
-export class ODMRunModalComponent implements OnInit, OnDestroy {
-	message: string = "";
+export class ODMRunModalComponent implements OnInit, OnDestroy, AfterViewInit {
+	message = "";
 	
 	odmRun: ODMRun = null;
 	
 	config: ProcessConfig = null;
 
-	public loading: boolean = true;
+	public loading = true;
 	
 	constructor(private service: ManagementService, private modalService: BsModalService, public bsModalRef: BsModalRef) {
 	}
@@ -73,22 +73,22 @@ export class ODMRunModalComponent implements OnInit, OnDestroy {
 	}
 	
 	getRuntime(): string {
-		var delta = Math.abs(new Date(this.odmRun.runEnd).getTime() - new Date(this.odmRun.runStart).getTime()) / 1000;
+		let delta = Math.abs(new Date(this.odmRun.runEnd).getTime() - new Date(this.odmRun.runStart).getTime()) / 1000;
 
 		// calculate (and subtract) whole days
-		var days = Math.floor(delta / 86400);
+		const days = Math.floor(delta / 86400);
 		delta -= days * 86400;
 		
 		// calculate (and subtract) whole hours
-		var hours = Math.floor(delta / 3600) % 24;
+		const hours = Math.floor(delta / 3600) % 24;
 		delta -= hours * 3600;
 		
 		// calculate (and subtract) whole minutes
-		var minutes = Math.floor(delta / 60) % 60;
+		const minutes = Math.floor(delta / 60) % 60;
 		delta -= minutes * 60;
 		
 		// what's left is seconds
-		var seconds = Math.floor(delta) % 60;
+		const seconds = Math.floor(delta) % 60;
 		
 		if (days > 0) {
 			return days + " days " + hours + " hours " + minutes + " minutes " + seconds + " seconds";

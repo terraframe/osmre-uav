@@ -2,7 +2,7 @@
 ///
 ///
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, AfterViewInit } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
@@ -38,10 +38,10 @@ export class Page {
     styleUrls: ['./upload-modal.component.css'],
     imports: [FormsModule, MetadataPageComponent]
 })
-export class CreateStandaloneProductModalComponent implements OnInit, OnDestroy {
-	message: string = "";
+export class CreateStandaloneProductModalComponent implements OnInit, OnDestroy, AfterViewInit {
+	message = "";
 
-	disabled: boolean = false;
+	disabled = false;
 	
 	public component;
 	
@@ -50,7 +50,7 @@ export class CreateStandaloneProductModalComponent implements OnInit, OnDestroy 
 	/*
 	 * Current page  
 	 */
-	hierarchyChange: boolean = false;
+	hierarchyChange = false;
 
 	sensors: Sensor[] = [];
 	platforms: Platform[] = [];
@@ -70,7 +70,7 @@ export class CreateStandaloneProductModalComponent implements OnInit, OnDestroy 
 		]
 	};
 
-	loading: boolean = false;
+	loading = false;
 
 	constructor(private event: EventService, private service: ManagementService, private metadataService: MetadataService, public bsModalRef: BsModalRef) {
 	}
@@ -118,7 +118,7 @@ export class CreateStandaloneProductModalComponent implements OnInit, OnDestroy 
 	}
 
 	handleCreate(): void {
-		let payload = {
+		const payload = {
 			productGroupName: this.productGroupName,
 			component: this.component.id,
 			metadata: this.metadata

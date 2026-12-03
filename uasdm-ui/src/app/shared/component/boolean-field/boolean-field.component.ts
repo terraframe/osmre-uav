@@ -46,10 +46,10 @@ let nextBooleanFieldId = 0;
 })
 export class BooleanFieldComponent implements ControlValueAccessor, Validator, OnChanges {
 
-  @Input() value: boolean = false;
+  @Input() value = false;
 
   @Input({ transform: booleanAttribute })
-  disabled: boolean = false;
+  disabled = false;
 
   /**
    * When true, this field is invalid unless checked.
@@ -59,31 +59,31 @@ export class BooleanFieldComponent implements ControlValueAccessor, Validator, O
    *   <boolean-field required>
    */
   @Input({ transform: booleanAttribute })
-  required: boolean = false;
+  required = false;
 
-  @Input() requiredMessage: string = 'This field is required.';
+  @Input() requiredMessage = 'This field is required.';
 
   /**
    * Optional id. If not supplied, one is auto-generated.
    */
-  @Input() id: string = `boolean-field-${nextBooleanFieldId++}`;
+  @Input() id = `boolean-field-${nextBooleanFieldId++}`;
 
   /**
    * Localization key used to localize in the component template.
    */
-  @Input() localizeLabelKey: string = '';
+  @Input() localizeLabelKey = '';
 
   /**
    * Raw string label.
    */
-  @Input() label: string = '';
+  @Input() label = '';
 
   @Input({ transform: booleanAttribute })
-  inline: boolean = false;
+  inline = false;
 
   @Output() public valueChange = new EventEmitter<boolean>();
 
-  touched: boolean = false;
+  touched = false;
 
   private onChange: (value: boolean) => void = () => {};
   private onTouched: () => void = () => {};

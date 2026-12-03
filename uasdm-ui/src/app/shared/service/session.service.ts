@@ -31,7 +31,7 @@ export class SessionService implements OnDestroy {
 
 	login(username: string, password: string): Promise<User> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 
@@ -51,7 +51,7 @@ export class SessionService implements OnDestroy {
 
 	logout(): Promise<void> {
 
-		let headers = new HttpHeaders({
+		const headers = new HttpHeaders({
 			'Content-Type': 'application/json'
 		});
 

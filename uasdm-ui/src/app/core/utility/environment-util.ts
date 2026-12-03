@@ -7,7 +7,7 @@ import { environment } from "src/environments/environment";
 export default class EnvironmentUtil {
 
     static getApiUrl(): string {
-        let context = environment.apiUrl;
+        const context = environment.apiUrl;
 
         if (context == '.') {
             return "";

@@ -25,15 +25,15 @@ import { FormsModule } from '@angular/forms';
 })
 export class OrganizationSyncComponent implements OnInit {
 
-    isAdmin: boolean = false;
+    isAdmin = false;
 
     original: OrganizationSync;
     sync: OrganizationSync;
-    newInstance: boolean = false;
+    newInstance = false;
 
     message: string = null;
 
-    mode: string = 'READ';
+    mode = 'READ';
 
     constructor(
         private service: OrganizationSyncService,
