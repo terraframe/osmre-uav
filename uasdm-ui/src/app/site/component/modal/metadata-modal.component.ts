@@ -11,7 +11,7 @@ import { ErrorHandler } from '@shared/component';
 import { ManagementService } from '@site/service/management.service';
 
 import { Page, Selection } from '@site/model/management';
-import { NgIf } from '@angular/common';
+
 import { MetadataPageComponent } from '../metadata-page/metadata-page.component';
 
 @Component({
@@ -19,7 +19,7 @@ import { MetadataPageComponent } from '../metadata-page/metadata-page.component'
     selector: 'metadata-modal',
     templateUrl: './metadata-modal.component.html',
     styleUrls: [],
-    imports: [NgIf, MetadataPageComponent]
+    imports: [MetadataPageComponent]
 })
 export class MetadataModalComponent implements OnInit, OnDestroy {
 

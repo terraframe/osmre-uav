@@ -16,7 +16,7 @@ import { environment } from 'src/environments/environment';
 import { ConfigurationService } from '@core/service/configuration.service';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective } from 'ngx-bootstrap/dropdown';
-import { NgIf } from '@angular/common';
+
 
 
 
@@ -25,7 +25,7 @@ import { NgIf } from '@angular/common';
     selector: 'uasdm-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.css'],
-    imports: [RouterLink, BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective, RouterLinkActive, NgIf]
+    imports: [RouterLink, BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective, RouterLinkActive]
 })
 export class UasdmHeaderComponent {
     context: string;

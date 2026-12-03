@@ -12,7 +12,7 @@ import {
   Output,
   SimpleChanges
 } from '@angular/core';
-import { NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import {
   AbstractControl,
   ControlValueAccessor,
@@ -30,7 +30,7 @@ let nextBooleanFieldId = 0;
   selector: 'boolean-field',
   templateUrl: './boolean-field.component.html',
   styleUrls: ['./boolean-field.component.css'],
-  imports: [NgClass, NgIf, LocalizeComponent],
+  imports: [NgClass, LocalizeComponent],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

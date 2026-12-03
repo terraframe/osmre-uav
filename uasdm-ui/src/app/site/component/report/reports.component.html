@@ -9,7 +9,9 @@
   <div class="container-fluid px-3 pt-2">
 
     <!-- Compact processing bar -->
-    <processing-report *ngIf="admin"></processing-report>
+    @if (admin) {
+      <processing-report></processing-report>
+    }
 
     <!-- Title + underline + action -->
     <div class="section-header">
@@ -20,7 +22,7 @@
         class="btn btn-primary btn-sm"
         (click)="onExportCSV()"
         aria-label="Export report as CSV"
-      >
+        >
         Export CSV
       </button>
     </div>
@@ -28,12 +30,13 @@
     <!-- Table -->
     <div class="card card--table border-0 shadow-sm">
       <div class="table-responsive">
-        <generic-table
-          *ngIf="config != null"
-          [cols]="cols"
-          [config]="config"
-          (click)="onClick($event)"
-        ></generic-table>
+        @if (config != null) {
+          <generic-table
+            [cols]="cols"
+            [config]="config"
+            (click)="onClick($event)"
+          ></generic-table>
+        }
       </div>
     </div>
 

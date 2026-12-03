@@ -2,7 +2,7 @@
 ///
 ///
 
-import { CommonModule, NgIf } from '@angular/common';  
+  
 import { BrowserModule } from '@angular/platform-browser';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
@@ -31,7 +31,7 @@ import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-f
         fadeInOnEnterAnimation(),
         fadeOutOnLeaveAnimation()
     ],
-    imports: [NgIf, FormsModule, BooleanFieldComponent]
+    imports: [FormsModule, BooleanFieldComponent]
 })
 export class ODMRunModalComponent implements OnInit, OnDestroy {
 	message: string = "";

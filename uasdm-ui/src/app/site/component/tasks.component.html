@@ -8,71 +8,81 @@
   <div>
     <div class="row p-2 mb-0">
       <div class="col">
-        <div
-          *ngFor="let taskGroup of taskPage.resultSet | paginate: { id: 'tasks-pg-ctrl', itemsPerPage: taskPage.pageSize, currentPage: taskPage.pageNumber, totalItems: taskPage.count }; let idx=index"
-          class="card" style="background: none;border: none;">
-
-          <div class="card-header clickable">
-            <h4 class="card-title" style="display: inline-block; vertical-align: middle;">
-              <a data-toggle="collapse" (click)="setVisibility(taskGroup)" [attr.aria-expanded]="!isVisible(taskGroup)"
-                [attr.aria-controls]="'taskGroup'+ idx">
-                <h4>{{getTaskLabel(taskGroup)}}</h4>
-              </a>
-            </h4>
-
-            <span class="dot"
+        @for (taskGroup of taskPage.resultSet | paginate: { id: 'tasks-pg-ctrl', itemsPerPage: taskPage.pageSize, currentPage: taskPage.pageNumber, totalItems: taskPage.count }; track taskGroup; let idx = $index) {
+          <div
+            class="card" style="background: none;border: none;">
+            <div class="card-header clickable">
+              <h4 class="card-title" style="display: inline-block; vertical-align: middle;">
+                <a data-toggle="collapse" (click)="setVisibility(taskGroup)" [attr.aria-expanded]="!isVisible(taskGroup)"
+                  [attr.aria-controls]="'taskGroup'+ idx">
+                  <h4>{{getTaskLabel(taskGroup)}}</h4>
+                </a>
+              </h4>
+              <span class="dot"
               [ngClass]="{'success':taskGroup.status === 'Complete','warning':taskGroup.status === 'Warning', 'pending blink':taskGroup.status === 'Processing' || taskGroup.status === 'Running' || taskGroup.status === 'Pending' || taskGroup.status === 'Queued','fail':taskGroup.status === 'Failed'}"></span>
-
-            <button class="btn btn-default float-end" (click)="handleGotoTask(taskGroup)">
-              <span *ngIf="taskGroup.componentType === 'Collection'">View Collection</span>
-              <span *ngIf="taskGroup.componentType !== 'Collection'">View Product</span>
-            </button>
-
-            <div style="margin-top:10px;margin-bottom:0;color:grey;">
-              <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                  <li class="breadcrumb-item" *ngFor="let ancestor of taskGroup.ancestors">
-                    <span> <b>{{ancestor}}</b> </span>
-                  </li>
-                  <li class="breadcrumb-item active">
-                    {{taskGroup.label}}
-                  </li>
-                </ol>
-              </nav>
-            </div>
-
-          </div>
-
-          <div class="card-body bg-white" [isAnimated]="false" [collapse]="!isVisible(taskGroup)">
-            <i *ngIf="taskGroup.loading" class="fa fa-spinner fa-spin task-group-loading"></i>
-
-            <span *ngIf="!taskGroup.loading">
-              <div *ngFor="let taskGroupType of taskGroup.groups; let grpi=index">
-                <div *ngIf="taskGroupType.tasks.length > 0" [id]="'task'+ grpi">
-
-                  <!-- Upload Tasks -->
-                  <div *ngIf="taskGroupType.type === 'UPLOAD'">
-                    <tasks-panel [taskGroupType]="taskGroupType" [groupTypeId]="grpi" [taskCategory]="'Upload'">
-                    </tasks-panel>
-                  </div>
-
-                  <!-- Process Tasks -->
-                  <div *ngIf="taskGroupType.type === 'PROCESS'">
-                    <tasks-panel [taskGroupType]="taskGroupType" [groupTypeId]="grpi" [taskCategory]="'Process'">
-                    </tasks-panel>
-                  </div>
-
-                  <!-- Store Tasks -->
-                  <div *ngIf="taskGroupType.type === 'STORE'">
-                    <tasks-panel [taskGroupType]="taskGroupType" [groupTypeId]="grpi" [taskCategory]="'Store'">
-                    </tasks-panel>
-                  </div>
-
-                </div>
+              <button class="btn btn-default float-end" (click)="handleGotoTask(taskGroup)">
+                @if (taskGroup.componentType === 'Collection') {
+                  <span>View Collection</span>
+                }
+                @if (taskGroup.componentType !== 'Collection') {
+                  <span>View Product</span>
+                }
+              </button>
+              <div style="margin-top:10px;margin-bottom:0;color:grey;">
+                <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    @for (ancestor of taskGroup.ancestors; track ancestor) {
+                      <li class="breadcrumb-item">
+                        <span> <b>{{ancestor}}</b> </span>
+                      </li>
+                    }
+                    <li class="breadcrumb-item active">
+                      {{taskGroup.label}}
+                    </li>
+                  </ol>
+                </nav>
               </div>
-            </span>
+            </div>
+            <div class="card-body bg-white" [isAnimated]="false" [collapse]="!isVisible(taskGroup)">
+              @if (taskGroup.loading) {
+                <i class="fa fa-spinner fa-spin task-group-loading"></i>
+              }
+              @if (!taskGroup.loading) {
+                <span>
+                  @for (taskGroupType of taskGroup.groups; track taskGroupType; let grpi = $index) {
+                    <div>
+                      @if (taskGroupType.tasks.length > 0) {
+                        <div [id]="'task'+ grpi">
+                          <!-- Upload Tasks -->
+                          @if (taskGroupType.type === 'UPLOAD') {
+                            <div>
+                              <tasks-panel [taskGroupType]="taskGroupType" [groupTypeId]="grpi" [taskCategory]="'Upload'">
+                              </tasks-panel>
+                            </div>
+                          }
+                          <!-- Process Tasks -->
+                          @if (taskGroupType.type === 'PROCESS') {
+                            <div>
+                              <tasks-panel [taskGroupType]="taskGroupType" [groupTypeId]="grpi" [taskCategory]="'Process'">
+                              </tasks-panel>
+                            </div>
+                          }
+                          <!-- Store Tasks -->
+                          @if (taskGroupType.type === 'STORE') {
+                            <div>
+                              <tasks-panel [taskGroupType]="taskGroupType" [groupTypeId]="grpi" [taskCategory]="'Store'">
+                              </tasks-panel>
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  }
+                </span>
+              }
+            </div>
           </div>
-        </div>
+        }
 
         <pagination-controls id="tasks-pg-ctrl" (pageChange)="onPageChange($event)"></pagination-controls>
       </div>
@@ -90,78 +100,80 @@
     <div class="col-sm-10">
       <div id="tasks">
 
-        <div *ngIf="messages && messages.count > 0">
-          <h2>Tasks</h2>
-
-          <div id="tasks-container">
-            <div class="row">
-              <h3 class="col-sm-7">Issue</h3>
-              <h3 class="col-sm-5" style="text-align:right; padding-right: 8em">Actions</h3>
-            </div>
-            <div class="card border border-default mb-2"
-              *ngFor="let message of messages.resultSet | paginate: {id: 'message-pg-ctrl', itemsPerPage: messages.pageSize, currentPage: messages.pageNumber, totalItems: messages.count }">
-
-              <div class="card-body bg-default">
-                <div class="row">
-                  <ng-container [ngSwitch]="message.type">
-                    <ng-container *ngSwitchCase="'MissingMetadataMessage'">
-                      <div class="col-sm-7">
-                        <div>
-                          <span class="dot pending" style="margin-left:0;"></span>
-                          {{message.message}}
-                        </div>
-                        <div style="margin-top:10px;margin-bottom:0;color:grey;">
-                          <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
-                            <ol class="breadcrumb">
-                              <li class="breadcrumb-item" *ngFor="let ancestor of message.data.ancestors">
-                                <span> <b>{{ancestor}}</b> </span>
-                              </li>
-                              <li class="breadcrumb-item active">
-                                <a (click)="handleGoto(message.collectionId)" style="color: #007276;">
-                                  {{message.data.collectionName}}</a>
-                              </li>
-                            </ol>
-                          </nav>
-                        </div>
-                      </div>
-                      <div class="col-sm-5" style="text-align: right;">
-                        <div>
-                          <button class="btn btn-default" (click)="handleGoto(message.data.collectionId)">
-                            View Collection
-                          </button>
-                          <button style="margin-left: 10px;" class="btn btn-primary" (click)="handleMessage(message)">
-                            Add Metadata
-                          </button>
-                        </div>
-                      </div>
-                    </ng-container>
-                    <ng-container *ngSwitchDefault>
-                      <div class="col-sm-7">
-                        <div>
-                          <span class="dot pending" style="margin-left:0;"></span>
-                          {{message.message}}
-                        </div>
-                      </div>
-                      <div class="col-sm-5" style="text-align: right;">
-                        <div>
-                          <button class="btn btn-default" (click)="handleGoto(message.data.component)">
-                            View Collection
-                          </button>
-                        </div>
-                      </div>
-                    </ng-container>
-                  </ng-container>
-                </div>
+        @if (messages && messages.count > 0) {
+          <div>
+            <h2>Tasks</h2>
+            <div id="tasks-container">
+              <div class="row">
+                <h3 class="col-sm-7">Issue</h3>
+                <h3 class="col-sm-5" style="text-align:right; padding-right: 8em">Actions</h3>
               </div>
-
-            </div>
-            <div class="row">
-              <pagination-controls id="message-pg-ctrl" (pageChange)="onMessagePageChange($event)">
-              </pagination-controls>
+              @for (message of messages.resultSet | paginate: {id: 'message-pg-ctrl', itemsPerPage: messages.pageSize, currentPage: messages.pageNumber, totalItems: messages.count }; track message) {
+                <div class="card border border-default mb-2"
+                  >
+                  <div class="card-body bg-default">
+                    <div class="row">
+                      @switch (message.type) {
+                        @case ('MissingMetadataMessage') {
+                          <div class="col-sm-7">
+                            <div>
+                              <span class="dot pending" style="margin-left:0;"></span>
+                              {{message.message}}
+                            </div>
+                            <div style="margin-top:10px;margin-bottom:0;color:grey;">
+                              <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                  @for (ancestor of message.data.ancestors; track ancestor) {
+                                    <li class="breadcrumb-item">
+                                      <span> <b>{{ancestor}}</b> </span>
+                                    </li>
+                                  }
+                                  <li class="breadcrumb-item active">
+                                    <a (click)="handleGoto(message.collectionId)" style="color: #007276;">
+                                    {{message.data.collectionName}}</a>
+                                  </li>
+                                </ol>
+                              </nav>
+                            </div>
+                          </div>
+                          <div class="col-sm-5" style="text-align: right;">
+                            <div>
+                              <button class="btn btn-default" (click)="handleGoto(message.data.collectionId)">
+                                View Collection
+                              </button>
+                              <button style="margin-left: 10px;" class="btn btn-primary" (click)="handleMessage(message)">
+                                Add Metadata
+                              </button>
+                            </div>
+                          </div>
+                        }
+                        @default {
+                          <div class="col-sm-7">
+                            <div>
+                              <span class="dot pending" style="margin-left:0;"></span>
+                              {{message.message}}
+                            </div>
+                          </div>
+                          <div class="col-sm-5" style="text-align: right;">
+                            <div>
+                              <button class="btn btn-default" (click)="handleGoto(message.data.component)">
+                                View Collection
+                              </button>
+                            </div>
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+              <div class="row">
+                <pagination-controls id="message-pg-ctrl" (pageChange)="onMessagePageChange($event)">
+                </pagination-controls>
+              </div>
             </div>
           </div>
-
-        </div>
+        }
 
       </div>
     </div>
@@ -178,7 +190,7 @@
       <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
           <a class="nav-link" [ngClass]="{'active' : activeTab === 'all'}" role="tab" data-toggle="tab"
-            (click)="onTabClick($event, 'all')">All</a>
+          (click)="onTabClick($event, 'all')">All</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" [ngClass]="{'active' : activeTab === 'action-required'}" role="tab" data-toggle="tab"
@@ -186,29 +198,35 @@
             Action Required
           </a>
         </li>
-        <!-- 
+        <!--
         <li>
           <a role="tab" data-toggle="tab" (click)="onTabClick($event, 'success')">Successful</a>
         </li>
- -->
+        -->
       </ul>
 
       <div class="tab-content">
 
-        <div *ngIf="activeTab === 'action-required'" class="tab-pane active" id="action-required">
-          <ng-container [ngTemplateOutlet]="tabTemplate">
-          </ng-container>
-        </div>
+        @if (activeTab === 'action-required') {
+          <div class="tab-pane active" id="action-required">
+            <ng-container [ngTemplateOutlet]="tabTemplate">
+            </ng-container>
+          </div>
+        }
 
-        <div *ngIf="activeTab === 'success'" class="tab-pane active" id="success">
-          <ng-container [ngTemplateOutlet]="tabTemplate">
-          </ng-container>
-        </div>
+        @if (activeTab === 'success') {
+          <div class="tab-pane active" id="success">
+            <ng-container [ngTemplateOutlet]="tabTemplate">
+            </ng-container>
+          </div>
+        }
 
-        <div *ngIf="activeTab === 'all'" class="tab-pane active" id="all">
-          <ng-container [ngTemplateOutlet]="tabTemplate">
-          </ng-container>
-        </div>
+        @if (activeTab === 'all') {
+          <div class="tab-pane active" id="all">
+            <ng-container [ngTemplateOutlet]="tabTemplate">
+            </ng-container>
+          </div>
+        }
 
       </div>
     </div>

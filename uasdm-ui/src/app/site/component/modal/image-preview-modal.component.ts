@@ -8,7 +8,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { ErrorHandler } from '@shared/component';
 
 import { ManagementService } from '@site/service/management.service';
-import { NgIf } from '@angular/common';
+
 import { SafeHtmlPipe } from '@shared/pipe/safe-html.pipe';
 
 
@@ -17,7 +17,7 @@ import { SafeHtmlPipe } from '@shared/pipe/safe-html.pipe';
     selector: 'image-preview-modal',
     templateUrl: './image-preview-modal.component.html',
     styleUrls: ['./image-preview-modal.component.css'],
-    imports: [NgIf, SafeHtmlPipe]
+    imports: [SafeHtmlPipe]
 })
 export class ImagePreviewModalComponent {
 

@@ -23,7 +23,7 @@ import { ManagementService } from '@site/service/management.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NgxFileDropEntry, NgxFileDropModule } from 'ngx-file-drop';
 import { FormsModule } from '@angular/forms';
-import { NgIf, NgFor, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-field.component';
 
 type SupportedRow = { type: string; formats: string };
@@ -39,7 +39,7 @@ type SupportedRow = { type: string; formats: string };
 		fadeInOnEnterAnimation(),
 		fadeOutOnLeaveAnimation()
 	],
-	imports: [FormsModule, NgIf, BooleanFieldComponent, NgFor, NgxFileDropModule, DecimalPipe]
+	imports: [FormsModule, BooleanFieldComponent, NgxFileDropModule, DecimalPipe]
 })
 export class TusUploadModalComponent implements OnInit, OnDestroy {
 

@@ -13,7 +13,7 @@ import { PlatformService } from '@site/service/platform.service';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { GenericTableColumn, GenericTableConfig, TableEvent } from '@shared/model/generic-table';
-import { NgIf } from '@angular/common';
+
 import { GenericTableComponent } from '@shared/component/generic-table/generic-table.component';
 
 @Component({
@@ -21,7 +21,7 @@ import { GenericTableComponent } from '@shared/component/generic-table/generic-t
     selector: 'platforms',
     templateUrl: './platforms.component.html',
     styleUrls: ['./platforms.css'],
-    imports: [NgIf, GenericTableComponent]
+    imports: [GenericTableComponent]
 })
 export class PlatformsComponent implements OnInit {
     bsModalRef: BsModalRef;

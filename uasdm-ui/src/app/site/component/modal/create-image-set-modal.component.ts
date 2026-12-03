@@ -9,7 +9,7 @@ import { ErrorHandler } from '@shared/component';
 
 import { SiteEntity, ImageSet } from '@site/model/management';
 import { FormsModule } from '@angular/forms';
-import { NgFor, NgIf } from '@angular/common';
+
 import { ForbiddenNameDirective } from '@site/directive/forbidden-name.directive';
 import { ImageSetService } from '@site/service/image-set.service';
 import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-field.component';
@@ -21,7 +21,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     standalone: true,
     selector: 'create-image-set-modal',
     templateUrl: './create-image-set-modal.component.html',
-    imports: [FormsModule, NgIf, NgFor, ForbiddenNameDirective, BooleanFieldComponent]
+    imports: [FormsModule, ForbiddenNameDirective, BooleanFieldComponent]
 })
 export class CreateImageSetModalComponent implements OnInit, OnDestroy {
 

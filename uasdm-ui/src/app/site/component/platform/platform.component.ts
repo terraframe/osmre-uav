@@ -17,7 +17,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '@shared/service/auth.service';
 import { UasdmHeaderComponent } from '@shared/component/header/header.component';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-field.component';
 
@@ -26,7 +26,7 @@ import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-f
     selector: 'platform',
     templateUrl: './platform.component.html',
     styleUrls: ['./platform.component.css'],
-    imports: [UasdmHeaderComponent, NgIf, FormsModule, NgFor, BooleanFieldComponent, RouterLink]
+    imports: [UasdmHeaderComponent, FormsModule, BooleanFieldComponent, RouterLink]
 })
 export class PlatformComponent implements OnInit {
     

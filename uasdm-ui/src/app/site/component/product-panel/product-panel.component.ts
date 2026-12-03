@@ -28,7 +28,7 @@ import { ErrorHandler } from '@shared/component';
 import { LocalizedValue } from '@shared/model/organization';
 import { ShareProductModalComponent } from '../modal/share-product-modal.component';
 import { FormsModule } from '@angular/forms';
-import { NgFor, NgIf, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { PopoverDirective } from 'ngx-bootstrap/popover';
 import { SafeHtmlPipe } from '@shared/pipe/safe-html.pipe';
 
@@ -43,7 +43,7 @@ import { SafeHtmlPipe } from '@shared/pipe/safe-html.pipe';
         bounceInOnEnterAnimation(),
         bounceOutOnLeaveAnimation()
     ],
-    imports: [FormsModule, NgFor, NgIf, NgClass, PopoverDirective, SafeHtmlPipe]
+    imports: [FormsModule, NgClass, PopoverDirective, SafeHtmlPipe]
 })
 export class ProductPanelComponent implements OnDestroy {
 

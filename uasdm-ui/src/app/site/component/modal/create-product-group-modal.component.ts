@@ -12,7 +12,7 @@ import { SiteEntity, ProcessConfig, Product } from '@site/model/management';
 import { Subject } from 'rxjs';
 import { ProductService } from '@site/service/product.service';
 import { FormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
+
 import { ForbiddenNameDirective } from '../../directive/forbidden-name.directive';
 
 
@@ -21,7 +21,7 @@ import { ForbiddenNameDirective } from '../../directive/forbidden-name.directive
     selector: 'create-product-group-modal',
     templateUrl: './create-product-group-modal.component.html',
     styleUrls: [],
-    imports: [FormsModule, NgIf, ForbiddenNameDirective]
+    imports: [FormsModule, ForbiddenNameDirective]
 })
 export class CreateProductGroupModalComponent {
 

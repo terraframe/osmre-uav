@@ -11,7 +11,7 @@ import { GenericTableColumn, GenericTableConfig, TableEvent } from '@shared/mode
 import { environment } from 'src/environments/environment';
 import { AuthService } from '@shared/service/auth.service';
 import { UasdmHeaderComponent } from '@shared/component/header/header.component';
-import { NgIf } from '@angular/common';
+
 import { ProcessingReportComponent } from '../processing-report/processing-report.component';
 import { GenericTableComponent } from '@shared/component/generic-table/generic-table.component';
 
@@ -22,7 +22,7 @@ import { GenericTableComponent } from '@shared/component/generic-table/generic-t
     selector: 'reports',
     templateUrl: './reports.component.html',
     styleUrls: ['./reports.css'],
-    imports: [UasdmHeaderComponent, NgIf, ProcessingReportComponent, GenericTableComponent]
+    imports: [UasdmHeaderComponent, ProcessingReportComponent, GenericTableComponent]
 })
 export class ReportsComponent implements OnInit {
     message: string = null;

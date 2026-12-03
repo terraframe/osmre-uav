@@ -23,7 +23,7 @@ import {
 	fadeInOnEnterAnimation,
 	fadeOutOnLeaveAnimation
 } from 'angular-animations';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { MetadataPageComponent } from '../metadata-page/metadata-page.component';
 
@@ -43,7 +43,7 @@ export class Page {
         fadeInOnEnterAnimation(),
         fadeOutOnLeaveAnimation()
     ],
-    imports: [NgIf, FormsModule, NgFor, MetadataPageComponent]
+    imports: [FormsModule, MetadataPageComponent]
 })
 export class CreateStandaloneProductModalComponent implements OnInit, OnDestroy {
 	message: string = "";

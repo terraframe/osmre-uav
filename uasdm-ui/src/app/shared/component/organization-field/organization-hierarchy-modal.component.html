@@ -12,15 +12,19 @@
 <div>
   <!-- <h3>Organization Hierarchy</h3> -->
   <div class="modal-body" tabindex="-1" role="dialog">
-    <div *ngIf="message != null" class="alert alert-danger" role="alert">{{message}}</div>
+    @if (message != null) {
+      <div class="alert alert-danger" role="alert">{{message}}</div>
+    }
     <div class="form-group">
 
       <div class="row" style="margin-right: 10px;">
         <div class="col-md-12">
           <div class="tree">
 
-            <tree-root *ngIf="nodes.length > 0" #tree [options]="options" [nodes]="nodes">
-            </tree-root>
+            @if (nodes.length > 0) {
+              <tree-root #tree [options]="options" [nodes]="nodes">
+              </tree-root>
+            }
           </div>
         </div>
       </div>

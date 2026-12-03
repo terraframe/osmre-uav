@@ -8,7 +8,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Account, UserInvite } from '../../model/account';
 
 import { AccountService } from '../../service/account.service';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { LocalizeComponent } from '@shared/component/localize/localize.component';
 import { OrganizationFieldComponent } from '@shared/component/organization-field/organization-field.component';
@@ -20,7 +20,7 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
     selector: 'account-invite',
     templateUrl: './account-invite.component.html',
     styles: [],
-    imports: [NgIf, FormsModule, LocalizeComponent, OrganizationFieldComponent, NgFor, BooleanFieldComponent, LocalizePipe]
+    imports: [FormsModule, LocalizeComponent, OrganizationFieldComponent, BooleanFieldComponent, LocalizePipe]
 })
 export class AccountInviteComponent {
 	invite: UserInvite;

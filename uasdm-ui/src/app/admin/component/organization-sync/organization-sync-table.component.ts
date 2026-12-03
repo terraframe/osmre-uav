@@ -13,7 +13,7 @@ import { Subject } from 'rxjs';
 import { GenericTableColumn, GenericTableConfig, TableEvent } from '@shared/model/generic-table';
 import { OrganizationSync } from '@shared/model/organization';
 import { OrganizationSyncService } from '@shared/service/organization-sync.service';
-import { NgIf } from '@angular/common';
+
 import { GenericTableComponent } from '@shared/component/generic-table/generic-table.component';
 
 @Component({
@@ -21,7 +21,7 @@ import { GenericTableComponent } from '@shared/component/generic-table/generic-t
     selector: 'organization-sync-table',
     templateUrl: './organization-sync-table.component.html',
     styleUrls: ['./organization-sync-table.css'],
-    imports: [NgIf, GenericTableComponent]
+    imports: [GenericTableComponent]
 })
 export class OrganizationSyncTableComponent implements OnInit {
     bsModalRef: BsModalRef;

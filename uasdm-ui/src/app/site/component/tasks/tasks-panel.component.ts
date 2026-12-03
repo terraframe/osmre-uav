@@ -13,7 +13,7 @@ import { ManagementService } from '@site/service/management.service';
 import { ODMRunModalComponent } from '../modal/odmrun-modal.component';
 import { ProcessRunModalComponent } from '../modal/process-run-modal.component';
 import { getRuntimeDisplay } from '@site/model/odmrun';
-import { NgClass, NgFor, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { CollapseDirective } from 'ngx-bootstrap/collapse';
 import { IdmDatePipe } from '@shared/pipe/idmdate.pipe';
 
@@ -23,7 +23,7 @@ import { IdmDatePipe } from '@shared/pipe/idmdate.pipe';
     selector: 'tasks-panel',
     templateUrl: './tasks-panel.component.html',
     styleUrls: ['./tasks-panel.css'],
-    imports: [NgClass, CollapseDirective, NgFor, NgIf, IdmDatePipe]
+    imports: [NgClass, CollapseDirective, IdmDatePipe]
 })
 export class TasksPanelComponent implements OnInit {
 

@@ -26,7 +26,7 @@ import {
 import { ArtifactPageComponent } from './artifact-page.component';
 import { RunProcessModalComponent } from './run-process-modal.component';
 import { environment } from 'src/environments/environment';
-import { NgIf, NgFor, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { CreateProductGroupModalComponent } from './create-product-group-modal.component';
 import { UserAccessModalComponent } from './user-access-modal.component';
 import { ImagePreviewModalComponent } from './image-preview-modal.component';
@@ -57,9 +57,7 @@ import { ImageSetService } from '@site/service/image-set.service';
     slideInRightOnEnterAnimation(),
   ],
   imports: [
-    NgIf,
     RouterLink,
-    NgFor,
     TabsetComponent,
     TabDirective,
     NgClass,
@@ -68,8 +66,8 @@ import { ImageSetService } from '@site/service/image-set.service';
     NgxPaginationModule,
     SafeHtmlPipe,
     IdmDatePipe,
-    ContextMenuModule,
-  ],
+    ContextMenuModule
+],
 })
 export class CollectionModalComponent implements OnInit, OnDestroy {
   entity: SiteEntity;

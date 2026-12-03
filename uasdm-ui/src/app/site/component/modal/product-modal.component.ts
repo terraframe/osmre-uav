@@ -23,7 +23,7 @@ import {
 } from 'angular-animations';
 import { environment } from 'src/environments/environment';
 import { MetadataModalComponent } from './metadata-modal.component';
-import { NgIf, NgFor } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { TabsetComponent, TabDirective } from 'ngx-bootstrap/tabs';
 import { NgxPaginationModule } from 'ngx-pagination';
@@ -42,7 +42,7 @@ import { IdmDatePipe } from '@shared/pipe/idmdate.pipe';
         fadeOutOnLeaveAnimation(),
         bounceInOnEnterAnimation()
     ],
-    imports: [NgIf, NgFor, RouterLink, TabsetComponent, TabDirective, NgxPaginationModule, ArtifactPageComponent, CollectionModalComponent, SafeHtmlPipe, IdmDatePipe]
+    imports: [RouterLink, TabsetComponent, TabDirective, NgxPaginationModule, ArtifactPageComponent, CollectionModalComponent, SafeHtmlPipe, IdmDatePipe]
 })
 export class ProductModalComponent implements OnInit {
 	product: ProductDetail;

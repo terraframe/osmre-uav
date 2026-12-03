@@ -4,12 +4,14 @@
 
 -->
 <div>
-<!-- 	<uasdm-header></uasdm-header> -->
+  <!-- 	<uasdm-header></uasdm-header> -->
 
-<!-- 	<div id="app-container" class="container"> -->
+  <!-- 	<div id="app-container" class="container"> -->
 
-		<!-- <h4>{{_metadata.title}}</h4> -->
+  <!-- <h4>{{_metadata.title}}</h4> -->
 
-		<generic-table *ngIf="config != null" [cols]="cols" [config]="config" [refresh]="refresh" [baseUrl]="_metadata.baseUrl" (click)="onClick($event)"></generic-table>		
+  @if (config != null) {
+    <generic-table [cols]="cols" [config]="config" [refresh]="refresh" [baseUrl]="_metadata.baseUrl" (click)="onClick($event)"></generic-table>
+  }
 <!-- 	</div> -->
 </div>

@@ -5,14 +5,14 @@
 import { Component, OnInit, OnDestroy, Output, EventEmitter, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { LayerColor, StacCollection } from '@site/model/layer';
 import { CollectionProductView } from '@site/model/management';
-import { NgIf } from '@angular/common';
+
 
 @Component({
     selector: 'legend-panel',
     templateUrl: './legend-panel.component.html',
     styleUrls: ['./legend-panel.css'],
     standalone: true,
-    imports: [NgIf]
+    imports: []
 })
 export class LegendPanelComponent implements OnChanges, OnInit {
 

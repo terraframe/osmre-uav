@@ -3,46 +3,50 @@
 
 
 -->
-<div *ngIf="invite != null" class="modal-body">
-
-  <div class="modal-title-container">
-    <h3>Invite a User</h3>
-  </div>
-  
-  <form #form="ngForm" (ngSubmit)="form.valid && onSubmit()">
-    <div class="form-group">
-      <label class="form-label">
-        <localize key="account.email"></localize>
-      </label>
-      <input type="text" [(ngModel)]="invite.email" name="email" required #aemail="ngModel" email>
-      <div *ngIf="aemail.errors?.email && invite.email && invite.email.length > 0" class="inline-error-message">
-        <localize key="account.email.validation"></localize>
-      </div>
+@if (invite != null) {
+  <div class="modal-body">
+    <div class="modal-title-container">
+      <h3>Invite a User</h3>
     </div>
-    <div class="form-group">
-      <label class="form-label">Organization</label>
-      <organization-field 
-        name="organization" [(value)]="invite.organization" [disabled]="false">
-      </organization-field>
-    </div>
-
-    <div *ngFor="let group of invite.groups">
-      <div>
-        <h3>
-          <localize [key]="'com.runwaysdk.ui.userstable.UsersTable.' + group.name"></localize>
-        </h3>
-      </div>
-      <hr>
+    <form #form="ngForm" (ngSubmit)="form.valid && onSubmit()">
       <div class="form-group">
-        <div *ngFor="let role of group.roles">
-          <boolean-field [(value)]="role.assigned" [label]="role.displayLabel"></boolean-field>
-        </div>
+        <label class="form-label">
+          <localize key="account.email"></localize>
+        </label>
+        <input type="text" [(ngModel)]="invite.email" name="email" required #aemail="ngModel" email>
+        @if (aemail.errors?.email && invite.email && invite.email.length > 0) {
+          <div class="inline-error-message">
+            <localize key="account.email.validation"></localize>
+          </div>
+        }
       </div>
+      <div class="form-group">
+        <label class="form-label">Organization</label>
+        <organization-field
+          name="organization" [(value)]="invite.organization" [disabled]="false">
+        </organization-field>
+      </div>
+      @for (group of invite.groups; track group) {
+        <div>
+          <div>
+            <h3>
+              <localize [key]="'com.runwaysdk.ui.userstable.UsersTable.' + group.name"></localize>
+            </h3>
+          </div>
+          <hr>
+            <div class="form-group">
+              @for (role of group.roles; track role) {
+                <div>
+                  <boolean-field [(value)]="role.assigned" [label]="role.displayLabel"></boolean-field>
+                </div>
+              }
+            </div>
+          </div>
+        }
+        <div class="btn-holder" style="text-align: right;">
+          <input type="button" [value]="'dataset.cancel' | localize" class="btn btn-default" (click)="cancel()" />
+          <input type="submit" [value]="'dataset.submit' | localize" class="btn btn-primary" [disabled]="!(form.valid)" />
+        </div>
+      </form>
     </div>
-
-    <div class="btn-holder" style="text-align: right;">
-      <input type="button" [value]="'dataset.cancel' | localize" class="btn btn-default" (click)="cancel()" />
-      <input type="submit" [value]="'dataset.submit' | localize" class="btn btn-primary" [disabled]="!(form.valid)" />
-    </div>
-  </form>
-</div>
+  }

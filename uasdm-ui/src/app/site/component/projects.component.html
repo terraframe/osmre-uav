@@ -5,183 +5,211 @@
 -->
 <!-- Template for search results -->
 <ng-template #bsItemTemplate let-match="match" let-query="query">
-  <ng-container *ngIf="match.item.type != null && match.item.type === 'LOCATION'">
+  @if (match.item.type != null && match.item.type === 'LOCATION') {
     <span>
       <i class="fa fa-map"></i>
     </span>
     <b>{{ match.item.label}} : {{ match.item.typeLabel}}</b>
-  </ng-container>
+  }
 
-  <ng-container *ngIf="match.item.type == null || match.item.type !== 'LOCATION'">
-    <span *ngIf="match.item.filename == null">
-      <i class="fa fa-folder-open"></i>
-    </span>
-    <span *ngIf="match.item.filename != null">
-      <i class="fa fa-file"></i>
-    </span>
-    <span>
-      <span *ngFor="let site of match.item.hierarchy; index as i">
-        {{site.label}} /
-        <!-- <span *ngIf="i < (match.item.hierarchy.length -1)">/</span> -->
+  @if (match.item.type == null || match.item.type !== 'LOCATION') {
+    @if (match.item.filename == null) {
+      <span>
+        <i class="fa fa-folder-open"></i>
       </span>
+    }
+    @if (match.item.filename != null) {
+      <span>
+        <i class="fa fa-file"></i>
+      </span>
+    }
+    <span>
+      @for (site of match.item.hierarchy; track site; let i = $index) {
+        <span>
+          {{site.label}} /
+          <!-- <span *ngIf="i < (match.item.hierarchy.length -1)">/</span> -->
+        </span>
+      }
     </span>
     <b>{{ match.item.label}}</b>
-  </ng-container>
+  }
 </ng-template>
 
 <!-- Template for showing the hierarchy locations within a selected location -->
 <ng-template #locations>
-  <ng-container *ngFor="let type of types">
+  @for (type of types; track type) {
     <div class="row">
       <div class="col-md-12">
         <a (click)="onContentChange(type)">
           <h3>
             {{type.label.localizedValue}}(s)
-            <i *ngIf="content === type.code" class="fa fa-caret-down"></i>
-            <i *ngIf="content !== type.code" class="fa fa-caret-right"></i>
+            @if (content === type.code) {
+              <i class="fa fa-caret-down"></i>
+            }
+            @if (content !== type.code) {
+              <i class="fa fa-caret-right"></i>
+            }
           </h3>
-
-          <span *ngIf="!tilesLoaded float-end">
-            <i class="fa fa-spinner fa-spin"></i>
-            Loading tiles
-          </span>
+          @if (!tilesLoaded) {
+            <span>
+              <i class="fa fa-spinner fa-spin"></i>
+              Loading tiles
+            </span>
+          }
         </a>
         <div [collapse]="content !== type.code">
           <hr>
-          <div class="list-group" *ngIf="content === type.code">
-            <ng-container *ngIf="children.length > 0">
-              <div *ngFor="let child of children; let i = index" [@fadeInOnEnter] class="list-group-item">
-                <a [@fadeInOnEnter] (click)="handleHierarchyClick(child)">
-                  <h5 style="word-break: break-all;">{{child.properties.displayLabel.localizedValue}}</h5>
-                </a>
+            @if (content === type.code) {
+              <div class="list-group">
+                @if (children.length > 0) {
+                  @for (child of children; track child; let i = $index) {
+                    <div [@fadeInOnEnter] class="list-group-item">
+                      <a [@fadeInOnEnter] (click)="handleHierarchyClick(child)">
+                        <h5 style="word-break: break-all;">{{child.properties.displayLabel.localizedValue}}</h5>
+                      </a>
+                    </div>
+                  }
+                }
+                @if (children.length === 0) {
+                  <span>
+                    <h4>No {{type.label.localizedValue}}(s) in this area.</h4>
+                  </span>
+                }
               </div>
-            </ng-container>
-            <ng-container *ngIf="children.length === 0">
-              <span>
-                <h4>No {{type.label.localizedValue}}(s) in this area.</h4>
-              </span>
-            </ng-container>
+            }
           </div>
         </div>
       </div>
-    </div>
-  </ng-container>
-</ng-template>
+    }
+  </ng-template>
 
-<!-- Template for showing the sites within a selected location -->
-<ng-template #sites>
-  <div class="row">
-    <div class="col-md-12">
-      <div class="row" style="margin-right: 10px;">
-        <div class="col-sm-12" style="text-align: right; padding-top: 10px; padding-right: 0;">
-          <button type="button"
-            class="advanced-filter btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 advanced-filter fs-6"
-            (click)="onFilterOpen()" title="Show advanced filters">
-            <i class="fa" [ngClass]="{'fa-filter' : !hasFilter, 'fa-funnel-dollar': hasFilter}" aria-hidden="true"></i>
-            <span>Advanced filter</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="list-group">
-
-        <!-- If -->
-        <div *ngIf="nodes.length < 1 && breadcrumbs.length === 0" [@fadeInOnEnter]
-          style="padding: 20px;text-align: center;color: grey;">
-          <span *ngIf="loadingSites">
-            <h4>
-              <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
-              Loading Sites
-            </h4>
-          </span>
-
-          <span *ngIf="!loadingSites">
-            <h4>No Sites in this area.</h4>
-            <p>
-              Zoom out to find sites in other areas of the map.
-            </p>
-          </span>
+  <!-- Template for showing the sites within a selected location -->
+  <ng-template #sites>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="row" style="margin-right: 10px;">
+          <div class="col-sm-12" style="text-align: right; padding-top: 10px; padding-right: 0;">
+            <button type="button"
+              class="advanced-filter btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 advanced-filter fs-6"
+              (click)="onFilterOpen()" title="Show advanced filters">
+              <i class="fa" [ngClass]="{'fa-filter' : !hasFilter, 'fa-funnel-dollar': hasFilter}" aria-hidden="true"></i>
+              <span>Advanced filter</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Else -->
-        <div *ngIf="nodes.length < 1 && breadcrumbs.length > 0" [@fadeInOnEnter]
-          style="padding: 20px;text-align: center;color: grey;">
-          <h4>No data at this level.</h4>
-          <p>
-            Create data containers as part of the upload process.
-          </p>
-        </div>
+        <div class="list-group">
 
-        <div *ngFor="let node of nodes; let i = index" [@fadeInOnEnter] class="list-group-item">
-
-          <!-- Two column layout -->
-          <div [@fadeInOnEnter] style="border-left: solid 15px;" class="card card-default clickable"
-            *ngIf="getMetadata(node).root" [ngClass]="{'active': hoverFeatureId === node.id}"
-            (click)="select(node, null, $event)" (mouseenter)="onListEntityHover($event, node)"
-            (mouseleave)="onListEntityHoverOff()">
-
-            <!-- <div class="card-header">Header</div> -->
-            <div class="card-body card-5-7">
-              <div>
-                <!-- <i class="fas fa-map-marker-alt" style="font-size: 50px;"></i> -->
-                <h4
-                  style="word-break: break-all; border-bottom-color:rgba(195, 195, 195, 0.3); border-bottom-style:inset; border-bottom-width: 2px; margin-bottom:10px; padding-bottom:10px;">
-                  <!-- <a (click)="select(node, $event)"> -->
-                  {{node.name}}
-                  <!-- </a> -->
-                </h4>
+          <!-- If -->
+          @if (nodes.length < 1 && breadcrumbs.length === 0) {
+            <div [@fadeInOnEnter]
+              style="padding: 20px;text-align: center;color: grey;">
+              @if (loadingSites) {
                 <span>
-                  <span><b>{{node.numberOfChildren}}</b> {{getMetadata(node).childLabel}}</span>
-                  <span *ngIf="node.type !== 'folder' && (node.isOwner || admin)" class="float-end">
-                    <a (click)="handleEdit(node, $event)" title="Edit">
-                      <i class="fa fa-pencil-alt ico-edit"></i>
-                    </a>
-                    <a (click)="handleDelete(node, $event)" title="Delete">
-                      <i class="fa fa-trash-alt ico-remove"></i>
-                    </a>
-                  </span>
+                  <h4>
+                    <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+                    Loading Sites
+                  </h4>
                 </span>
-              </div>
+              }
+              @if (!loadingSites) {
+                <span>
+                  <h4>No Sites in this area.</h4>
+                  <p>
+                    Zoom out to find sites in other areas of the map.
+                  </p>
+                </span>
+              }
             </div>
-            <!-- <div class="card-footer">Footer</div> -->
-          </div>
+          }
 
+          <!-- Else -->
+          @if (nodes.length < 1 && breadcrumbs.length > 0) {
+            <div [@fadeInOnEnter]
+              style="padding: 20px;text-align: center;color: grey;">
+              <h4>No data at this level.</h4>
+              <p>
+                Create data containers as part of the upload process.
+              </p>
+            </div>
+          }
 
-          <!-- Single column card -->
-          <div [@fadeInOnEnter] class="card card-default clickable" *ngIf="!getMetadata(node).root"
-            (click)="select(node, null, $event)">
-            <div class="card-body">
-              <i (click)="handleExpand(node, $event)" class="fa fa-caret-left expand-arrow-ico float-end"
-                [ngClass]="{'fa-rotate-270':node.active}" style="font-size: 25px; padding: 0 5px"
-                aria-hidden="true"></i>
-              <ng-container *ngIf="node.isOwner || admin">
-                <a class="fa fa-trash-alt ico-remove float-end" style="font-size: 15px; padding: 5px 0px"
-                  (click)="handleDelete(node, $event)" title="Delete"></a>
-                <a class="fa fa-pencil-alt ico-edit float-end" style="font-size: 15px; padding: 5px 0px"
-                  (click)="handleEdit(node, $event)" title="Edit"></a>
-              </ng-container>
-
-              <h4 style="word-break: break-all;">{{node.name}}</h4>
-              <p><b>{{node.numberOfChildren}}</b> {{getMetadata(node).childLabel}}</p>
-
-              <div [collapse]="!node.active" class="list-group" style="margin-bottom: 0;">
-                <div *ngFor="let child of node.children" (click)="select(child, node, $event)" class="list-group-item"
-                  style="background-color: #ececec;border: solid 1px lightgrey;border-radius: 0;">
-                  <!-- <a (click)="select(child, $event)"> -->
-                  {{child.name}}
-                  <!-- </a> -->
-                  <span *ngIf="child.type !== 'folder' && (child.isOwner || admin)" class="float-end button-column">
-                    <a class="fa fa-pencil-alt ico-edit" (click)="handleEdit(child, $event)" title="Edit"></a>
-                    <a class="fa fa-trash-alt ico-remove" (click)="handleDelete(child, $event)" title="Delete"></a>
-                  </span>
+          @for (node of nodes; track node; let i = $index) {
+            <div [@fadeInOnEnter] class="list-group-item">
+              <!-- Two column layout -->
+              @if (getMetadata(node).root) {
+                <div [@fadeInOnEnter] style="border-left: solid 15px;" class="card card-default clickable"
+                  [ngClass]="{'active': hoverFeatureId === node.id}"
+                  (click)="select(node, null, $event)" (mouseenter)="onListEntityHover($event, node)"
+                  (mouseleave)="onListEntityHoverOff()">
+                  <!-- <div class="card-header">Header</div> -->
+                  <div class="card-body card-5-7">
+                    <div>
+                      <!-- <i class="fas fa-map-marker-alt" style="font-size: 50px;"></i> -->
+                      <h4
+                        style="word-break: break-all; border-bottom-color:rgba(195, 195, 195, 0.3); border-bottom-style:inset; border-bottom-width: 2px; margin-bottom:10px; padding-bottom:10px;">
+                        <!-- <a (click)="select(node, $event)"> -->
+                        {{node.name}}
+                      <!-- </a> -->
+                    </h4>
+                    <span>
+                      <span><b>{{node.numberOfChildren}}</b> {{getMetadata(node).childLabel}}</span>
+                      @if (node.type !== 'folder' && (node.isOwner || admin)) {
+                        <span class="float-end">
+                          <a (click)="handleEdit(node, $event)" title="Edit">
+                            <i class="fa fa-pencil-alt ico-edit"></i>
+                          </a>
+                          <a (click)="handleDelete(node, $event)" title="Delete">
+                            <i class="fa fa-trash-alt ico-remove"></i>
+                          </a>
+                        </span>
+                      }
+                    </span>
+                  </div>
+                </div>
+                <!-- <div class="card-footer">Footer</div> -->
+              </div>
+            }
+            <!-- Single column card -->
+            @if (!getMetadata(node).root) {
+              <div [@fadeInOnEnter] class="card card-default clickable"
+                (click)="select(node, null, $event)">
+                <div class="card-body">
+                  <i (click)="handleExpand(node, $event)" class="fa fa-caret-left expand-arrow-ico float-end"
+                    [ngClass]="{'fa-rotate-270':node.active}" style="font-size: 25px; padding: 0 5px"
+                  aria-hidden="true"></i>
+                  @if (node.isOwner || admin) {
+                    <a class="fa fa-trash-alt ico-remove float-end" style="font-size: 15px; padding: 5px 0px"
+                    (click)="handleDelete(node, $event)" title="Delete"></a>
+                    <a class="fa fa-pencil-alt ico-edit float-end" style="font-size: 15px; padding: 5px 0px"
+                    (click)="handleEdit(node, $event)" title="Edit"></a>
+                  }
+                  <h4 style="word-break: break-all;">{{node.name}}</h4>
+                  <p><b>{{node.numberOfChildren}}</b> {{getMetadata(node).childLabel}}</p>
+                  <div [collapse]="!node.active" class="list-group" style="margin-bottom: 0;">
+                    @for (child of node.children; track child) {
+                      <div (click)="select(child, node, $event)" class="list-group-item"
+                        style="background-color: #ececec;border: solid 1px lightgrey;border-radius: 0;">
+                        <!-- <a (click)="select(child, $event)"> -->
+                        {{child.name}}
+                      <!-- </a> -->
+                      @if (child.type !== 'folder' && (child.isOwner || admin)) {
+                        <span class="float-end button-column">
+                          <a class="fa fa-pencil-alt ico-edit" (click)="handleEdit(child, $event)" title="Edit"></a>
+                          <a class="fa fa-trash-alt ico-remove" (click)="handleDelete(child, $event)" title="Delete"></a>
+                        </span>
+                      }
+                    </div>
+                  }
                 </div>
               </div>
             </div>
-          </div>
-
+          }
         </div>
+      }
 
-        <div *ngFor="let node of supportingData" class="list-group-item">
+      @for (node of supportingData; track node) {
+        <div class="list-group-item">
           <div [@fadeInOnEnter] class="card card-default">
             <div class="card-body">
               <h4 style="word-break: break-all;">Supporting Data</h4>
@@ -196,11 +224,12 @@
             </div>
           </div>
         </div>
-
-      </div>
+      }
 
     </div>
+
   </div>
+</div>
 </ng-template>
 
 
@@ -215,10 +244,9 @@
   <div class="flex-fill d-flex flex-row overflow-auto">
     <aside id="navigator-left-sidebar" class="sidebar d-flex flex-column p-2">
 
-      <ng-container *ngIf="panelType === 0">
+      @if (panelType === 0) {
         <div class="flex-shrink-1">
           <div class="container-fluid">
-
             <!-- Search bar -->
             <div class="row">
               <div class="col-md-12">
@@ -233,7 +261,7 @@
             <div class="row">
               <div class="col-md-12">
                 <!-- IF at Site level -->
-                <ng-container *ngIf="current == null || current.type !== 0">
+                @if (current == null || current.type !== 0) {
                   <div class="row">
                     <div class="col-md-12">
                       <label class="form-label">Organization</label>
@@ -244,50 +272,60 @@
                       </form>
                     </div>
                   </div>
-                  <div class="row" *ngIf="syncs != null && syncs.length > 0">
-                    <div class="col-md-12">
-                      <label class="form-label">Hierarchy</label>
-                      <select [(ngModel)]="hierarchy.oid" name="sync" (change)="onHierarchyChange()">
-                        <option [ngValue]="null"></option>
-                        <option *ngFor="let sync of syncs" [value]="sync.oid">
-                          {{sync.displayLabel.localizedValue}}
-                        </option>
-                      </select>
+                  @if (syncs != null && syncs.length > 0) {
+                    <div class="row">
+                      <div class="col-md-12">
+                        <label class="form-label">Hierarchy</label>
+                        <select [(ngModel)]="hierarchy.oid" name="sync" (change)="onHierarchyChange()">
+                          <option [ngValue]="null"></option>
+                          @for (sync of syncs; track sync) {
+                            <option [value]="sync.oid">
+                              {{sync.displayLabel.localizedValue}}
+                            </option>
+                          }
+                        </select>
+                      </div>
                     </div>
-                  </div>
-                </ng-container>
-
-
+                  }
+                }
                 <!-- IF lower than Site -->
                 <div class="row">
                   <div class="col-md-12">
                     <div style="height: 65px; overflow: auto;">
                       <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
-
                         <ol class="breadcrumb" style="background-color: white; vertical-align: middle; line-height:2">
                           <li class="breadcrumb-item">
                             <!-- <i class="fa fa-angle-left" aria-hidden="true"></i> -->
                             <a (click)="back(null)" style="color: #007276;">IDM Sites</a>
                           </li>
-                          <li *ngFor="let breadcrumb of breadcrumbs; last as isLast" class="breadcrumb-item"
-                            [ngClass]="{'active':isLast}">
-                            <ng-container *ngIf="breadcrumb.type === 0">
-                              <a *ngIf="!isLast" (click)="back(breadcrumb)" style="color: #007276;">
-                                {{breadcrumb.data.name}}</a>
-                              <span *ngIf="isLast"> <b>{{breadcrumb.data.name}}</b> </span>
-                            </ng-container>
-                            <ng-container *ngIf="breadcrumb.type === 1">
-                              <a *ngIf="!isLast" (click)="back(breadcrumb)" style="color: #007276;">
-                                {{breadcrumb.data.properties.displayLabel.localizedValue}}
-                              </a>
-                              <span *ngIf="isLast">
-                                <b> {{breadcrumb.data.properties.displayLabel.localizedValue}}</b>
-                              </span>
-                            </ng-container>
-                          </li>
+                          @for (breadcrumb of breadcrumbs; track breadcrumb; let isLast = $last) {
+                            <li class="breadcrumb-item"
+                              [ngClass]="{'active':isLast}">
+                              @if (breadcrumb.type === 0) {
+                                @if (!isLast) {
+                                  <a (click)="back(breadcrumb)" style="color: #007276;">
+                                  {{breadcrumb.data.name}}</a>
+                                }
+                                @if (isLast) {
+                                  <span> <b>{{breadcrumb.data.name}}</b> </span>
+                                }
+                              }
+                              @if (breadcrumb.type === 1) {
+                                @if (!isLast) {
+                                  <a (click)="back(breadcrumb)" style="color: #007276;">
+                                    {{breadcrumb.data.properties.displayLabel.localizedValue}}
+                                  </a>
+                                }
+                                @if (isLast) {
+                                  <span>
+                                    <b> {{breadcrumb.data.properties.displayLabel.localizedValue}}</b>
+                                  </span>
+                                }
+                              }
+                            </li>
+                          }
                         </ol>
                       </nav>
-
                     </div>
                   </div>
                 </div>
@@ -295,139 +333,154 @@
             </div>
           </div>
         </div>
-
-
         <!-- <hr> -->
-
         <div class="sidebar-content flex-fill overflow-auto bg-white">
           <div id="hierarchy-tree-container"
             class="location-management-widget-section location-management-list-container container-fluid">
-
-
-            <div class="row" *ngIf="current != null && current.type !== 2">
-              <div class="col-md-12">
-
-                <h3 *ngIf="current.type === 1" class="object-label">
-                  {{current.data.properties.displayLabel.localizedValue}}
-                </h3>
-                <h3 *ngIf="current.type === 0" class="object-label">
-                  {{current.metadata.label}} {{current.data.name}}
-                </h3>
-
-                <tabset *ngIf="current.type === 1" class="nav-full-width">
-                  <tab heading="Overview" (selectTab)="activeTab = 'Overview'">
-                    <div class="form-group" *ngFor="let attribute of current.metadata.attributes ">
-                      <label class="form-label">
-                        {{attribute.label.localizedValue}}
-                      </label>
-                      <container-element [ngSwitch]="attribute.type">
-                        <input *ngSwitchCase="'local'" type="text" [name]="attribute.code"
-                          [(ngModel)]="current.data.properties[attribute.code].localizedValue" disabled>
-                        <input *ngSwitchDefault type="text" [name]="attribute.code"
-                          [(ngModel)]="current.data.properties[attribute.code]" disabled>
-                      </container-element>
-                    </div>
-
-                    <ng-container [ngTemplateOutlet]="locations">
-                    </ng-container>
-                  </tab>
-                  <tab heading="Sites" (selectTab)="activeTab = 'Sites'">
-                    <ng-container [ngTemplateOutlet]="sites">
-                    </ng-container>
-                  </tab>
-                  <tab heading="Products" (selectTab)="activeTab = 'Products'">
-                    <product-panel *ngIf="activeTab === 'Products'" [selection]="current" [organization]="organization"
-                      [filter]="filter" [views]="productViews" (onViewsChange)="handleProductsChange($event)"
-                      (toggleMapOrtho)="handleMapOrtho($event)" (toggleMapDem)="handleMapDem($event)">
-                    </product-panel>
-                  </tab>
-                  <tab heading="Image Sets" (selectTab)="activeTab = 'IMAGE_SETS'">
-                    <image-set-panel *ngIf="activeTab === 'IMAGE_SETS'" [selection]="current"
-                      [organization]="organization" [filter]="filter">
-                    </image-set-panel>
-                  </tab>
-
-                </tabset>
-
-                <tabset *ngIf="current.type === 0" class="nav-full-width">
-                  <tab [heading]="current.metadata.childLabel" (selectTab)="activeTab = current.metadata.childLabel">
-                    <ng-container [ngTemplateOutlet]="sites">
-                    </ng-container>
-                  </tab>
-                  <tab heading="Products" (selectTab)="activeTab = 'Products'">
-                    <product-panel *ngIf="activeTab === 'Products'" [selection]="current" [organization]="organization"
-                      [filter]="filter" [views]="productViews" (onViewsChange)="handleProductsChange($event)"
-                      (toggleMapOrtho)="handleMapOrtho($event)" (toggleMapDem)="handleMapDem($event)">
-                    </product-panel>
-                  </tab>
-                  <tab heading="Image Sets" (selectTab)="activeTab = 'IMAGE_SETS'">
-                    <image-set-panel *ngIf="activeTab === 'IMAGE_SETS'" [selection]="current"
-                      [organization]="organization" [filter]="filter">
-                    </image-set-panel>
-                  </tab>
-                </tabset>
-
+            @if (current != null && current.type !== 2) {
+              <div class="row">
+                <div class="col-md-12">
+                  @if (current.type === 1) {
+                    <h3 class="object-label">
+                      {{current.data.properties.displayLabel.localizedValue}}
+                    </h3>
+                  }
+                  @if (current.type === 0) {
+                    <h3 class="object-label">
+                      {{current.metadata.label}} {{current.data.name}}
+                    </h3>
+                  }
+                  @if (current.type === 1) {
+                    <tabset class="nav-full-width">
+                      <tab heading="Overview" (selectTab)="activeTab = 'Overview'">
+                        @for (attribute of current.metadata.attributes ; track attribute) {
+                          <div class="form-group">
+                            <label class="form-label">
+                              {{attribute.label.localizedValue}}
+                            </label>
+                              @switch (attribute.type) {
+                                @case ('local') {
+                                  <input type="text" [name]="attribute.code"
+                                    [(ngModel)]="current.data.properties[attribute.code].localizedValue" disabled>
+                                }
+                                @default {
+                                  <input type="text" [name]="attribute.code"
+                                    [(ngModel)]="current.data.properties[attribute.code]" disabled>
+                                }
+                              }
+                          </div>
+                        }
+                        <ng-container [ngTemplateOutlet]="locations">
+                        </ng-container>
+                      </tab>
+                      <tab heading="Sites" (selectTab)="activeTab = 'Sites'">
+                        <ng-container [ngTemplateOutlet]="sites">
+                        </ng-container>
+                      </tab>
+                      <tab heading="Products" (selectTab)="activeTab = 'Products'">
+                        @if (activeTab === 'Products') {
+                          <product-panel [selection]="current" [organization]="organization"
+                            [filter]="filter" [views]="productViews" (onViewsChange)="handleProductsChange($event)"
+                            (toggleMapOrtho)="handleMapOrtho($event)" (toggleMapDem)="handleMapDem($event)">
+                          </product-panel>
+                        }
+                      </tab>
+                      <tab heading="Image Sets" (selectTab)="activeTab = 'IMAGE_SETS'">
+                        @if (activeTab === 'IMAGE_SETS') {
+                          <image-set-panel [selection]="current"
+                            [organization]="organization" [filter]="filter">
+                          </image-set-panel>
+                        }
+                      </tab>
+                    </tabset>
+                  }
+                  @if (current.type === 0) {
+                    <tabset class="nav-full-width">
+                      <tab [heading]="current.metadata.childLabel" (selectTab)="activeTab = current.metadata.childLabel">
+                        <ng-container [ngTemplateOutlet]="sites">
+                        </ng-container>
+                      </tab>
+                      <tab heading="Products" (selectTab)="activeTab = 'Products'">
+                        @if (activeTab === 'Products') {
+                          <product-panel [selection]="current" [organization]="organization"
+                            [filter]="filter" [views]="productViews" (onViewsChange)="handleProductsChange($event)"
+                            (toggleMapOrtho)="handleMapOrtho($event)" (toggleMapDem)="handleMapDem($event)">
+                          </product-panel>
+                        }
+                      </tab>
+                      <tab heading="Image Sets" (selectTab)="activeTab = 'IMAGE_SETS'">
+                        @if (activeTab === 'IMAGE_SETS') {
+                          <image-set-panel [selection]="current"
+                            [organization]="organization" [filter]="filter">
+                          </image-set-panel>
+                        }
+                      </tab>
+                    </tabset>
+                  }
+                </div>
               </div>
-            </div>
-
-            <ng-container *ngIf="current == null || current.type === 2">
-              <ng-container [ngTemplateOutlet]="locations" *ngIf="hierarchy.oid != null && hierarchy.oid.length > 0">
-              </ng-container>
-
-              <ng-container *ngIf="hierarchy.oid == null || hierarchy.oid.length === 0">
+            }
+            @if (current == null || current.type === 2) {
+              @if (hierarchy.oid != null && hierarchy.oid.length > 0) {
+                <ng-container [ngTemplateOutlet]="locations">
+                </ng-container>
+              }
+              @if (hierarchy.oid == null || hierarchy.oid.length === 0) {
                 <tabset class="nav-full-width">
                   <tab heading="Sites">
                     <ng-container [ngTemplateOutlet]="sites">
                     </ng-container>
                   </tab>
                 </tabset>
-              </ng-container>
-            </ng-container>
+              }
+            }
           </div>
         </div>
-
-
         <footer class="flex-shrink-1 sidebar-footer">
           <div class="container-fluid">
-            <pagination-controls *ngIf="current == null" (pageChange)="onPageChange($event)" [maxSize]="5"></pagination-controls>
-
-            <div class="row" *ngIf="current != null && current.type === 0" style="background:white;">
-              <div class="col-md-12" style="text-align: center;padding: 10px;border-top: 1px solid lightgrey;">
-                <button (click)="handleCreateCollection()" class="btn btn-primary">Create
+            @if (current == null) {
+              <pagination-controls (pageChange)="onPageChange($event)" [maxSize]="5"></pagination-controls>
+            }
+            @if (current != null && current.type === 0) {
+              <div class="row" style="background:white;">
+                <div class="col-md-12" style="text-align: center;padding: 10px;border-top: 1px solid lightgrey;">
+                  <button (click)="handleCreateCollection()" class="btn btn-primary">Create
                   Collection</button>
-                <button *ngIf="current.data.type !== 'Site'" (click)="handleUploadProducts()"
-                  class="btn btn-primary">Upload Products</button>
+                  @if (current.data.type !== 'Site') {
+                    <button (click)="handleUploadProducts()"
+                    class="btn btn-primary">Upload Products</button>
+                  }
+                </div>
               </div>
-            </div>
-            <div class="row" *ngIf="current == null || current.type !== 0" style="background:white;">
-              <div class="col-md-12" style="text-align: center;padding: 10px;border-top: 1px solid lightgrey;">
-                <button (click)="handleCreate(null,null)" class="btn btn-primary">Add new site</button>
+            }
+            @if (current == null || current.type !== 0) {
+              <div class="row" style="background:white;">
+                <div class="col-md-12" style="text-align: center;padding: 10px;border-top: 1px solid lightgrey;">
+                  <button (click)="handleCreate(null,null)" class="btn btn-primary">Add new site</button>
+                </div>
               </div>
-            </div>
+            }
           </div>
         </footer>
-      </ng-container>
+      }
 
 
       <!-- KNOWSTAC PANEL -->
-      <ng-container *ngIf="panelType === 3">
-
+      @if (panelType === 3) {
         <know-stac-panel [bounds]="bounds" [(properties)]="properties" (onViewExtent)="handleViewExtent($event)"
           (close)="handleClosePanel()">
         </know-stac-panel>
-      </ng-container>
+      }
 
       <!-- IMAGERY PANEL -->
-      <ng-container *ngIf="panelType === 4">
+      @if (panelType === 4) {
         <div id="hierarchy-tree-container" class="location-management-widget-section"
           style="height: calc(100vh - 50px);overflow-y: auto;overflow-x:hidden;">
-
           <imagery-panel [properties]="properties" (close)="handleClosePanel()"
             (onGotoExtent)="handleGotoExtent($event)">
           </imagery-panel>
-
         </div>
-      </ng-container>
+      }
 
     </aside>
 
@@ -435,97 +488,118 @@
     <main class="main flex-fill overflow-hidden">
       <div id="site-explorer-map">
         <article style="position: absolute;z-index: 5;margin-left: 100px;margin-top: 10px;">
-          <alert *ngIf="existingTask != null" type="danger" [dismissible]="false">
-            <strong>Unfinished upload</strong> detected on file <strong>{{existingTask.filename}}</strong> for
-            Collection <strong>{{existingTask.task.collectionLabel}}</strong>. <a (click)="handleExistingTask()">Click
-              to resolve</a>
+          @if (existingTask != null) {
+            <alert type="danger" [dismissible]="false">
+              <strong>Unfinished upload</strong> detected on file <strong>{{existingTask.filename}}</strong> for
+              Collection <strong>{{existingTask.task.collectionLabel}}</strong>. <a (click)="handleExistingTask()">Click
+            to resolve</a>
           </alert>
+        }
 
-          <div class="idm-toast" *ngFor="let task of tasks | paginate: { itemsPerPage: page.pageSize, currentPage: page.pageNumber, totalItems: page.count }; let idx = index">
-            <alert *ngIf="task.status === 'Complete' && task.actions.length === 0" type="success" [dismissible]="true"
-              (onClosed)="handleCloseToast(idx)">
-              <strong>Upload {{task.status}}</strong> for {{task.collectionLabel}}. <a
-                (click)="handleViewSite(task.collection)">Goto the collection view</a>
+        @for (task of tasks | paginate: { itemsPerPage: page.pageSize, currentPage: page.pageNumber, totalItems: page.count }; track task; let idx = $index) {
+          <div class="idm-toast">
+            @if (task.status === 'Complete' && task.actions.length === 0) {
+              <alert type="success" [dismissible]="true"
+                (onClosed)="handleCloseToast(idx)">
+                <strong>Upload {{task.status}}</strong> for {{task.collectionLabel}}. <a
+              (click)="handleViewSite(task.collection)">Goto the collection view</a>
             </alert>
-            <alert *ngIf="task.status === 'Complete' && task.actions.length !== 0" type="warning" [dismissible]="true"
+          }
+          @if (task.status === 'Complete' && task.actions.length !== 0) {
+            <alert type="warning" [dismissible]="true"
               (onClosed)="handleCloseToast(idx)">
               <strong>Upload {{task.status}}</strong> for {{task.collectionLabel}}. Task completed with warnings.
               See the <a routerLink="/site/tasks">task page</a> for more details.
             </alert>
-            <alert *ngIf="task.status === 'Failed'" type="danger" [dismissible]="true"
+          }
+          @if (task.status === 'Failed') {
+            <alert type="danger" [dismissible]="true"
               (onClosed)="handleCloseToast(idx)">
               <strong>Upload {{task.status}}</strong> for {{task.collectionLabel}}. Task completed with errors. See
               the
               <a routerLink="/site/tasks">task page</a> for more details.
             </alert>
-            <alert *ngIf="task.status !== 'Failed' && task.status !== 'Complete'" type="info" [dismissible]="true"
+          }
+          @if (task.status !== 'Failed' && task.status !== 'Complete') {
+            <alert type="info" [dismissible]="true"
               (onClosed)="handleCloseToast(idx)">
               <strong>Upload {{task.status}}</strong> for {{task.collectionLabel}}.
             </alert>
-          </div>
+          }
+        </div>
+      }
 
-          <div class="idm-toast" *ngFor="let notification of notifications; let idx = index">
-            <alert type="warning" [dismissible]="true" (onClosed)="notifications.splice(idx, 1)">
-              {{notification.text}}
-            </alert>
-          </div>
+      @for (notification of notifications; track notification; let idx = $index) {
+        <div class="idm-toast">
+          <alert type="warning" [dismissible]="true" (onClosed)="notifications.splice(idx, 1)">
+            {{notification.text}}
+          </alert>
+        </div>
+      }
 
-        </article>
+    </article>
 
-        <div class="position-relative">
-          <article class="base-layer-panel position-absolute top-0 end-0">
-            <div class="layer-toggle" style="cursor: pointer;background:#fff;padding:8px;border-radius:4px;"
-              (mouseenter)="baselayerIconHover = true" (mouseleave)="baselayerIconHover = false">
+    <div class="position-relative">
+      <article class="base-layer-panel position-absolute top-0 end-0">
+        <div class="layer-toggle" style="cursor: pointer;background:#fff;padding:8px;border-radius:4px;"
+          (mouseenter)="baselayerIconHover = true" (mouseleave)="baselayerIconHover = false">
 
-              <i class="fas fa-layer-group" *ngIf="!baselayerIconHover" style="vertical-align:middle; font-size: 18px;">
-              </i>
-              <div *ngIf="baselayerIconHover" style="width: 200px;">
-
-                <h4>Basemaps</h4>
-                <div class="row-form" *ngFor="let baseLayer of baseLayers">
+          @if (!baselayerIconHover) {
+            <i class="fas fa-layer-group" style="vertical-align:middle; font-size: 18px;">
+            </i>
+          }
+          @if (baselayerIconHover) {
+            <div style="width: 200px;">
+              <h4>Basemaps</h4>
+              @for (baseLayer of baseLayers; track baseLayer) {
+                <div class="row-form">
                   <input class="layer-toggle-input" type='radio' name='rtoggle' [value]='baseLayer.id'
                     [checked]="baseLayer.selected" (change)="handleStyle(baseLayer)">
                   <label class="layer-toggle-label" style="padding-left: 5px;">{{baseLayer.label}}</label>
                 </div>
-              </div>
+              }
             </div>
-          </article>
-
-          <div class="position-absolute top-0 start-0">
-            <article class="geoplatform-map-button">
-              <div [style]="panelType === 3 ? 'background:#767676;': 'background:#fff;'"
-                style="padding:6px;border-radius:4px;">
-                <a (click)="panelType === 3 ? panelType = 0 : panelType = 3" title="Search GeoPlatform">
-                  <i class="fa fa-search hover-color" [ngClass]="{'inverse': panelType === 3}"></i>
-                </a>
-              </div>
-            </article>
-
-            <article class="imagery-map-button">
-              <div [style]="panelType === 4 ? 'background:#767676;': 'background:#fff;'"
-                style="padding:3px;border-radius:4px;">
-                <a (click)="panelType === 4 ? panelType = 0 : panelType = 4" title="Mapped Images">
-                  <span class="fa-stack" [ngClass]="{'inverse': panelType === 4}">
-                    <i class="fa fa-globe fa-stack-1x" style="margin: 0px;" [ngClass]="{'inverse': panelType === 4}">
-                    </i>
-                    <span class="badge" *ngIf="mapLayers.length > 0"
-                      [style]="panelType === 4 ? 'color:#fff;': 'color:#767676;'">{{mapLayers.length}}</span>
-                  </span>
-                </a>
-              </div>
-            </article>
-          </div>
-
-          <article class="legend-map-button">
-            <legend-panel [collection]="collection" [views]="productViews"></legend-panel>
-          </article>
-
-          <div id="mousemove-panel" class="maplibregl-ctrl-bottom-right"
-            style="background: rgba(255, 255, 255, .5); right: 0; padding: 0 5px 0 5px;bottom: 0px;"></div>
-
-          <div id="map" class="map-view-port"></div>
+          }
         </div>
+      </article>
+
+      <div class="position-absolute top-0 start-0">
+        <article class="geoplatform-map-button">
+          <div [style]="panelType === 3 ? 'background:#767676;': 'background:#fff;'"
+            style="padding:6px;border-radius:4px;">
+            <a (click)="panelType === 3 ? panelType = 0 : panelType = 3" title="Search GeoPlatform">
+              <i class="fa fa-search hover-color" [ngClass]="{'inverse': panelType === 3}"></i>
+            </a>
+          </div>
+        </article>
+
+        <article class="imagery-map-button">
+          <div [style]="panelType === 4 ? 'background:#767676;': 'background:#fff;'"
+            style="padding:3px;border-radius:4px;">
+            <a (click)="panelType === 4 ? panelType = 0 : panelType = 4" title="Mapped Images">
+              <span class="fa-stack" [ngClass]="{'inverse': panelType === 4}">
+                <i class="fa fa-globe fa-stack-1x" style="margin: 0px;" [ngClass]="{'inverse': panelType === 4}">
+                </i>
+                @if (mapLayers.length > 0) {
+                  <span class="badge"
+                  [style]="panelType === 4 ? 'color:#fff;': 'color:#767676;'">{{mapLayers.length}}</span>
+                }
+              </span>
+            </a>
+          </div>
+        </article>
       </div>
-    </main>
+
+      <article class="legend-map-button">
+        <legend-panel [collection]="collection" [views]="productViews"></legend-panel>
+      </article>
+
+      <div id="mousemove-panel" class="maplibregl-ctrl-bottom-right"
+      style="background: rgba(255, 255, 255, .5); right: 0; padding: 0 5px 0 5px;bottom: 0px;"></div>
+
+      <div id="map" class="map-view-port"></div>
+    </div>
   </div>
+</main>
+</div>
 </div>

@@ -18,7 +18,7 @@ import { HelpService, HelpPageContentResponse } from '@site/service/help-service
 import { MarkdownComponent } from 'ngx-markdown';
 import { OrganizationFieldComponent } from '@shared/component/organization-field/organization-field.component';
 import { AuthService } from '@shared/service/auth.service';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { CollapseModule } from 'ngx-bootstrap/collapse';
 
@@ -32,7 +32,7 @@ const enum VIEW_MODE {
     selector: 'help',
     templateUrl: './help.component.html',
     styleUrls: ['./help.component.scss'],
-    imports: [CommonModule, FormsModule, CollapseModule, UasdmHeaderComponent, MarkdownComponent, OrganizationFieldComponent]
+    imports: [FormsModule, CollapseModule, UasdmHeaderComponent, MarkdownComponent, OrganizationFieldComponent]
 })
 export class HelpComponent implements OnInit {
 

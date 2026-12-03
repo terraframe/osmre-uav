@@ -15,7 +15,7 @@ import { SessionService } from '@shared/service/session.service';
 import { ConfigurationService } from '@core/service/configuration.service';
 import EnvironmentUtil from '@core/utility/environment-util';
 import { LoginHeaderComponent } from './login-header.component';
-import { NgIf } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { LocalizeComponent } from '@shared/component/localize/localize.component';
 import { LocalizePipe } from '@shared/pipe/localize.pipe';
@@ -25,7 +25,7 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
     selector: 'login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.css'],
-    imports: [LoginHeaderComponent, NgIf, FormsModule, RouterLink, LocalizeComponent, LocalizePipe]
+    imports: [LoginHeaderComponent, FormsModule, RouterLink, LocalizeComponent, LocalizePipe]
 })
 export class LoginComponent {
   context: string;

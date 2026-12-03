@@ -53,7 +53,7 @@ import { KnowStacService } from "@site/service/know-stac.service";
 import { isMapboxURL, transformMapboxUrl } from "maplibregl-mapbox-request-transformer";
 import { UploadService } from "@site/service/upload.service";
 import { TusUploadModalComponent } from "./modal/tus-upload-modal.component";
-import { NgIf, NgFor, NgClass, NgSwitch, NgSwitchCase, NgSwitchDefault, NgTemplateOutlet, Location } from "@angular/common";
+import { NgClass, NgTemplateOutlet, Location } from "@angular/common";
 import { CollapseDirective } from "ngx-bootstrap/collapse";
 import { UasdmHeaderComponent } from "../../shared/component/header/header.component";
 import { FormsModule } from "@angular/forms";
@@ -91,7 +91,7 @@ const enum PANEL_TYPE {
     fadeInOnEnterAnimation(),
     fadeOutOnLeaveAnimation()
   ],
-  imports: [NgIf, NgFor, NgxPaginationModule, CollapseDirective, NgClass, UasdmHeaderComponent, FormsModule, TypeaheadDirective, OrganizationFieldComponent, TabsetComponent, TabDirective, NgSwitch, NgSwitchCase, NgSwitchDefault, NgTemplateOutlet, ProductPanelComponent, ImageSetPanelComponent, KnowStacPanelComponent, ImageryPanelComponent, AlertComponent, RouterLink, LegendPanelComponent]
+  imports: [NgxPaginationModule, CollapseDirective, NgClass, UasdmHeaderComponent, FormsModule, TypeaheadDirective, OrganizationFieldComponent, TabsetComponent, TabDirective, NgTemplateOutlet, ProductPanelComponent, ImageSetPanelComponent, KnowStacPanelComponent, ImageryPanelComponent, AlertComponent, RouterLink, LegendPanelComponent]
 })
 export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 

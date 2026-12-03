@@ -18,7 +18,7 @@ import { Observable, Subject } from 'rxjs';
 import { SensorService } from '@site/service/sensor.service';
 import { PlatformService } from '@site/service/platform.service';
 import { UAVService } from '@site/service/uav.service';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { TypeaheadDirective } from 'ngx-bootstrap/typeahead';
 
@@ -33,7 +33,7 @@ import { TypeaheadDirective } from 'ngx-bootstrap/typeahead';
         slideInLeftOnEnterAnimation(),
         slideInRightOnEnterAnimation(),
     ],
-    imports: [NgIf, FormsModule, NgFor, TypeaheadDirective]
+    imports: [FormsModule, TypeaheadDirective]
 })
 export class FilterModalComponent implements OnInit, OnDestroy {
 

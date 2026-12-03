@@ -13,7 +13,7 @@ import { SensorService } from '@site/service/sensor.service';
 import { Router } from '@angular/router';
 import { GenericTableColumn, GenericTableConfig, TableEvent } from '@shared/model/generic-table';
 import { Subject } from 'rxjs';
-import { NgIf } from '@angular/common';
+
 import { GenericTableComponent } from '@shared/component/generic-table/generic-table.component';
 
 @Component({
@@ -21,7 +21,7 @@ import { GenericTableComponent } from '@shared/component/generic-table/generic-t
     selector: 'sensors',
     templateUrl: './sensors.component.html',
     styleUrls: [],
-    imports: [NgIf, GenericTableComponent]
+    imports: [GenericTableComponent]
 })
 export class SensorsComponent implements OnInit {
     bsModalRef: BsModalRef;

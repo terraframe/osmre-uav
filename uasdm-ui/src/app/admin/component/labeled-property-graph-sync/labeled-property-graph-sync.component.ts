@@ -15,7 +15,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { EventService } from '@shared/service/event.service';
 import { ModalTypes } from '@shared/model/modal';
 import { UasdmHeaderComponent } from '@shared/component/header/header.component';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '@shared/service/websocket.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -25,7 +25,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     selector: 'labeled-property-graph-sync',
     templateUrl: './labeled-property-graph-sync.component.html',
     styleUrls: [],
-    imports: [UasdmHeaderComponent, NgIf, FormsModule, NgFor]
+    imports: [UasdmHeaderComponent, FormsModule]
 })
 export class LPGSyncComponent implements OnInit, OnDestroy {
 

@@ -9,7 +9,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Account, User } from '../../model/account';
 
 import { AccountService } from '../../service/account.service';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { MustMatchDirective } from '@shared/directive/must-match.directive';
 import { LocalizeComponent } from '@shared/component/localize/localize.component';
@@ -25,7 +25,7 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
     selector: 'account',
     templateUrl: './account.component.html',
     styles: ['.modal-form .check-block .chk-area { margin: 10px 0px 0 0;}'],
-    imports: [NgIf, FormsModule, MustMatchDirective, LocalizeComponent, PhoneNumberValidatorDirective, OrganizationFieldComponent, BooleanFieldComponent, PasswordValidatorDirective, PasswordStrengthBarComponent, NgFor, LocalizePipe]
+    imports: [FormsModule, MustMatchDirective, LocalizeComponent, PhoneNumberValidatorDirective, OrganizationFieldComponent, BooleanFieldComponent, PasswordValidatorDirective, PasswordStrengthBarComponent, LocalizePipe]
 })
 export class AccountComponent implements OnInit {
 	account: Account;

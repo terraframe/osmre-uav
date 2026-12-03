@@ -7,16 +7,18 @@
   <uasdm-header></uasdm-header>
 
   <div id="app-container" class="container">
-    <div *ngIf="message != null" class="error-container">
-      <div class="label-holder">
-        <strong>Error</strong>
-      </div>
-      <div class="holder">
-        <div>
-          <p class="error-message">{{message}}</p>
+    @if (message != null) {
+      <div class="error-container">
+        <div class="label-holder">
+          <strong>Error</strong>
+        </div>
+        <div class="holder">
+          <div>
+            <p class="error-message">{{message}}</p>
+          </div>
         </div>
       </div>
-    </div>
+    }
 
     <div class="modal-title-container">
       <h3>Sensor</h3>
@@ -44,101 +46,125 @@
         <select [(ngModel)]="sensor.sensorTypeOid" name="sensorType" type="input" class="form-control"
           [disabled]="mode === 'READ'" required>
           <option></option>
-          <option *ngFor="let type of types" [value]="type.oid">{{type.name}}</option>
+          @for (type of types; track type) {
+            <option [value]="type.oid">{{type.name}}</option>
+          }
         </select>
       </div>
       <div class="form-group">
         <label class="form-label">Formats Captured With This Sensor</label>
 
-        <span *ngIf="!sensor.collectionFormats || sensor.collectionFormats.length === 0"
-              class="error-message">
-          A sensor requires at least one valid collection format
-        </span>
+        @if (!sensor.collectionFormats || sensor.collectionFormats.length === 0) {
+          <span
+            class="error-message">
+            A sensor requires at least one valid collection format
+          </span>
+        }
 
-        <div *ngFor="let format of COLLECTION_FORMATS">
-          <boolean-field
-            [value]="sensor.collectionFormats && sensor.collectionFormats.indexOf(format.value) !== -1"
-            [label]="format.label"
-            (valueChange)="updateSelectedCollectionFormat(format.value, $event)"
-            [disabled]="mode === 'READ'">
-          </boolean-field>
-        </div>
+        @for (format of COLLECTION_FORMATS; track format) {
+          <div>
+            <boolean-field
+              [value]="sensor.collectionFormats && sensor.collectionFormats.indexOf(format.value) !== -1"
+              [label]="format.label"
+              (valueChange)="updateSelectedCollectionFormat(format.value, $event)"
+              [disabled]="mode === 'READ'">
+            </boolean-field>
+          </div>
+        }
       </div>
-      <div *ngIf="mode === 'READ'">
-        <span *ngFor="let fmt of sensor.collectionFormats; let last = last">
-          {{ getFormatLabel(fmt) }}<span *ngIf="!last">, </span>
-        </span>
+      @if (mode === 'READ') {
+        <div>
+          @for (fmt of sensor.collectionFormats; track fmt; let last = $last) {
+            <span>
+              {{ getFormatLabel(fmt) }}@if (!last) {
+              <span>, </span>
+            }
+          </span>
+        }
       </div>
-      
-      <div class="form-group">
-      	<label class="form-label">Location Tracking</label>
-      
-        <boolean-field [value]="sensor.hasGeologger" (valueChange)="sensor.hasGeologger = $event"
-          [label]="'Has GeoLogger'" [disabled]="mode === 'READ'"></boolean-field>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Resolution</label>
-      
-        <boolean-field [value]="sensor.highResolution" (valueChange)="sensor.highResolution = $event"
-          [label]="'High Resolution'" [disabled]="mode === 'READ'"></boolean-field>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Pixel Size Width</label>
-        <input [(ngModel)]="sensor.pixelSizeWidth" name="pixelSizeWidth" type="number" step="0" class="form-control"
-          [disabled]="mode === 'READ'" required />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Pixel Size Height</label>
-        <input [(ngModel)]="sensor.pixelSizeHeight" name="pixelSizeHeight" type="number" step="0" class="form-control"
-          [disabled]="mode === 'READ'" required />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Sensor Width</label> (millimeters)
-        <input [(ngModel)]="sensor.sensorWidth" name="sensorWidth" type="number" step="0" class="form-control"
-          [disabled]="mode === 'READ'" required />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Sensor Height</label> (millimeters)
-        <input [(ngModel)]="sensor.sensorHeight" name="sensorHeight" type="number" step="0" class="form-control"
-          [disabled]="mode === 'READ'" required />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Focal Length</label> (millimeters)
-        <input [(ngModel)]="sensor.focalLength" name="focalLength" type="number" class="form-control"
-          [disabled]="mode === 'READ'" required />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Wave Length</label>
-        <span *ngIf="sensor.wavelengths.length === 0" class="error-message">
+    }
+
+    <div class="form-group">
+      <label class="form-label">Location Tracking</label>
+
+      <boolean-field [value]="sensor.hasGeologger" (valueChange)="sensor.hasGeologger = $event"
+      [label]="'Has GeoLogger'" [disabled]="mode === 'READ'"></boolean-field>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Resolution</label>
+
+      <boolean-field [value]="sensor.highResolution" (valueChange)="sensor.highResolution = $event"
+      [label]="'High Resolution'" [disabled]="mode === 'READ'"></boolean-field>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Pixel Size Width</label>
+      <input [(ngModel)]="sensor.pixelSizeWidth" name="pixelSizeWidth" type="number" step="0" class="form-control"
+        [disabled]="mode === 'READ'" required />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Pixel Size Height</label>
+      <input [(ngModel)]="sensor.pixelSizeHeight" name="pixelSizeHeight" type="number" step="0" class="form-control"
+        [disabled]="mode === 'READ'" required />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Sensor Width</label> (millimeters)
+      <input [(ngModel)]="sensor.sensorWidth" name="sensorWidth" type="number" step="0" class="form-control"
+        [disabled]="mode === 'READ'" required />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Sensor Height</label> (millimeters)
+      <input [(ngModel)]="sensor.sensorHeight" name="sensorHeight" type="number" step="0" class="form-control"
+        [disabled]="mode === 'READ'" required />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Focal Length</label> (millimeters)
+      <input [(ngModel)]="sensor.focalLength" name="focalLength" type="number" class="form-control"
+        [disabled]="mode === 'READ'" required />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Wave Length</label>
+      @if (sensor.wavelengths.length === 0) {
+        <span class="error-message">
           A sensor requires at least one Wave Length
         </span>
-        <div *ngFor="let wavelength of wavelengths">
+      }
+      @for (wavelength of wavelengths; track wavelength) {
+        <div>
           <boolean-field [value]="sensor.wavelengths && (-1 !== sensor.wavelengths.indexOf(wavelength.oid))"
             [label]="wavelength.name" (valueChange)="updateSelectedWaveLength(wavelength, $event)"
-            [disabled]="mode === 'READ'"></boolean-field>
+          [disabled]="mode === 'READ'"></boolean-field>
         </div>
-      </div>
-      <div *ngIf="mode === 'READ' && sensor.platforms != null && sensor.platforms.length > 0" class="form-group">
+      }
+    </div>
+    @if (mode === 'READ' && sensor.platforms != null && sensor.platforms.length > 0) {
+      <div class="form-group">
         <label class="form-label">Used on Platforms</label>
         <ul>
-          <li *ngFor="let platform of sensor.platforms">
-            <a [routerLink]="['/site/platform', platform.oid]">{{platform.name}}</a>
-          </li>
+          @for (platform of sensor.platforms; track platform) {
+            <li>
+              <a [routerLink]="['/site/platform', platform.oid]">{{platform.name}}</a>
+            </li>
+          }
         </ul>
       </div>
+    }
 
-      <div *ngIf="isAdmin" class="form-group form-actions"> <!-- Change class to 'sticky-actions' for a floating button-->
+    @if (isAdmin) {
+      <div class="form-group form-actions"> <!-- Change class to 'sticky-actions' for a floating button-->
         <div style="text-align: right;">
-          <ng-container *ngIf="mode === 'WRITE'">
-            <button *ngIf="!newInstance" type="button" class="btn btn-default" (click)="handleOnCancel()">Cancel</button>
+          @if (mode === 'WRITE') {
+            @if (!newInstance) {
+              <button type="button" class="btn btn-default" (click)="handleOnCancel()">Cancel</button>
+            }
             <button type="submit" class="btn btn-primary" (click)="handleOnSubmit()"
-              [disabled]="!ngForm.valid || sensor.wavelengths.length === 0 || sensor.collectionFormats.length === 0">Apply</button>
-          </ng-container>
-          <ng-container *ngIf="mode === 'READ'">
+            [disabled]="!ngForm.valid || sensor.wavelengths.length === 0 || sensor.collectionFormats.length === 0">Apply</button>
+          }
+          @if (mode === 'READ') {
             <button type="submit" class="btn btn-primary" (click)="handleOnEdit()">Edit</button>
-          </ng-container>
+          }
         </div>
       </div>
-    </form>
-  </div>
+    }
+  </form>
+</div>
 </div>

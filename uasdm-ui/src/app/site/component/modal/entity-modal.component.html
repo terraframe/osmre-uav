@@ -3,95 +3,120 @@
 
 
 -->
-<div *ngIf="entity != null" class="modal-body">
-  <div *ngIf="message != null" class="error-container">
-    <div class="label-holder">
-      <strong>Error</strong>
-    </div>
-    <div class="holder">
-      <div>
-        <p class="error-message">{{message}}</p>
+@if (entity != null) {
+  <div class="modal-body">
+    @if (message != null) {
+      <div class="error-container">
+        <div class="label-holder">
+          <strong>Error</strong>
+        </div>
+        <div class="holder">
+          <div>
+            <p class="error-message">{{message}}</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <div *ngIf="newInstance" class="modal-title-container">
-    <h3>Add new {{entity.type}}</h3>
-  </div>
-
-  <form #ngForm="ngForm">
-    <div *ngFor="let attribute of attributes">
-      <div *ngIf="evaluate(attribute)" class="form-group">
-        <div *ngIf="attribute.type === 'text'">
-          <label class="form-label">{{attribute.label}}</label>
-          <input [(ngModel)]="entity[attribute.name]" [name]="attribute.name" type="input" class="form-control"
-            [disabled]="attribute.readonly" [placeholder]="attribute.label" [required]="attribute.required" />
+    }
+    @if (newInstance) {
+      <div class="modal-title-container">
+        <h3>Add new {{entity.type}}</h3>
+      </div>
+    }
+    <form #ngForm="ngForm">
+      @for (attribute of attributes; track attribute) {
+        <div>
+          @if (evaluate(attribute)) {
+            <div class="form-group">
+              @if (attribute.type === 'text') {
+                <div>
+                  <label class="form-label">{{attribute.label}}</label>
+                  <input [(ngModel)]="entity[attribute.name]" [name]="attribute.name" type="input" class="form-control"
+                    [disabled]="attribute.readonly" [placeholder]="attribute.label" [required]="attribute.required" />
+                </div>
+              }
+              @if (attribute.type === 'number') {
+                <div>
+                  <label class="form-label">{{attribute.label}}</label>
+                  <input [(ngModel)]="entity[attribute.name]" [name]="attribute.name" type="number" class="form-control"
+                    [disabled]="attribute.readonly" [required]="attribute.required" />
+                </div>
+              }
+              @if (attribute.type === 'list') {
+                <div>
+                  <label class="form-label">{{attribute.label}}</label>
+                  <select [(ngModel)]="entity[attribute.name]" [name]="attribute.name" type="input"
+                    [disabled]="attribute.readonly" [required]="attribute.required">
+                    <option></option>
+                    @for (option of attribute.options; track option) {
+                      <option [value]="option.value">{{option.label}}</option>
+                    }
+                  </select>
+                </div>
+              }
+              @if (attribute.type === 'organization') {
+                <div>
+                  <label class="form-label">{{attribute.label}}</label>
+                  <organization-field [name]="attribute.name" [(value)]="entity[attribute.name]" [disabled]="attribute.readonly" [required]="true">
+                  </organization-field>
+                </div>
+              }
+              @if (attribute.type === 'text-area') {
+                <div>
+                  <label class="form-label">{{attribute.label}}</label>
+                  @if (attribute.name == 'projectType') {
+                    <select [(ngModel)]="entity[attribute.name]" [name]="attribute.name" [disabled]="attribute.readonly"
+                      [required]="attribute.required">
+                      <option></option>
+                      @for (projectType of projectTypes; track projectType) {
+                        <option [value]="projectType">{{projectType}}</option>
+                      }
+                    </select>
+                  }
+                  @if (attribute.name != 'projectType') {
+                    <textarea [(ngModel)]="entity[attribute.name]" [name]="attribute.name" [disabled]="attribute.readonly"
+                    class="form-control" [required]="attribute.required"></textarea>
+                  }
+                </div>
+              }
+              @if (attribute.type === 'point') {
+                <div>
+                  <map-attribute [site]="entity" [center]="center" [zoom]="zoom"></map-attribute>
+                </div>
+              }
+              @if (attribute.type === 'boolean') {
+                <div>
+                  <label class="form-label">{{attribute.label}}</label>
+                  <boolean-field [(value)]="entity[attribute.name]" label="" [disabled]="attribute.readonly"
+                    class="form-control">
+                  </boolean-field>
+                </div>
+              }
+              @if (attribute.type === 'date') {
+                <div>
+                  <label class="form-label">{{attribute.label}}</label>
+                  <input [(ngModel)]="entity[attribute.name]" [name]="attribute.name" type="date" class="form-control"
+                    [disabled]="attribute.readonly" [placeholder]="attribute.label" [required]="attribute.required" />
+                </div>
+              }
+            </div>
+          }
         </div>
-        <div *ngIf="attribute.type === 'number'">
-          <label class="form-label">{{attribute.label}}</label>
-          <input [(ngModel)]="entity[attribute.name]" [name]="attribute.name" type="number" class="form-control"
-            [disabled]="attribute.readonly" [required]="attribute.required" />
-        </div>
-        <div *ngIf="attribute.type === 'list'">
-          <label class="form-label">{{attribute.label}}</label>
-          <select [(ngModel)]="entity[attribute.name]" [name]="attribute.name" type="input"
-            [disabled]="attribute.readonly" [required]="attribute.required">
-            <option></option>
-            <option *ngFor="let option of attribute.options" [value]="option.value">{{option.label}}</option>
+      }
+      @if (entity.type === 'Collection' && !newInstance) {
+        <div class="form-group">
+          <label class="form-label">Privilege </label>
+          <select style="padding:6px 10px;font-size:14px;" [(ngModel)]="entity.privilegeType" name="collection-privilege"
+            type="input" [required]="true" [disabled]="admin === false || entity.ownerName !== userName">
+            <option value="OWNER">Owner</option>
+            <option value="AGENCY">Agency</option>
+            <option value="PUBLIC">Public</option>
           </select>
         </div>
-        <div *ngIf="attribute.type === 'organization'">
-          <label class="form-label">{{attribute.label}}</label>
-          <organization-field [name]="attribute.name" [(value)]="entity[attribute.name]" [disabled]="attribute.readonly" [required]="true">
-          </organization-field>
-        </div>
-        <div *ngIf="attribute.type === 'text-area'">
-          <label class="form-label">{{attribute.label}}</label>
-          <ng-container *ngIf="attribute.name == 'projectType'">
-            <select [(ngModel)]="entity[attribute.name]" [name]="attribute.name" [disabled]="attribute.readonly"
-              [required]="attribute.required">
-              <option></option>
-              <option *ngFor="let projectType of projectTypes" [value]="projectType">{{projectType}}</option>
-            </select>
-          </ng-container>
-          <ng-container *ngIf="attribute.name != 'projectType'">
-            <textarea [(ngModel)]="entity[attribute.name]" [name]="attribute.name" [disabled]="attribute.readonly"
-              class="form-control" [required]="attribute.required"></textarea>
-          </ng-container>
-        </div>
-        <div *ngIf="attribute.type === 'point'">
-          <map-attribute [site]="entity" [center]="center" [zoom]="zoom"></map-attribute>
-        </div>
-        <div *ngIf="attribute.type === 'boolean'">
-          <label class="form-label">{{attribute.label}}</label>
-          <boolean-field [(value)]="entity[attribute.name]" label="" [disabled]="attribute.readonly"
-            class="form-control">
-          </boolean-field>
-        </div>
-        <div *ngIf="attribute.type === 'date'">
-          <label class="form-label">{{attribute.label}}</label>
-          <input [(ngModel)]="entity[attribute.name]" [name]="attribute.name" type="date" class="form-control"
-            [disabled]="attribute.readonly" [placeholder]="attribute.label" [required]="attribute.required" />
-        </div>
-
+      }
+      <div class="btn-holder" style="text-align: right;">
+        <button type="button" class="btn btn-default" (click)="bsModalRef.hide()">Cancel</button>
+        <button type="submit" class="btn btn-primary" (click)="handleOnSubmit()" [disabled]="!ngForm.valid">Apply</button>
       </div>
-    </div>
-
-    <div class="form-group" *ngIf="entity.type === 'Collection' && !newInstance">
-      <label class="form-label">Privilege </label>
-
-      <select style="padding:6px 10px;font-size:14px;" [(ngModel)]="entity.privilegeType" name="collection-privilege"
-        type="input" [required]="true" [disabled]="admin === false || entity.ownerName !== userName">
-        <option value="OWNER">Owner</option>
-        <option value="AGENCY">Agency</option>
-        <option value="PUBLIC">Public</option>
-      </select>
-
-    </div>
-
-    <div class="btn-holder" style="text-align: right;">
-      <button type="button" class="btn btn-default" (click)="bsModalRef.hide()">Cancel</button>
-      <button type="submit" class="btn btn-primary" (click)="handleOnSubmit()" [disabled]="!ngForm.valid">Apply</button>
-    </div>
-  </form>
-</div>
+    </form>
+  </div>
+}

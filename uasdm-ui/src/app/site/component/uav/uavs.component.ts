@@ -13,7 +13,7 @@ import { UAVService } from '@site/service/uav.service';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { GenericTableColumn, GenericTableConfig, TableEvent } from '@shared/model/generic-table';
-import { NgIf } from '@angular/common';
+
 import { GenericTableComponent } from '@shared/component/generic-table/generic-table.component';
 
 @Component({
@@ -21,7 +21,7 @@ import { GenericTableComponent } from '@shared/component/generic-table/generic-t
     selector: 'uavs',
     templateUrl: './uavs.component.html',
     styleUrls: ['./uav.css'],
-    imports: [NgIf, GenericTableComponent]
+    imports: [GenericTableComponent]
 })
 export class UAVsComponent implements OnInit {
     bsModalRef: BsModalRef;

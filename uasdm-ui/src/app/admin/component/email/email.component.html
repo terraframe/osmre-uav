@@ -4,7 +4,7 @@
 
 -->
 <div>
-<!--   <uasdm-header></uasdm-header> -->
+  <!--   <uasdm-header></uasdm-header> -->
 
   <div class="col-lg-2"></div>
   <div class="col-lg-8">
@@ -18,9 +18,11 @@
           <localize key="email.server"></localize>
         </label>
         <input type="text" [(ngModel)]="email.server" name="server" required #server="ngModel">
-        <div *ngIf="server.errors?.url" class="inline-error-message">
-          <localize key="email.server.validation"></localize>
-        </div>
+        @if (server.errors?.url) {
+          <div class="inline-error-message">
+            <localize key="email.server.validation"></localize>
+          </div>
+        }
       </div>
       <div class="form-group">
         <label class="form-label">
@@ -39,28 +41,32 @@
           <localize key="email.port"></localize>
         </label>
         <input type="number" [(ngModel)]="email.port" name="port" required #port="ngModel" number>
-        <div *ngIf="port.errors?.number" class="inline-error-message">
-          <localize key="email.port.validation"></localize>
-        </div>
+        @if (port.errors?.number) {
+          <div class="inline-error-message">
+            <localize key="email.port.validation"></localize>
+          </div>
+        }
       </div>
       <div class="form-group">
         <label class="form-label">
           <localize key="email.from"></localize>
         </label>
         <input type="email" [(ngModel)]="email.from" name="from" required #from="ngModel" email>
-        <div *ngIf="from.errors?.email" class="inline-error-message">
-          <localize key="email.from.validation"></localize>
-        </div>
+        @if (from.errors?.email) {
+          <div class="inline-error-message">
+            <localize key="email.from.validation"></localize>
+          </div>
+        }
       </div>
 
       <hr>
 
-      <div class="btn-holder" style="text-align: right;">
-        <input type="button" [value]="'dataset.cancel' | localize" class="btn btn-default" (click)="cancel()" />
-        <input type="submit" [value]="'dataset.submit' | localize" class="btn btn-primary" [disabled]="!(form.valid)" />
-      </div>
-    </form>
-  </div>
-  <div class="col-lg-2"></div>
+        <div class="btn-holder" style="text-align: right;">
+          <input type="button" [value]="'dataset.cancel' | localize" class="btn btn-default" (click)="cancel()" />
+          <input type="submit" [value]="'dataset.submit' | localize" class="btn btn-primary" [disabled]="!(form.valid)" />
+        </div>
+      </form>
+    </div>
+    <div class="col-lg-2"></div>
 
-</div>
+  </div>

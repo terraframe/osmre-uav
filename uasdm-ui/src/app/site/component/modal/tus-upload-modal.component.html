@@ -8,23 +8,24 @@
     <h5 class="modal-title text-center">Upload</h5>
   </div>
   <div class="modal-body container-fluid" tabindex="-1" role="dialog">
-    <div *ngIf="message != null && message.length > 0" class="row error-container">
-      <div class="col-md-1"></div>
-      <div class="col-md-10">
-        <div class="label-holder">
-          <strong style="color:#8c0000;">Error</strong>
-        </div>
-        <div class="holder">
-          <div>
-            <p class="error-message">{{message}}</p>
+    @if (message != null && message.length > 0) {
+      <div class="row error-container">
+        <div class="col-md-1"></div>
+        <div class="col-md-10">
+          <div class="label-holder">
+            <strong style="color:#8c0000;">Error</strong>
+          </div>
+          <div class="holder">
+            <div>
+              <p class="error-message">{{message}}</p>
+            </div>
           </div>
         </div>
+        <div class="col-md-1"></div>
       </div>
-      <div class="col-md-1"></div>
-    </div>
-    <ng-container *ngIf="!existingTask && metadata != null && uploadTarget !== 'raw'">
-
-      <ng-container *ngIf="uploadTarget === 'ortho'">
+    }
+    @if (!existingTask && metadata != null && uploadTarget !== 'raw') {
+      @if (uploadTarget === 'ortho') {
         <div [@fadeInOnEnter] class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
@@ -47,18 +48,18 @@
             </div>
           </div>
         </div>
-      </ng-container>
-
-      <div [@fadeInOnEnter] *ngIf="uploadTarget === 'dem'" class="row">
-        <div class="col-md-1"></div>
-        <div class="col-md-10">
-          <div class="form-group">
-            <boolean-field [(value)]="metadata.processDem" label="Process upload"></boolean-field>
+      }
+      @if (uploadTarget === 'dem') {
+        <div [@fadeInOnEnter] class="row">
+          <div class="col-md-1"></div>
+          <div class="col-md-10">
+            <div class="form-group">
+              <boolean-field [(value)]="metadata.processDem" label="Process upload"></boolean-field>
+            </div>
           </div>
         </div>
-      </div>
-
-      <ng-container *ngIf="uploadTarget === 'ptcloud'">
+      }
+      @if (uploadTarget === 'ptcloud') {
         <div [@fadeInOnEnter] class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
@@ -87,8 +88,7 @@
             </div>
           </div>
         </div>
-      </ng-container>
-
+      }
       <div [@fadeInOnEnter] class="row">
         <div class="col-md-1"></div>
         <div class="col-md-10">
@@ -109,7 +109,7 @@
           </div>
         </div>
       </div>
-    </ng-container>
+    }
 
 
 
@@ -118,211 +118,241 @@
       <div class="col-md-1"></div>
       <div class="col-md-10">
 
-        <div *ngIf="existingTask">
-          <div class="card border border-warning" style="margin: 30px 0 30px 0;">
-            <div class="card-header bg-warning" style="font-size: 20px;">Partial Upload Detected</div>
-            <div class="card-body">
-              <h4>A partial upload was detected for file <b>{{existingTask.filename}}</b>. You can either cancel that
-                partial upload or attempt to continue.</h4>
+        @if (existingTask) {
+          <div>
+            <div class="card border border-warning" style="margin: 30px 0 30px 0;">
+              <div class="card-header bg-warning" style="font-size: 20px;">Partial Upload Detected</div>
+              <div class="card-body">
+                <h4>A partial upload was detected for file <b>{{existingTask.filename}}</b>. You can either cancel that
+              partial upload or attempt to continue.</h4>
               <h4>
                 <b>To continue an upload</b>
                 please re-upload your file and we will try our best to continue where you left off.
               </h4>
-
             </div>
           </div>
-        </div> <!-- End existing task panel -->
+        </div>
+        } <!-- End existing task panel -->
 
 
-        <div *ngIf="!existingTask">
-
-          <div class="card card-body bg-light">
-            <div *ngIf="uploadTarget === 'raw' && component && component.isRadiometric"
-              style="padding: 8px; background-color: #fff9f3; border-left: 4px solid #e4a664;">
-              <h4>Radiometric Collection</h4>
-              <span>You are uploading to a radiometric collection. These sensors capture scientific temperature or
-                reflectance data, not standard RGB imagery.
-                <ng-container *ngIf="!isVideo()">Imagery must contain a single band in .tif format — not RGB.</ng-container>
-                <ng-container *ngIf="isVideo()">Video must be encoded as a singular band — not RGB.</ng-container>
-                Radiometric calibration is automatically enabled (as CAMERA), but if your sensor supports CAMERA+SUN,
-                you may enable that during processing.</span>
-            </div>
-            <div *ngIf="uploadTarget === 'raw' && component && component.isMultispectral"
-              style="padding: 8px; background-color: #f7f3ff; border-left: 4px solid #a68be0;">
-              <h4>Multispectral Collection</h4>
-              <span>You are uploading to a multispectral collection. These sensors capture multiple narrow wavelength
-                bands, not standard RGB imagery. Radiometric calibration is automatically enabled (as CAMERA), but if
-                your sensor supports CAMERA+SUN, you may enable that during processing.</span>
-            </div>
-            <div *ngIf="uploadTarget === 'raw' && component && component.sensor.hasGeologger"
-              style="padding: 8px; background-color: #f4fff3; border-left: 4px solid #8be099;">
-              <h4>Geo Location File</h4>
-              <span>This collection has a sensor registered to it that requires a geo location file. IDM supports geo location files in Open Drone Map (ODM) or Pix4D format which can be uploaded inside the zip with the rest of the raw imagery or by itself. If a geo location file already exists, it will be replaced. Upon upload the file will be validated and RX1RII geo location files will be converted to the ODM file-format.
-              </span>
-            </div>
-            <h4>All uploaded files</h4>
-            <ul>
-              <li *ngIf="uploadTarget === 'raw'">Must be compressed into a .zip or .tar.gz format.</li>
-              <li *ngIf="uploadTarget !== 'raw'">Can optionally be compressed into a .zip or .tar.gz format.</li>
-              <li>Containing spaces or special characters such as &lt;, &gt;, -, +, =, !, &#64;, #, $, %, ^, &amp;, *,
-                ?,/, \ or apostrophes are allowed or
+        @if (!existingTask) {
+          <div>
+            <div class="card card-body bg-light">
+              @if (uploadTarget === 'raw' && component && component.isRadiometric) {
+                <div
+                  style="padding: 8px; background-color: #fff9f3; border-left: 4px solid #e4a664;">
+                  <h4>Radiometric Collection</h4>
+                  <span>You are uploading to a radiometric collection. These sensors capture scientific temperature or
+                    reflectance data, not standard RGB imagery.
+                    @if (!isVideo()) {
+                      Imagery must contain a single band in .tif format — not RGB.
+                    }
+                    @if (isVideo()) {
+                      Video must be encoded as a singular band — not RGB.
+                    }
+                    Radiometric calibration is automatically enabled (as CAMERA), but if your sensor supports CAMERA+SUN,
+                  you may enable that during processing.</span>
+                </div>
+              }
+              @if (uploadTarget === 'raw' && component && component.isMultispectral) {
+                <div
+                  style="padding: 8px; background-color: #f7f3ff; border-left: 4px solid #a68be0;">
+                  <h4>Multispectral Collection</h4>
+                  <span>You are uploading to a multispectral collection. These sensors capture multiple narrow wavelength
+                    bands, not standard RGB imagery. Radiometric calibration is automatically enabled (as CAMERA), but if
+                  your sensor supports CAMERA+SUN, you may enable that during processing.</span>
+                </div>
+              }
+              @if (uploadTarget === 'raw' && component && component.sensor.hasGeologger) {
+                <div
+                  style="padding: 8px; background-color: #f4fff3; border-left: 4px solid #8be099;">
+                  <h4>Geo Location File</h4>
+                  <span>This collection has a sensor registered to it that requires a geo location file. IDM supports geo location files in Open Drone Map (ODM) or Pix4D format which can be uploaded inside the zip with the rest of the raw imagery or by itself. If a geo location file already exists, it will be replaced. Upon upload the file will be validated and RX1RII geo location files will be converted to the ODM file-format.
+                  </span>
+                </div>
+              }
+              <h4>All uploaded files</h4>
+              <ul>
+                @if (uploadTarget === 'raw') {
+                  <li>Must be compressed into a .zip or .tar.gz format.</li>
+                }
+                @if (uploadTarget !== 'raw') {
+                  <li>Can optionally be compressed into a .zip or .tar.gz format.</li>
+                }
+                <li>Containing spaces or special characters such as &lt;, &gt;, -, +, =, !, &#64;, #, $, %, ^, &amp;, *,
+                  ?,/, \ or apostrophes are allowed or
                 apostrophes will be replaced with underscores</li>
-            </ul>
-
-            <h4>
-              Supported File Formats
-            </h4>
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>Type</th>
-                  <th>Formats</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let row of supportedRawFormats">
-                  <td>{{ row.type }}</td>
-                  <td>{{ row.formats }}</td>
-                </tr>
-              </tbody>
-            </table>
-
+              </ul>
+              <h4>
+                Supported File Formats
+              </h4>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Formats</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of supportedRawFormats; track row) {
+                    <tr>
+                      <td>{{ row.type }}</td>
+                      <td>{{ row.formats }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-        <div *ngIf="metadata">
-          <hr />
-
-          <div *ngIf="component.sensor.hasGeologger && (metadata.processOrtho || metadata.processDem) && !isVideo()" class="form-group mt-1">
-            
-              <boolean-field
-                [(ngModel)]="metadata.includeGeoLocationFile"
-                name="includeGeoLocationFile"
-                label="Upload includes geo location file">
-              </boolean-field>
+        }
+        @if (metadata) {
+          <div>
+            <hr />
+            @if (component.sensor.hasGeologger && (metadata.processOrtho || metadata.processDem) && !isVideo()) {
+              <div class="form-group mt-1">
+                <boolean-field
+                  [(ngModel)]="metadata.includeGeoLocationFile"
+                  name="includeGeoLocationFile"
+                  label="Upload includes geo location file">
+                </boolean-field>
+              </div>
+            }
+            @if (component.sensor.hasGeologger && metadata.processOrtho && metadata.includeGeoLocationFile && !isVideo()) {
+              <div class="form-group mt-1">
+                <label for="geoLocationFormat">Geo location file format <span class="text-danger">*</span></label>
+                <select required [(ngModel)]="metadata.geoLocationFormat" name="geoLocationFormat" class="form-control">
+                  <option value="RX1R2">RX1R2</option>
+                  <option value="ODM">ODM</option>
+                </select>
+              </div>
+            }
+            @if (component.sensor.hasGeologger && metadata.processOrtho && metadata.includeGeoLocationFile && !isVideo()) {
+              <div class="form-group mt-1">
+                <label for="geoLocationFileName">Geo location file name <span class="text-danger">*</span></label>
+                <input required [(ngModel)]="metadata.geoLocationFileName" name="geoLocationFileName" type="input" class="form-control"
+                  placeholder="File name..." />
+              </div>
+            }
+            @if (component.sensor.hasGeologger && metadata.processOrtho && metadata.includeGeoLocationFile && metadata.geoLocationFormat === 'ODM') {
+              <div>
+                <p>File format:</p>
+                <pre>
+                  <code>
+                    projection
+                    image_name geo_x geo_y [geo_z] [omega (degrees)] [phi (degrees)] [kappa (degrees)] [horz accuracy (meters)] [vert accuracy (meters)] [extras...]
+                    ...
+                  </code>
+                </pre>
+                <p>Example:</p>
+                <pre>
+                  <code>
+                    EPSG:4326
+                    DJI_0028.JPG    -91.9942096111111   46.84252125 198.609
+                    DJI_0032.JPG    -91.9938293055556   46.8424584444444    198.609
+                  </code>
+                </pre>
+              </div>
+            }
+            @if ((metadata.processOrtho || metadata.processDem) && !isVideo()) {
+              <div class="form-group mt-1">
+                <boolean-field [(value)]="metadata.includeGroundControlPointFile"
+                label="Upload includes ground control point file"></boolean-field>
+              </div>
+            }
+            @if (metadata.processOrtho && metadata.includeGroundControlPointFile && !isVideo()) {
+              <div class="form-group mt-1">
+                <label for="groundControlPointFileName">Ground control point file name</label>
+                <input [(ngModel)]="metadata.groundControlPointFileName" name="groundControlPointFileName" type="input"
+                  class="form-control" placeholder="File name..." />
+              </div>
+            }
+            @if (metadata.processOrtho && metadata.includeGroundControlPointFile) {
+              <div>
+                <p>File format:</p>
+                <pre>
+                  <code>
+                    projection
+                    geo_x geo_y geo_z im_x im_y image_name [gcp_name] [extra1] [extra2]
+                    ...
+                  </code>
+                </pre>
+                <p>Example:</p>
+                <pre>
+                  <code>
+                    +proj=utm +zone=10 +ellps=WGS84 +datum=WGS84 +units=m +no_defs
+                    544256.7 5320919.9 5 3044 2622 IMG_0525.jpg
+                    544157.7 5320899.2 5 4193 1552 IMG_0585.jpg
+                    544033.4 5320876.0 5 1606 2763 IMG_0690.jpg
+                  </code>
+                </pre>
+              </div>
+            }
           </div>
-
-          <div class="form-group mt-1" *ngIf="component.sensor.hasGeologger && metadata.processOrtho && metadata.includeGeoLocationFile && !isVideo()">
-            <label for="geoLocationFormat">Geo location file format <span class="text-danger">*</span></label>
-            <select required [(ngModel)]="metadata.geoLocationFormat" name="geoLocationFormat" class="form-control">
-              <option value="RX1R2">RX1R2</option>
-              <option value="ODM">ODM</option>
-            </select>
-          </div>
-
-          <div class="form-group mt-1" *ngIf="component.sensor.hasGeologger && metadata.processOrtho && metadata.includeGeoLocationFile && !isVideo()">
-            <label for="geoLocationFileName">Geo location file name <span class="text-danger">*</span></label>
-            <input required [(ngModel)]="metadata.geoLocationFileName" name="geoLocationFileName" type="input" class="form-control"
-              placeholder="File name..." />
-          </div>
-
-          <div *ngIf="component.sensor.hasGeologger && metadata.processOrtho && metadata.includeGeoLocationFile && metadata.geoLocationFormat === 'ODM'">
-            <p>File format:</p>
-            <pre>
-              <code>
-              projection
-              image_name geo_x geo_y [geo_z] [omega (degrees)] [phi (degrees)] [kappa (degrees)] [horz accuracy (meters)] [vert accuracy (meters)] [extras...]
-              ...
-              </code>
-            </pre>
-            <p>Example:</p>
-            <pre>
-              <code>
-              EPSG:4326
-              DJI_0028.JPG    -91.9942096111111   46.84252125 198.609
-              DJI_0032.JPG    -91.9938293055556   46.8424584444444    198.609
-              </code>        
-            </pre>
-          </div>
-
-          <div *ngIf="(metadata.processOrtho || metadata.processDem) && !isVideo()" class="form-group mt-1">
-            <boolean-field [(value)]="metadata.includeGroundControlPointFile"
-              label="Upload includes ground control point file"></boolean-field>
-          </div>
-
-          <div class="form-group mt-1" *ngIf="metadata.processOrtho && metadata.includeGroundControlPointFile && !isVideo()">
-            <label for="groundControlPointFileName">Ground control point file name</label>
-            <input [(ngModel)]="metadata.groundControlPointFileName" name="groundControlPointFileName" type="input"
-              class="form-control" placeholder="File name..." />
-          </div>
-
-          <div *ngIf="metadata.processOrtho && metadata.includeGroundControlPointFile">
-            <p>File format:</p>
-            <pre>
-              <code>
-              projection
-              geo_x geo_y geo_z im_x im_y image_name [gcp_name] [extra1] [extra2]
-              ...						
-              </code>
-            </pre>
-            <p>Example:</p>
-            <pre>
-              <code>
-              +proj=utm +zone=10 +ellps=WGS84 +datum=WGS84 +units=m +no_defs
-              544256.7 5320919.9 5 3044 2622 IMG_0525.jpg
-              544157.7 5320899.2 5 4193 1552 IMG_0585.jpg
-              544033.4 5320876.0 5 1606 2763 IMG_0690.jpg							
-              </code>        
-            </pre>
-          </div>
-        </div>
+        }
         <div>
 
-          <div *ngIf="progress" class="card border border-warning" style="margin: 30px 0 30px 0;">
-            <div class="card-header bg-warning" style="font-size: 20px;">Upload Details</div>
-            <div class="card-body">
-              <h4>
-                Progress:
-                <b> {{ progress.percentage | number: '1.0-0' }}% </b>
-              </h4>
+          @if (progress) {
+            <div class="card border border-warning" style="margin: 30px 0 30px 0;">
+              <div class="card-header bg-warning" style="font-size: 20px;">Upload Details</div>
+              <div class="card-body">
+                <h4>
+                  Progress:
+                  <b> {{ progress.percentage | number: '1.0-0' }}% </b>
+                </h4>
+              </div>
             </div>
-          </div>
+          }
 
-          <div *ngIf="isSuccessful" class="card border border-success" style="margin: 30px 0 30px 0;">
-            <div class="card-header bg-success text-white mb-3" style="font-size: 20px;">
-              Upload Details
+          @if (isSuccessful) {
+            <div class="card border border-success" style="margin: 30px 0 30px 0;">
+              <div class="card-header bg-success text-white mb-3" style="font-size: 20px;">
+                Upload Details
+              </div>
+              <div class="card-body">
+                <h4>
+                  Status:
+                  <b style="word-break:normal;">
+                    Upload successfully completed and the files are being copied to centralized cloud storage.
+                    See the <a (click)="visitTaskPage()">task page</a> for more details. Once complete the data
+                    will be available to be processed into products.
+                  </b>
+                </h4>
+              </div>
             </div>
-            <div class="card-body">
-              <h4>
-                Status:
-                <b style="word-break:normal;">
-                  Upload successfully completed and the files are being copied to centralized cloud storage.
-                  See the <a (click)="visitTaskPage()">task page</a> for more details. Once complete the data
-                  will be available to be processed into products.
-                </b>
-              </h4>
-            </div>
-          </div> <!-- End task finished upload notification -->
+            } <!-- End task finished upload notification -->
 
-          <div class="mb-2 mt-2">
-            <ngx-file-drop [disabled]="isUploading" [accept]="extensions" [multiple]="false"
-              dropZoneLabel="Drop files here" (onFileDrop)="onFileSelected($event)">
-              <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
-                <div class="container-fluid">
+            <div class="mb-2 mt-2">
+              <ngx-file-drop [disabled]="isUploading" [accept]="extensions" [multiple]="false"
+                dropZoneLabel="Drop files here" (onFileDrop)="onFileSelected($event)">
+                <ng-template ngx-file-drop-content-tmp let-openFileSelector="openFileSelector">
+                  <div class="container-fluid">
 
-                  <div class="row">
-                    <div class="col-sm-12">
-                      <div class="text-center">
-                        Drag & Drop File
-                        <button type="button" class="btn btn-secondary" [disabled]="isUploading"
+                    <div class="row">
+                      <div class="col-sm-12">
+                        <div class="text-center">
+                          Drag & Drop File
+                          <button type="button" class="btn btn-secondary" [disabled]="isUploading"
                           (click)="openFileSelector()">Browse Files</button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div *ngIf="selectedFile != null" class="row">
-                    <div class="col-sm-12">
-                      <div class="text-center">
-                        Selected File: <b>{{selectedFile.name}}</b>
+                    @if (selectedFile != null) {
+                      <div class="row">
+                        <div class="col-sm-12">
+                          <div class="text-center">
+                            Selected File: <b>{{selectedFile.name}}</b>
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    }
                   </div>
-                </div>
 
-              </ng-template>
-            </ngx-file-drop>
-          </div>
-          <div class="mb-2 mt-2">
+                </ng-template>
+              </ngx-file-drop>
+            </div>
+            <div class="mb-2 mt-2">
 
-            <!-- <div *ngIf="selectedFile != null" class="row">
+              <!-- <div *ngIf="selectedFile != null" class="row">
               <label for="staticEmail" class="col-sm-2 col-form-label">Selected File</label>
               <div class="col-sm-10">
                 <input readonly type="text" class="form-control-plaintext" id="formFile" [value]="selectedFile.name">
@@ -331,12 +361,16 @@
 
             <div class="row">
               <div class="col-sm-12">
-                <div *ngIf="existingTask && validation" class="text-danger">
-                  Must upload the file: {{existingTask.filename}}
-                </div>
-                <div *ngIf="validation" class="text-danger">
-                  {{validation}}
-                </div>
+                @if (existingTask && validation) {
+                  <div class="text-danger">
+                    Must upload the file: {{existingTask.filename}}
+                  </div>
+                }
+                @if (validation) {
+                  <div class="text-danger">
+                    {{validation}}
+                  </div>
+                }
               </div>
             </div>
           </div>
@@ -352,11 +386,13 @@
     <div class="row">
       <div class="col-md-12">
         <div class="btn-holder" style="text-align: right;">
-          <button *ngIf="existingTask" type="button" [disabled]="isUploading" class="btn btn-danger"
-            (click)="removeUpload()">
-            <i class="icon-upload icon-white"></i>
-            Cancel Upload
-          </button>
+          @if (existingTask) {
+            <button type="button" [disabled]="isUploading" class="btn btn-danger"
+              (click)="removeUpload()">
+              <i class="icon-upload icon-white"></i>
+              Cancel Upload
+            </button>
+          }
 
           <button type="button" (click)="close()" [disabled]="isUploading" class="btn btn-default" role="button"
             aria-disabled="false">

@@ -17,7 +17,7 @@ import {
 	bounceInOnEnterAnimation,
 } from 'angular-animations';
 import EnvironmentUtil from '@core/utility/environment-util';
-import { NgIf, NgFor } from '@angular/common';
+
 
 @Component({
     standalone: true,
@@ -30,7 +30,7 @@ import { NgIf, NgFor } from '@angular/common';
         fadeOutOnLeaveAnimation(),
         bounceInOnEnterAnimation()
     ],
-    imports: [NgIf, NgFor]
+    imports: []
 })
 export class ShareProductModalComponent {
 	product: Product;

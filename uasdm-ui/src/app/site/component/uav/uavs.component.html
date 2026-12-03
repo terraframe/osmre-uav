@@ -4,12 +4,14 @@
 
 -->
 <div>
-<!-- 	<uasdm-header></uasdm-header> -->
+  <!-- 	<uasdm-header></uasdm-header> -->
 
-<!-- 	<div id="app-container" class="container"> -->
+  <!-- 	<div id="app-container" class="container"> -->
 
-		<h2 class="settings-header">UAVs</h2>
+  <h2 class="settings-header">UAVs</h2>
 
-		<generic-table *ngIf="config != null" [cols]="cols" [config]="config" [refresh]="refresh" (click)="onClick($event)"></generic-table>		
+  @if (config != null) {
+    <generic-table [cols]="cols" [config]="config" [refresh]="refresh" (click)="onClick($event)"></generic-table>
+  }
 <!-- 	</div> -->
 </div>

@@ -12,7 +12,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { environment } from 'src/environments/environment';
 import { ProductModalComponent } from '../modal/product-modal.component';
 import { KnowStacModalComponent } from '../know-stac-modal/know-stac-modal.component';
-import { NgIf, NgFor } from '@angular/common';
+
 import { SafeHtmlPipe } from '@shared/pipe/safe-html.pipe';
 import { Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
@@ -25,7 +25,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 	templateUrl: './imagery-panel.component.html',
 	styleUrls: [],
 	standalone: true,
-	imports: [NgIf, NgFor, SafeHtmlPipe]
+	imports: [SafeHtmlPipe]
 })
 export class ImageryPanelComponent implements OnInit, OnDestroy, OnChanges {
 

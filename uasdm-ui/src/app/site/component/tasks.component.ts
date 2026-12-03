@@ -14,7 +14,7 @@ import { PageResult } from '@shared/model/page';
 
 import { Message, Task, TaskGroup } from '../model/management';
 import { ManagementService } from '../service/management.service';
-import { NgFor, NgClass, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, NgTemplateOutlet } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ProductService } from '@site/service/product.service';
 import { ProductModalComponent } from './modal/product-modal.component';
 import { CollapseDirective } from 'ngx-bootstrap/collapse';
@@ -31,7 +31,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   selector: 'tasks',
   templateUrl: './tasks.component.html',
   styleUrls: ['./tasks.css'],
-  imports: [NgFor, NgClass, NgIf, CollapseDirective, TasksPanelComponent, NgxPaginationModule, UasdmHeaderComponent, NgSwitch, NgSwitchCase, NgSwitchDefault, NgTemplateOutlet]
+  imports: [NgClass, CollapseDirective, TasksPanelComponent, NgxPaginationModule, UasdmHeaderComponent, NgTemplateOutlet]
 })
 export class TasksComponent implements OnInit {
 

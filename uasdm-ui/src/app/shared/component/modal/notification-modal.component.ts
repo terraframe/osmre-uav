@@ -6,14 +6,14 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Subject } from 'rxjs';
 import { ModalTypes } from '../../model/modal';
-import { NgIf, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 @Component({
     standalone: true,
     selector: 'notification-modal',
     templateUrl: './notification-modal.component.html',
     styleUrls: [],
-    imports: [NgIf, NgClass]
+    imports: [NgClass]
 })
 export class NotificationModalComponent implements OnInit, OnDestroy {
     /*

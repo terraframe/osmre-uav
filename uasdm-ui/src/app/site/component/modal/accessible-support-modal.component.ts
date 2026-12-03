@@ -13,7 +13,7 @@ import { ErrorHandler, BasicConfirmModalComponent } from '@shared/component';
 import { SiteEntity, SiteObjectsResultSet } from '@site/model/management';
 import { ManagementService } from '@site/service/management.service';
 import { environment } from 'src/environments/environment';
-import { NgIf, NgFor } from '@angular/common';
+
 import { TabsetComponent, TabDirective } from 'ngx-bootstrap/tabs';
 import { NgxPaginationModule } from 'ngx-pagination';
 
@@ -23,13 +23,11 @@ import { NgxPaginationModule } from 'ngx-pagination';
     templateUrl: './accessible-support-modal.component.html',
     styleUrls: [],
     imports: [
-        NgIf,
-        NgFor,
-        TabsetComponent,
-        TabDirective,
-        NgxFileDropModule,
-        NgxPaginationModule,
-    ],
+    TabsetComponent,
+    TabDirective,
+    NgxFileDropModule,
+    NgxPaginationModule
+],
 })
 export class AccessibleSupportModalComponent implements OnInit {
 

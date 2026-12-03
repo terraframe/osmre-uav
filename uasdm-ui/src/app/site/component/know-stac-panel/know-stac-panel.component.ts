@@ -8,7 +8,7 @@ import { StacCollection, StacItem, StacLink, StacProperty, ToggleableLayer, Togg
 import { KnowStacService } from '@site/service/know-stac.service';
 import { LngLatBounds } from 'maplibre-gl';
 import { environment } from 'src/environments/environment';
-import { NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault, KeyValuePipe } from '@angular/common';
+import { KeyValuePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-field.component';
 import { Store } from '@ngrx/store';
@@ -23,7 +23,7 @@ import * as lodash from 'lodash';
 	templateUrl: './know-stac-panel.component.html',
 	styleUrls: [],
 	standalone: true,
-	imports: [NgIf, NgFor, FormsModule, BooleanFieldComponent, NgSwitch, NgSwitchCase, NgSwitchDefault, KeyValuePipe]
+	imports: [FormsModule, BooleanFieldComponent, KeyValuePipe]
 })
 export class KnowStacPanelComponent implements OnInit, OnDestroy {
 

@@ -3,7 +3,7 @@
 ///
 
 import { Component, Input, SimpleChanges, OnDestroy, inject } from '@angular/core';
-import { Location, NgClass, NgFor, NgIf } from '@angular/common';
+import { Location, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, UrlTree } from '@angular/router';
 import { Clipboard } from '@angular/cdk/clipboard';
@@ -38,7 +38,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
         bounceInOnEnterAnimation(),
         bounceOutOnLeaveAnimation()
     ],
-    imports: [FormsModule, NgFor, NgIf, NgClass, SafeHtmlPipe]
+    imports: [FormsModule, NgClass, SafeHtmlPipe]
 })
 export class ImageSetPanelComponent implements OnDestroy {
     private store = inject(Store);

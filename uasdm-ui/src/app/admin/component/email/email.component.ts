@@ -11,7 +11,7 @@ import { EmailService } from '../../service/email.service';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { FormsModule } from '@angular/forms';
 import { LocalizeComponent } from '@shared/component/localize/localize.component';
-import { NgIf } from '@angular/common';
+
 import { LocalizePipe } from '@shared/pipe/localize.pipe';
 
 
@@ -20,7 +20,7 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
     selector: 'email',
     templateUrl: './email.component.html',
     styleUrls: [],
-    imports: [FormsModule, LocalizeComponent, NgIf, LocalizePipe]
+    imports: [FormsModule, LocalizeComponent, LocalizePipe]
 })
 export class EmailComponent implements OnInit {
 	public email: Email = {

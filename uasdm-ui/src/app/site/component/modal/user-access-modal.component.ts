@@ -10,7 +10,7 @@ import { ErrorHandler } from '@shared/component';
 import { SiteEntity, UserAccess } from '@site/model/management';
 import { UserAccessService } from '@site/service/user-access.service';
 import { FormsModule } from '@angular/forms';
-import { NgFor } from '@angular/common';
+
 
 
 @Component({
@@ -18,7 +18,7 @@ import { NgFor } from '@angular/common';
     selector: 'user-access-modal',
     templateUrl: './user-access-modal.component.html',
     styleUrls: [],
-    imports: [FormsModule, NgFor]
+    imports: [FormsModule]
 })
 export class UserAccessModalComponent {
 

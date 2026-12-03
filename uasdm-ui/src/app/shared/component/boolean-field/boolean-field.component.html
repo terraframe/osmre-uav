@@ -37,43 +37,42 @@
       <span></span>
     </div>
 
-    <label
-      *ngIf="label.length > 0"
-      class="form-check-label boolean-field-label"
-      [attr.for]="id"
-      (click)="toggle()">
+    @if (label.length > 0) {
+      <label
+        class="form-check-label boolean-field-label"
+        [attr.for]="id"
+        (click)="toggle()">
+        {{ label }}
+        @if (required) {
+          <span
+            class="boolean-field-required-marker"
+          aria-hidden="true">*</span>
+        }
+      </label>
+    }
 
-      {{ label }}
-
-      <span
-        *ngIf="required"
-        class="boolean-field-required-marker"
-        aria-hidden="true">*</span>
-    </label>
-
-    <label
-      *ngIf="localizeLabelKey.length > 0"
-      class="form-check-label boolean-field-label"
-      [attr.for]="id"
-      (click)="toggle()">
-
-      <localize key="{{ localizeLabelKey }}"></localize>
-
-      <span
-        *ngIf="required"
-        class="boolean-field-required-marker"
-        aria-hidden="true">*</span>
-    </label>
-
-  </div>
-
-  <div
-    *ngIf="showRequiredError"
-    [id]="requiredErrorId"
-    class="boolean-field-error">
-
-    {{ requiredMessage }}
+    @if (localizeLabelKey.length > 0) {
+      <label
+        class="form-check-label boolean-field-label"
+        [attr.for]="id"
+        (click)="toggle()">
+        <localize key="{{ localizeLabelKey }}"></localize>
+        @if (required) {
+          <span
+            class="boolean-field-required-marker"
+          aria-hidden="true">*</span>
+        }
+      </label>
+    }
 
   </div>
+
+  @if (showRequiredError) {
+    <div
+      [id]="requiredErrorId"
+      class="boolean-field-error">
+      {{ requiredMessage }}
+    </div>
+  }
 
 </div>

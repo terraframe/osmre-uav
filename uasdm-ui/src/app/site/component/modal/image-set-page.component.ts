@@ -12,7 +12,7 @@ import { BasicConfirmModalComponent } from '@shared/component';
 import EnvironmentUtil from '@core/utility/environment-util';
 import { ModalTypes } from '@shared/model/modal';
 import { ImageSetService } from '@site/service/image-set.service';
-import { NgClass, NgFor, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { BsDropdownDirective, BsDropdownMenuDirective, BsDropdownToggleDirective } from 'ngx-bootstrap/dropdown';
 
 @Component({
@@ -21,7 +21,7 @@ import { BsDropdownDirective, BsDropdownMenuDirective, BsDropdownToggleDirective
 	templateUrl: './image-set-page.component.html',
 	styleUrls: [],
 	providers: [],
-	imports: [NgIf, NgFor, NgClass, BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective]
+	imports: [NgClass, BsDropdownDirective, BsDropdownToggleDirective, BsDropdownMenuDirective]
 })
 export class ImageSetPageComponent implements OnInit, OnDestroy {
 

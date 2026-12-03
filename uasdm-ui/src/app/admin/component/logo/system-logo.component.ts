@@ -6,7 +6,7 @@ import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { Subject } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { Location, NgIf, NgClass } from '@angular/common';
+import { Location, NgClass } from '@angular/common';
 
 import { FileUploader, FileUploaderOptions, FileUploadModule } from 'ng2-file-upload';
 
@@ -23,7 +23,7 @@ import { LocalizePipe } from '@shared/pipe/localize.pipe';
     selector: 'system-logo',
     templateUrl: './system-logo.component.html',
     styles: [],
-    imports: [FormsModule, NgIf, FileUploadModule, NgClass, LocalizeComponent, LocalizePipe]
+    imports: [FormsModule, FileUploadModule, NgClass, LocalizeComponent, LocalizePipe]
 })
 export class SystemLogoComponent implements OnInit {
     oid: string;

@@ -43,35 +43,36 @@
     </table>
 
     <!-- <button type="button" class="btn btn-default" style="margin-top:10px;" (click)="isAdvancedSettingsCollapsed = !isAdvancedSettingsCollapsed"
-		[attr.aria-expanded]="!isAdvancedSettingsCollapsed" aria-controls="collapseBasic">Advanced Settings
-	</button> -->
-    <h4 class="mt-2">Advanced Settings</h4>
-    <div [collapse]="isAdvancedSettingsCollapsed" [isAnimated]="true" class="ps-3">
-      <div>
-        <!--         
-        <div class="form-group">
-          <label for="outFileNamePrefix">Output Product Name Prefix</label>
-          <input
-            #outFileNamePrefix="ngModel"
-            [(ngModel)]="config.outFileNamePrefix"
-            name="outFileNamePrefix"
-            type="input"
-            class="form-control"
-            placeholder="Output product name prefix..."
-            forbiddenName
+    [attr.aria-expanded]="!isAdvancedSettingsCollapsed" aria-controls="collapseBasic">Advanced Settings
+  </button> -->
+  <h4 class="mt-2">Advanced Settings</h4>
+  <div [collapse]="isAdvancedSettingsCollapsed" [isAnimated]="true" class="ps-3">
+    <div>
+      <!--
+      <div class="form-group">
+        <label for="outFileNamePrefix">Output Product Name Prefix</label>
+        <input
+          #outFileNamePrefix="ngModel"
+          [(ngModel)]="config.outFileNamePrefix"
+          name="outFileNamePrefix"
+          type="input"
+          class="form-control"
+          placeholder="Output product name prefix..."
+          forbiddenName
           />
-          <div
-            class="text-danger"
-            *ngIf="outFileNamePrefix.invalid && (outFileNamePrefix.dirty || outFileNamePrefix.touched)"
+        <div
+          class="text-danger"
+          *ngIf="outFileNamePrefix.invalid && (outFileNamePrefix.dirty || outFileNamePrefix.touched)"
           >
-            <div *ngIf="outFileNamePrefix.errors?.forbiddenName">
-              No spaces or special characters such as &lt;, &gt;, -, +, =, !, &#64;, #, $, %, ^, &amp;, *, ?,/, \ or
-              apostrophes are allowed.
-            </div>
+          <div *ngIf="outFileNamePrefix.errors?.forbiddenName">
+            No spaces or special characters such as &lt;, &gt;, -, +, =, !, &#64;, #, $, %, ^, &amp;, *, ?,/, \ or
+            apostrophes are allowed.
           </div>
         </div>
- -->
-        <div *ngIf="config.processOrtho || config.processDem" class="form-group mt-1">
+      </div>
+      -->
+      @if (config.processOrtho || config.processDem) {
+        <div class="form-group mt-1">
           <label for="resolution">Orthophoto and DEM Resolution (cm)</label>
           <input
             [(ngModel)]="config.resolution"
@@ -82,10 +83,12 @@
             placeholder="0.1"
             step="1"
             min="0"
-          />
+            />
         </div>
+      }
 
-        <div *ngIf="config.processOrtho || config.processDem" class="form-group mt-1">
+      @if (config.processOrtho || config.processDem) {
+        <div class="form-group mt-1">
           <label for="matcherNeighbors">Matcher Nieghbors</label>
           <input
             [(ngModel)]="config.matcherNeighbors"
@@ -96,10 +99,12 @@
             placeholder="0"
             step="1"
             min="0"
-          />
+            />
         </div>
+      }
 
-        <div *ngIf="config.processOrtho || config.processDem" class="form-group mt-1">
+      @if (config.processOrtho || config.processDem) {
+        <div class="form-group mt-1">
           <label for="minNumFeatures">Minimum number of features to extract per image</label>
           <input
             [(ngModel)]="config.minNumFeatures"
@@ -110,10 +115,12 @@
             placeholder="10000"
             step="1"
             min="0"
-          />
+            />
         </div>
+      }
 
-        <div *ngIf="config.processPtcloud" class="form-group mt-1">
+      @if (config.processPtcloud) {
+        <div class="form-group mt-1">
           <label for="pcQuality">Generated point cloud quality</label>
           <select [(ngModel)]="config.pcQuality" (change)="configChange()" name="pcQuality" class="form-control">
             <option value="ULTRA">ULTRA</option>
@@ -123,15 +130,17 @@
             <option value="LOWEST">LOWEST</option>
           </select>
         </div>
+      }
 
-        <div *ngIf="config.processOrtho" class="form-group mt-1">
+      @if (config.processOrtho) {
+        <div class="form-group mt-1">
           <label for="featureQuality">Generated feature quality</label>
           <select
             [(ngModel)]="config.featureQuality"
             (change)="configChange()"
             name="featureQuality"
             class="form-control"
-          >
+            >
             <option value="ULTRA">ULTRA</option>
             <option value="HIGH">HIGH</option>
             <option value="MEDIUM">MEDIUM</option>
@@ -142,190 +151,218 @@
             Setting feature quality to higher settings will significantly increase the time to process.
           </div>
         </div>
+      }
 
-        <div *ngIf="config.radiometricCalibration && (isRadiometric() || isMultispectral())" class="form-group mt-1">
+      @if (config.radiometricCalibration && (isRadiometric() || isMultispectral())) {
+        <div class="form-group mt-1">
           <label for="radiometricCalibration">Radiometric calibration</label>
           <select
             [(ngModel)]="config.radiometricCalibration"
             (change)="configChange()"
             name="radiometricCalibration"
             class="form-control"
-          >
+            >
             <option value="NONE">NONE</option>
             <option value="CAMERA">CAMERA</option>
             <option value="CAMERA_SUN">CAMERA+SUN (experimental)</option>
           </select>
         </div>
+      }
 
-        <div *ngIf="isVideo(false) && config.processOrtho" class="form-group mt-1">
+      @if (isVideo(false) && config.processOrtho) {
+        <div class="form-group mt-1">
           <label for="videoResolution" title="Maximum output resolution of extracted video frames in pixels"
             >Video Resolution</label
-          >
-          <input
-            [(ngModel)]="config.videoResolution"
-            (change)="configChange()"
-            name="`"
-            type="number"
-            class="form-control"
-            placeholder="4000"
-            step="1"
-            min="0"
-          />
-        </div>
+            >
+            <input
+              [(ngModel)]="config.videoResolution"
+              (change)="configChange()"
+              name="`"
+              type="number"
+              class="form-control"
+              placeholder="4000"
+              step="1"
+              min="0"
+              />
+          </div>
+        }
 
-        <div *ngIf="isVideo(false) && config.processOrtho" class="form-group mt-1">
-          <label
-            for="videoLimit"
-            title="Maximum number of frames to extract from video files for processing. Set to 0 for no limit"
-            >Video Limit</label
-          >
-          <input
-            [(ngModel)]="config.videoLimit"
-            (change)="configChange()"
-            name="`"
-            type="number"
-            class="form-control"
-            placeholder="500"
-            step="1"
-            min="0"
-          />
-        </div>
-      </div>
-    </div>
-  </ng-template>
-
-  <ng-template #lidarConfig>
-    <table style="width: 100%">
-      <thead>
-        <th colspan="6">Type</th>
-        <th></th>
-      </thead>
-      <tr class="artifact-row">
-        <td colspan="6">Generate COPC</td>
-        <td>
-          <boolean-field [(value)]="config.generateCopc" label="Generate"></boolean-field>
-        </td>
-      </tr>
-      <tr class="artifact-row">
-        <td colspan="6">Generate Tree canopy cover</td>
-        <td>
-          <boolean-field [(value)]="config.generateTreeCanopyCover" label="Generate"></boolean-field>
-        </td>
-      </tr>
-      <tr class="artifact-row">
-        <td colspan="6">Generate ground surface model</td>
-        <td>
-          <boolean-field [(value)]="config.generateGSM" label="Generate"></boolean-field>
-        </td>
-      </tr>
-      <!--
-		<tr class="artifact-row">
-			<td colspan="6">Generate tree structure</td>
-			<td>
-				<boolean-field [(value)]="config.generateTreeStructure" label="Generate"></boolean-field>
-			</td>
-		</tr>
-		-->
-      <tr class="artifact-row">
-        <td colspan="6">Generate terrain model</td>
-        <td>
-          <boolean-field [(value)]="config.generateTerrainModel" label="Generate"></boolean-field>
-        </td>
-      </tr>
-    </table>
-  </ng-template>
-
-  <div class="modal-body">
-    <div *ngIf="message != null" class="error-container">
-      <div class="label-holder">
-        <strong>Error</strong>
-      </div>
-      <div class="holder">
-        <div>
-          <p class="error-message">{{ message }}</p>
-        </div>
-      </div>
-    </div>
-
-    <i *ngIf="loading" class="fa fa-spinner fa-spin" style="margin-left: 50%"></i>
-
-    <ng-container *ngIf="!loading">
-      <div *ngIf="estimate || loadingEstimate" class="runtime-header">
-        <ng-container *ngIf="estimate">
-          <div class="runtime-header__icon">⏱</div>
-
-          <div class="runtime-header__content">
-            <div class="runtime-header__title">Estimated processing time</div>
-
-            <div class="runtime-header__estimate">
-              <span *ngIf="estimate.runtime as rt">
-                ≈ {{ getRuntimeDisplay(rt).primary }}
-                <span *ngIf="getRuntimeDisplay(rt).secondary as detail" class="runtime-header__range">
-                  ({{ detail }})
-                </span>
-              </span>
-              <span *ngIf="!estimate.runtime">Unknown</span>
+        @if (isVideo(false) && config.processOrtho) {
+          <div class="form-group mt-1">
+            <label
+              for="videoLimit"
+              title="Maximum number of frames to extract from video files for processing. Set to 0 for no limit"
+              >Video Limit</label
+              >
+              <input
+                [(ngModel)]="config.videoLimit"
+                (change)="configChange()"
+                name="`"
+                type="number"
+                class="form-control"
+                placeholder="500"
+                step="1"
+                min="0"
+                />
             </div>
+          }
+        </div>
+      </div>
+    </ng-template>
 
-            <div class="runtime-header__meta">
-              <span *ngIf="estimate.runtime">Based on {{ estimate.similarJobs }} other similar jobs</span>
-              <span *ngIf="!estimate.runtime">Zero other similar jobs</span>
+    <ng-template #lidarConfig>
+      <table style="width: 100%">
+        <thead>
+          <th colspan="6">Type</th>
+          <th></th>
+        </thead>
+        <tr class="artifact-row">
+          <td colspan="6">Generate COPC</td>
+          <td>
+            <boolean-field [(value)]="config.generateCopc" label="Generate"></boolean-field>
+          </td>
+        </tr>
+        <tr class="artifact-row">
+          <td colspan="6">Generate Tree canopy cover</td>
+          <td>
+            <boolean-field [(value)]="config.generateTreeCanopyCover" label="Generate"></boolean-field>
+          </td>
+        </tr>
+        <tr class="artifact-row">
+          <td colspan="6">Generate ground surface model</td>
+          <td>
+            <boolean-field [(value)]="config.generateGSM" label="Generate"></boolean-field>
+          </td>
+        </tr>
+        <!--
+        <tr class="artifact-row">
+          <td colspan="6">Generate tree structure</td>
+          <td>
+            <boolean-field [(value)]="config.generateTreeStructure" label="Generate"></boolean-field>
+          </td>
+        </tr>
+        -->
+        <tr class="artifact-row">
+          <td colspan="6">Generate terrain model</td>
+          <td>
+            <boolean-field [(value)]="config.generateTerrainModel" label="Generate"></boolean-field>
+          </td>
+        </tr>
+      </table>
+    </ng-template>
+
+    <div class="modal-body">
+      @if (message != null) {
+        <div class="error-container">
+          <div class="label-holder">
+            <strong>Error</strong>
+          </div>
+          <div class="holder">
+            <div>
+              <p class="error-message">{{ message }}</p>
             </div>
           </div>
-        </ng-container>
-
-        <i *ngIf="loadingEstimate" class="fa fa-spin fa-spinner"></i>
-      </div>
-
-      <div class="form-group mt-1">
-        <label for="productName">Product name</label>
-        <input
-          #productName="ngModel"
-          [(ngModel)]="config.productName"
-          name="productName"
-          type="input"
-          class="form-control"
-          placeholder="Product name"
-          required
-          forbiddenName
-        />
-        <div class="text-danger" *ngIf="productName.invalid && (productName.dirty || productName.touched)">
-          <div *ngIf="productName.errors?.required">Product name is required.</div>
-          <div *ngIf="productName.errors?.forbiddenName">
-            No spaces or special characters such as &lt;, &gt;, -, +, =, !, &#64;, #, $, %, ^, &amp;, *, ?,/, \ or
-            apostrophes are allowed.
-          </div>
         </div>
-      </div>
+      }
 
-      <ng-container *ngIf="config.type === ProcessConfigType.ODM" [ngTemplateOutlet]="odmConfig"> </ng-container>
+      @if (loading) {
+        <i class="fa fa-spinner fa-spin" style="margin-left: 50%"></i>
+      }
 
-      <ng-container *ngIf="config.type === ProcessConfigType.LIDAR" [ngTemplateOutlet]="lidarConfig"> </ng-container>
-    </ng-container>
-  </div>
-  <div class="modal-footer">
-    <div class="btn-holder" style="text-align: right">
-      <button
-        type="button"
-        (click)="bsModalRef.hide()"
-        class="btn btn-default"
-        role="button"
-        aria-disabled="false"
-        style="padding: 4px 18px"
-      >
-        Cancel
-      </button>
-      <button
-        type="button"
-        [disabled]="myForm.invalid || !isValid()"
-        (click)="confirm()"
-        class="btn btn-primary"
-        role="button"
-        aria-disabled="false"
-        style="padding: 4px 18px"
-      >
-        Submit
-      </button>
+      @if (!loading) {
+        @if (estimate || loadingEstimate) {
+          <div class="runtime-header">
+            @if (estimate) {
+              <div class="runtime-header__icon">⏱</div>
+              <div class="runtime-header__content">
+                <div class="runtime-header__title">Estimated processing time</div>
+                <div class="runtime-header__estimate">
+                  @if (estimate.runtime; as rt) {
+                    <span>
+                      ≈ {{ getRuntimeDisplay(rt).primary }}
+                      @if (getRuntimeDisplay(rt).secondary; as detail) {
+                        <span class="runtime-header__range">
+                          ({{ detail }})
+                        </span>
+                      }
+                    </span>
+                  }
+                  @if (!estimate.runtime) {
+                    <span>Unknown</span>
+                  }
+                </div>
+                <div class="runtime-header__meta">
+                  @if (estimate.runtime) {
+                    <span>Based on {{ estimate.similarJobs }} other similar jobs</span>
+                  }
+                  @if (!estimate.runtime) {
+                    <span>Zero other similar jobs</span>
+                  }
+                </div>
+              </div>
+            }
+            @if (loadingEstimate) {
+              <i class="fa fa-spin fa-spinner"></i>
+            }
+          </div>
+        }
+        <div class="form-group mt-1">
+          <label for="productName">Product name</label>
+          <input
+            #productName="ngModel"
+            [(ngModel)]="config.productName"
+            name="productName"
+            type="input"
+            class="form-control"
+            placeholder="Product name"
+            required
+            forbiddenName
+            />
+          @if (productName.invalid && (productName.dirty || productName.touched)) {
+            <div class="text-danger">
+              @if (productName.errors?.required) {
+                <div>Product name is required.</div>
+              }
+              @if (productName.errors?.forbiddenName) {
+                <div>
+                  No spaces or special characters such as &lt;, &gt;, -, +, =, !, &#64;, #, $, %, ^, &amp;, *, ?,/, \ or
+                  apostrophes are allowed.
+                </div>
+              }
+            </div>
+          }
+        </div>
+        @if (config.type === ProcessConfigType.ODM) {
+          <ng-container [ngTemplateOutlet]="odmConfig"> </ng-container>
+        }
+        @if (config.type === ProcessConfigType.LIDAR) {
+          <ng-container [ngTemplateOutlet]="lidarConfig"> </ng-container>
+        }
+      }
     </div>
-  </div>
-</form>
+    <div class="modal-footer">
+      <div class="btn-holder" style="text-align: right">
+        <button
+          type="button"
+          (click)="bsModalRef.hide()"
+          class="btn btn-default"
+          role="button"
+          aria-disabled="false"
+          style="padding: 4px 18px"
+          >
+          Cancel
+        </button>
+        <button
+          type="button"
+          [disabled]="myForm.invalid || !isValid()"
+          (click)="confirm()"
+          class="btn btn-primary"
+          role="button"
+          aria-disabled="false"
+          style="padding: 4px 18px"
+          >
+          Submit
+        </button>
+      </div>
+    </div>
+  </form>

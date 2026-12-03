@@ -9,7 +9,7 @@
   <div id="app-container" class="container">
 
     <h2 class="settings-header">System Configuration</h2>
-    
+
     <accounts></accounts>
 
     <system-logos></system-logos>
@@ -18,23 +18,23 @@
     <button (click)="open()" class="btn btn-primary" style="margin:0;">Configure Email</button>
     <br><br>
 
-    
+
     <session-events></session-events>
 
     <div class="col-md-12">
       <div class="section-header">
-		  <h3>Organizations</h3>
-		  <div class="rule flex-grow-1 mx-2"></div>
-		  <button
-	        type="button"
-	        class="btn btn-primary btn-sm"
-	        (click)="onManageHierarchy()"
-	        aria-label="View Hierarchy"
-	      >
-	        <i class="fa fa-sitemap"></i>
-	        View Hierarchy
-	      </button>
-	  </div>
+        <h3>Organizations</h3>
+        <div class="rule flex-grow-1 mx-2"></div>
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          (click)="onManageHierarchy()"
+          aria-label="View Hierarchy"
+          >
+          <i class="fa fa-sitemap"></i>
+          View Hierarchy
+        </button>
+      </div>
 
       <div class="content-wrapper">
         <div class="list-table-wrapper">
@@ -56,19 +56,21 @@
               </tr>
             </thead>
             <tbody>
-              <tr
-                *ngFor="let org of organizations.resultSet | paginate: { id:'orgs', itemsPerPage: organizations.pageSize, currentPage: organizations.pageNumber, totalItems: organizations.count }">
-                <td class="label-column">{{org.code}}</td>
-                <td class="label-column">{{org.label.localizedValue}}</td>
-                <td class="label-column">
-                  <ng-container *ngIf="org.parentLabel != null">
-                    {{org.parentLabel.localizedValue}}
-                  </ng-container>
-                </td>
-                <td class="label-column">
-                  {{org.enabled ? 'Yes' : 'No'}}
-                </td>
-              </tr>
+              @for (org of organizations.resultSet | paginate: { id:'orgs', itemsPerPage: organizations.pageSize, currentPage: organizations.pageNumber, totalItems: organizations.count }; track org) {
+                <tr
+                  >
+                  <td class="label-column">{{org.code}}</td>
+                  <td class="label-column">{{org.label.localizedValue}}</td>
+                  <td class="label-column">
+                    @if (org.parentLabel != null) {
+                      {{org.parentLabel.localizedValue}}
+                    }
+                  </td>
+                  <td class="label-column">
+                    {{org.enabled ? 'Yes' : 'No'}}
+                  </td>
+                </tr>
+              }
             </tbody>
           </table>
           <pagination-controls id="orgs" (pageChange)="onOrgPageChange($event)"></pagination-controls>

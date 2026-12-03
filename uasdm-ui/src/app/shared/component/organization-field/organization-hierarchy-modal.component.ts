@@ -14,7 +14,7 @@ import { PageResult } from '@shared/model/page';
 import { OrganizationService } from '@shared/service/organization.service';
 import { Subject, Subscription } from 'rxjs';
 import { ContextMenuComponent, ContextMenuService, ContextMenuModule } from '@perfectmemory/ngx-contextmenu';
-import { NgIf } from '@angular/common';
+
 
 const PAGE_SIZE: number = 100;
 
@@ -40,7 +40,7 @@ class PaginatedTreeNode<T> {
 	selector: 'organization-hierarchy-modal',
 	templateUrl: './organization-hierarchy-modal.component.html',
 	styles: ['.modal-form .check-block .chk-area { margin: 10px 0px 0 0;}'],
-	imports: [ContextMenuModule, NgIf, TreeModule]
+	imports: [ContextMenuModule, TreeModule]
 })
 export class OrganizationHierarchyModalComponent implements OnInit, OnDestroy {
 
