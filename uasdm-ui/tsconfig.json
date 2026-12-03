@@ -13,10 +13,6 @@
     "module": "es2022",
     "useDefineForClassFields": false,
     "esModuleInterop": true,
-    "lib": [
-      "ES2022",
-      "dom"
-    ],
     "paths": {
       "@shared/*": [
         "src/app/shared/*"

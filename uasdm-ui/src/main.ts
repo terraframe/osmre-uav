@@ -4,7 +4,7 @@
 
 /// <reference types="node" />
 
-import { enableProdMode } from '@angular/core';
+import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { environment } from './environments/environment';
 import { AppComponent } from './app/app.component';
@@ -16,4 +16,4 @@ if (environment.production) {
 }
 
 
-bootstrapApplication(AppComponent, appConfig).catch((e) => console.error(e));
+bootstrapApplication(AppComponent, {...appConfig, providers: [provideZoneChangeDetection(), ...appConfig.providers]}).catch((e) => console.error(e));
