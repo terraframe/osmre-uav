@@ -17,7 +17,6 @@ import { PageResult } from "@shared/model/page";
 @Injectable({ providedIn: 'root' })
 export class OrganizationService {
 
-    // eslint-disable-next-line no-useless-constructor
     constructor(private http: HttpClient, private eventService: EventService) { }
 
     getOrganizations(): Promise<Organization[]> {

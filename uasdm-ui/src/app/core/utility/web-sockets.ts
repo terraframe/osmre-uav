@@ -8,7 +8,7 @@ import EnvironmentUtil from "@core/utility/environment-util";
 export class WebSockets {
 
     static buildBaseUrl(): string {
-        let protocol = "wss";
+        let protocol: string;
 
         if (window.location.protocol.indexOf("https") !== -1) {
             protocol = "wss"; // Web Socket Secure

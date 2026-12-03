@@ -19,7 +19,6 @@ import { ContextMenuComponent, ContextMenuService, ContextMenuModule } from '@pe
 const PAGE_SIZE: number = 100;
 
 enum TreeNodeType {
-	// eslint-disable-next-line no-unused-vars
 	OBJECT = 0, LINK = 1
 }
 

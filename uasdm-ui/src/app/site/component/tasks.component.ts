@@ -234,7 +234,7 @@ export class TasksComponent implements OnInit {
 
     collection.groups.forEach(group => {
 
-      let isLatestTask: boolean = false;
+      let isLatestTask: boolean;
 
       if (group.tasks.length > 0) {
         const sortedTasks = group.tasks.sort((a: any, b: any) =>

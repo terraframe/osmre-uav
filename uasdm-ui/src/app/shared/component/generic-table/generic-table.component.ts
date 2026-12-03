@@ -62,7 +62,7 @@ export class GenericTableComponent implements OnInit, OnDestroy {
     ngOnDestroy(): void {
 
         if (this.refresh != null) {
-            this.refresh.unsubscribe(); 0
+            this.refresh.unsubscribe();
         }
     }
 

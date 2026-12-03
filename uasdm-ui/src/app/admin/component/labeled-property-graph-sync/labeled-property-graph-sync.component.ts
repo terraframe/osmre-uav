@@ -111,7 +111,7 @@ export class LPGSyncComponent implements OnInit, OnDestroy {
     handleURLChange(): void {
         if (this.sync.url != null && this.sync.url.length > 0) {
 
-            const urlPattern = /(?:https?):\/\/(\w+:?\w*)?(\S+)(:\d+)?(\/|\/([\w#!:.?+=&%!\-\/]))?/;
+            const urlPattern = /(?:https?):\/\/(\w+:?\w*)?(\S+)(:\d+)?(\/|\/([\w#!:.?+=&%!\-/]))?/;
 
             const valid = !!urlPattern.test(this.sync.url);
 

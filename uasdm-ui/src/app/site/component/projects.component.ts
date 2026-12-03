@@ -567,7 +567,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
     // Show disclaimer
-    if (!Boolean(this.cookieService.get("acceptedDisclaimer"))) {
+    if (!this.cookieService.get("acceptedDisclaimer")) {
 
       this.bsModalRef = this.modalService.show(NotificationModalComponent, {
         animated: true,
@@ -876,10 +876,7 @@ export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {
 
       this.bsModalRef.content.onNodeChange.subscribe(entity => {
 
-        if (parent != null) {
-
-        }
-        else {
+        if (parent == null) {
           if (this.breadcrumbs.length == 0) {
             this.nodes.push(entity);
           }
