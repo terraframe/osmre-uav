@@ -1,0 +1,101 @@
+#
+# Copyright 2020 The Department of Interior
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# Combines orientdb.sh, postgres.sh, elasticsearch.sh, odm.sh and keycloak/keycloak.sh.
+#
+# Host prerequisites:
+#   - Elasticsearch requires: sudo sysctl -w vm.max_map_count=262144
+#   - NodeODM S3 credentials are read from UASDM_ECR_KEY / UASDM_ECR_SECRET in the environment.
+#   - Host data root defaults to /data/uasdm; override with UASDM_DATA_ROOT.
+#
+# Usage: docker compose up -d
+
+name: uasdm
+
+services:
+  orientdb:
+    image: orientdb:3.2.51
+    container_name: idm-orientdb
+    ports:
+      - "2424:2424"
+      - "2480:2480"
+    environment:
+      ORIENTDB_ROOT_PASSWORD: root
+      ORIENTDB_OPTS_MEMORY: "-Xms512M -Xmx4G -Dnetwork.maxConcurrentSessions=2500 -Dnetwork.binary.maxLength=56384"
+    volumes:
+      - ${UASDM_DATA_ROOT:-/data/uasdm}/orientdb/databases:/orientdb/databases
+
+  postgres:
+    image: postgis/postgis:14-3.2
+    container_name: idm-postgres
+    ports:
+      - "5442:5432"
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ${UASDM_DATA_ROOT:-/data/uasdm}/postgres:/var/lib/postgresql/data
+
+  # One-shot: make the host data dir writable by the elasticsearch user (uid 1000)
+  elasticsearch-init:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.6
+    user: root
+    entrypoint: ["chown", "-R", "1000:0", "/usr/share/elasticsearch/data"]
+    volumes:
+      - ${UASDM_DATA_ROOT:-/data/uasdm}/elasticsearch:/usr/share/elasticsearch/data
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.6
+    container_name: uasdm-es
+    depends_on:
+      elasticsearch-init:
+        condition: service_completed_successfully
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    environment:
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+      ELASTIC_PASSWORD: elastic
+      xpack.security.enabled: "false"
+      discovery.type: single-node
+    volumes:
+      - ${UASDM_DATA_ROOT:-/data/uasdm}/elasticsearch:/usr/share/elasticsearch/data
+
+  nodeodm:
+    image: opendronemap/nodeodm:latest
+    container_name: nodeodm
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${UASDM_DATA_ROOT:-/data/uasdm}/nodeodm:/var/www/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:18.0.2
+    container_name: keycloak
+    user: root
+    ports:
+      - "8021:8443"
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    command:
+      - start-dev
+      - --import-realm
+      - --https-key-store-file=/opt/keycloak/ssl/keystore.ks
+      - --https-key-store-password=2v8hVW2rPFncN6m
+    volumes:
+      - ../../../uasdm-web/src/test/resources/keystore.ks:/opt/keycloak/ssl/keystore.ks:ro
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/myrealm.json:ro
+      - ${UASDM_DATA_ROOT:-/data/uasdm}/keycloak:/opt/keycloak/data/h2
