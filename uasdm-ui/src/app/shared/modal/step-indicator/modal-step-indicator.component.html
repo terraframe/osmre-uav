@@ -7,7 +7,7 @@
   @if (stepConfig && stepConfig.steps && stepConfig.steps.length > 0) {
     <ul class="list-inline nav nav-justified">
       @for (step of stepConfig.steps; track step) {
-        <li [@fadeInOnEnter] class="nav-item" [ngClass]="{'active':step.active, 'enabled':step.enabled}">{{step.label}}</li>
+        <li animate.enter="fade-in-on-enter" class="nav-item" [ngClass]="{'active':step.active, 'enabled':step.enabled}">{{step.label}}</li>
       }
     </ul>
   }

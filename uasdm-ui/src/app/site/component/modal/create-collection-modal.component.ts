@@ -19,10 +19,7 @@ import { EventService } from '@shared/service/event.service';
 
 import { StepConfig } from '@shared/modal/step-indicator/modal-step-indicator'
 
-import {
-	fadeInOnEnterAnimation,
-	fadeOutOnLeaveAnimation
-} from 'angular-animations';
+
 
 import { FormsModule } from '@angular/forms';
 import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-field.component';
@@ -40,10 +37,6 @@ export class Page {
     selector: 'create-collection-modal',
     templateUrl: './create-collection-modal.component.html',
     styleUrls: ['./upload-modal.component.css'],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation()
-    ],
     imports: [FormsModule, BooleanFieldComponent, MetadataPageComponent]
 })
 export class CreateCollectionModalComponent implements OnInit, OnDestroy {

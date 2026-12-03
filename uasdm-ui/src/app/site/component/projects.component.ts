@@ -29,10 +29,7 @@ import * as lodash from 'lodash';
 
 import { NgxPaginationModule } from 'ngx-pagination';
 
-import {
-  fadeInOnEnterAnimation,
-  fadeOutOnLeaveAnimation
-} from "angular-animations";
+
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { CreateCollectionModalComponent } from "./modal/create-collection-modal.component";
 import { CreateStandaloneProductModalComponent } from "./modal/create-standalone-product-group-modal.component";
@@ -87,10 +84,6 @@ const enum PANEL_TYPE {
   selector: "projects",
   templateUrl: "./projects.component.html",
   styleUrls: ["./projects.css"],
-  animations: [
-    fadeInOnEnterAnimation(),
-    fadeOutOnLeaveAnimation()
-  ],
   imports: [NgxPaginationModule, CollapseDirective, NgClass, UasdmHeaderComponent, FormsModule, TypeaheadDirective, OrganizationFieldComponent, TabsetComponent, TabDirective, NgTemplateOutlet, ProductPanelComponent, ImageSetPanelComponent, KnowStacPanelComponent, ImageryPanelComponent, AlertComponent, RouterLink, LegendPanelComponent]
 })
 export class ProjectsComponent implements OnInit, AfterViewInit, OnDestroy {

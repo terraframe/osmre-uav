@@ -26,7 +26,7 @@
     }
     @if (!existingTask && metadata != null && uploadTarget !== 'raw') {
       @if (uploadTarget === 'ortho') {
-        <div [@fadeInOnEnter] class="row">
+        <div animate.enter="fade-in-on-enter" class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
             <div class="form-group">
@@ -34,7 +34,7 @@
             </div>
           </div>
         </div>
-        <div [@fadeInOnEnter] class="row">
+        <div animate.enter="fade-in-on-enter" class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
             <div class="form-group">
@@ -50,7 +50,7 @@
         </div>
       }
       @if (uploadTarget === 'dem') {
-        <div [@fadeInOnEnter] class="row">
+        <div animate.enter="fade-in-on-enter" class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
             <div class="form-group">
@@ -60,7 +60,7 @@
         </div>
       }
       @if (uploadTarget === 'ptcloud') {
-        <div [@fadeInOnEnter] class="row">
+        <div animate.enter="fade-in-on-enter" class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
             <div class="form-group">
@@ -69,7 +69,7 @@
             </div>
           </div>
         </div>
-        <div [@fadeInOnEnter] class="row">
+        <div animate.enter="fade-in-on-enter" class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
             <div class="form-group">
@@ -78,7 +78,7 @@
             </div>
           </div>
         </div>
-        <div [@fadeInOnEnter] class="row">
+        <div animate.enter="fade-in-on-enter" class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
             <div class="form-group">
@@ -89,7 +89,7 @@
           </div>
         </div>
       }
-      <div [@fadeInOnEnter] class="row">
+      <div animate.enter="fade-in-on-enter" class="row">
         <div class="col-md-1"></div>
         <div class="col-md-10">
           <div class="form-group">
@@ -99,7 +99,7 @@
           </div>
         </div>
       </div>
-      <div [@fadeInOnEnter] class="row">
+      <div animate.enter="fade-in-on-enter" class="row">
         <div class="col-md-1"></div>
         <div class="col-md-10">
           <div class="form-group">

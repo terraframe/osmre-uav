@@ -6,10 +6,7 @@ import { Component, Input, ChangeDetectionStrategy, SimpleChanges } from '@angul
 
 import { Step, StepConfig } from './modal-step-indicator';
 
-import { 
-    fadeInOnEnterAnimation,
-    fadeOutOnLeaveAnimation
- } from 'angular-animations';
+
 import { NgClass } from '@angular/common';
 
 // HOW TO USE:
@@ -29,10 +26,6 @@ import { NgClass } from '@angular/common';
     selector: 'modal-step-indicator',
     templateUrl: './modal-step-indicator.component.html',
     styleUrls: ['./modal-step-indicator.css'],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation()
-    ],
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [NgClass]
 })

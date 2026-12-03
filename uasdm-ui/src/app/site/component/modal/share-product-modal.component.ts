@@ -11,11 +11,7 @@ import { ErrorHandler } from '@shared/component';
 import { Product, ProductDetail } from '@site/model/management';
 import { ProductService } from '@site/service/product.service';
 
-import {
-	fadeInOnEnterAnimation,
-	fadeOutOnLeaveAnimation,
-	bounceInOnEnterAnimation,
-} from 'angular-animations';
+
 import EnvironmentUtil from '@core/utility/environment-util';
 
 
@@ -25,11 +21,6 @@ import EnvironmentUtil from '@core/utility/environment-util';
     templateUrl: './share-product-modal.component.html',
     providers: [],
     styleUrls: [],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation(),
-        bounceInOnEnterAnimation()
-    ],
     imports: []
 })
 export class ShareProductModalComponent {

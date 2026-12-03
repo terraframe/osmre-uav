@@ -8,12 +8,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 
 import { Filter, projectTypes, SiteEntity } from '@site/model/management';
 
-import {
-	fadeInOnEnterAnimation,
-	fadeOutOnLeaveAnimation,
-	slideInLeftOnEnterAnimation,
-	slideInRightOnEnterAnimation,
-} from 'angular-animations';
+
 import { Observable, Subject } from 'rxjs';
 import { SensorService } from '@site/service/sensor.service';
 import { PlatformService } from '@site/service/platform.service';
@@ -27,12 +22,6 @@ import { TypeaheadDirective } from 'ngx-bootstrap/typeahead';
     selector: 'filter-modal',
     templateUrl: './filter-modal.component.html',
     styleUrls: [],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation(),
-        slideInLeftOnEnterAnimation(),
-        slideInRightOnEnterAnimation(),
-    ],
     imports: [FormsModule, TypeaheadDirective]
 })
 export class FilterModalComponent implements OnInit, OnDestroy {

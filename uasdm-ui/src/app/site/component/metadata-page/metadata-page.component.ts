@@ -9,7 +9,7 @@ import { ManagementService } from '@site/service/management.service';
 import { MetadataOptions } from '@site/model/uav';
 import { Observable, Observer } from 'rxjs';
 import { UAVService } from '@site/service/uav.service';
-import { fadeInOnEnterAnimation, fadeOutOnLeaveAnimation } from 'angular-animations';
+
 import { Page } from '@site/model/management';
 import { COLLECTION_FORMATS, CollectionFormat, CollectionFormatMetadata } from '@site/model/sensor';
 
@@ -22,10 +22,6 @@ import { TypeaheadDirective } from 'ngx-bootstrap/typeahead';
     selector: 'metadata-page',
     templateUrl: './metadata-page.component.html',
     styleUrls: [],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation()
-    ],
     imports: [FormsModule, BooleanFieldComponent, TypeaheadDirective]
 })
 export class MetadataPageComponent implements OnInit {

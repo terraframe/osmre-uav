@@ -19,10 +19,7 @@ import { EventService } from '@shared/service/event.service';
 
 import { StepConfig } from '@shared/modal/step-indicator/modal-step-indicator'
 
-import {
-	fadeInOnEnterAnimation,
-	fadeOutOnLeaveAnimation
-} from 'angular-animations';
+
 
 import { FormsModule } from '@angular/forms';
 import { MetadataPageComponent } from '../metadata-page/metadata-page.component';
@@ -39,10 +36,6 @@ export class Page {
     selector: 'create-standalone-pg-modal',
     templateUrl: './create-standalone-product-group-modal.component.html',
     styleUrls: ['./upload-modal.component.css'],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation()
-    ],
     imports: [FormsModule, MetadataPageComponent]
 })
 export class CreateStandaloneProductModalComponent implements OnInit, OnDestroy {

@@ -13,10 +13,7 @@ import { SiteEntity, UploadForm, Task, Selection, CollectionArtifacts, ProcessCo
 import { ManagementService } from '@site/service/management.service';
 import { environment } from 'src/environments/environment';
 
-import {
-	fadeInOnEnterAnimation,
-	fadeOutOnLeaveAnimation
-} from 'angular-animations';
+
 import { HttpErrorResponse } from '@angular/common/http';
 import { ODMRun } from '@site/model/odmrun';
 import { FormsModule } from '@angular/forms';
@@ -27,10 +24,6 @@ import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-f
     selector: 'odmrun-modal',
     templateUrl: './odmrun-modal.component.html',
     styleUrls: ['./odmrun-modal.component.css'],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation()
-    ],
     imports: [FormsModule, BooleanFieldComponent]
 })
 export class ODMRunModalComponent implements OnInit, OnDestroy {

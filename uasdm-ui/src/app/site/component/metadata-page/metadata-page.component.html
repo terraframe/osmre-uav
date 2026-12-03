@@ -34,90 +34,90 @@
       <div class="card border mb-2">
         <div class="card-header">Collection</div>
         <div class="card-body">
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <boolean-field [(value)]="page.selection.exifIncluded" label="EXIF Included">
               </boolean-field>
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">North Bound:</label>
               <input [(ngModel)]="page.selection.northBound" name="northBound" type="number"
                 class="form-control" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">South Bound:</label>
               <input [(ngModel)]="page.selection.southBound" name="northBound" type="number"
                 class="form-control" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">East Bound:</label>
               <input [(ngModel)]="page.selection.eastBound" name="eastBound" type="number"
                 class="form-control" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">West Bound:</label>
               <input [(ngModel)]="page.selection.westBound" name="westBound" type="number"
                 class="form-control" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Acquisition Date Start:</label>
               <input [(ngModel)]="page.selection.acquisitionDateStart" name="acquisitionDateStart"
                 type="date" class="form-control" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Acquisition Date End:</label>
               <input [(ngModel)]="page.selection.acquisitionDateEnd" name="acquisitionDateEnd" type="date"
                 class="form-control" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Flying Height (ft):</label>
               <input [(ngModel)]="page.selection.flyingHeight" name="flyingHeight" type="number"
                 class="form-control" step="1" min="0" max="1000" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;"># of flights:</label>
               <input [(ngModel)]="page.selection.numberOfFlights" name="numberOfFlights" type="number"
                 class="form-control" step="1" min="0" max="50" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Percent Endlap:</label>
               <input [(ngModel)]="page.selection.percentEndLap" name="percentEndLap" type="number"
                 class="form-control" step="1" min="0" max="100" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Percent Sidelap:</label>
               <input [(ngModel)]="page.selection.percentSideLap" name="percentSideLap" type="number"
                 class="form-control" step="1" min="0" max="100" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Area Covered (acres):</label>
               <input [(ngModel)]="page.selection.areaCovered" name="areaCovered" type="number"
                 class="form-control" min="0" max="5000" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Weather conditions:</label>
               <textarea [(ngModel)]="page.selection.weatherConditions" name="weatherConditions"

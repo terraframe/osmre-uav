@@ -63,8 +63,8 @@
               <div class="list-group">
                 @if (children.length > 0) {
                   @for (child of children; track child; let i = $index) {
-                    <div [@fadeInOnEnter] class="list-group-item">
-                      <a [@fadeInOnEnter] (click)="handleHierarchyClick(child)">
+                    <div animate.enter="fade-in-on-enter" class="list-group-item">
+                      <a animate.enter="fade-in-on-enter" (click)="handleHierarchyClick(child)">
                         <h5 style="word-break: break-all;">{{child.properties.displayLabel.localizedValue}}</h5>
                       </a>
                     </div>
@@ -102,7 +102,7 @@
 
           <!-- If -->
           @if (nodes.length < 1 && breadcrumbs.length === 0) {
-            <div [@fadeInOnEnter]
+            <div animate.enter="fade-in-on-enter"
               style="padding: 20px;text-align: center;color: grey;">
               @if (loadingSites) {
                 <span>
@@ -125,7 +125,7 @@
 
           <!-- Else -->
           @if (nodes.length < 1 && breadcrumbs.length > 0) {
-            <div [@fadeInOnEnter]
+            <div animate.enter="fade-in-on-enter"
               style="padding: 20px;text-align: center;color: grey;">
               <h4>No data at this level.</h4>
               <p>
@@ -135,10 +135,10 @@
           }
 
           @for (node of nodes; track node; let i = $index) {
-            <div [@fadeInOnEnter] class="list-group-item">
+            <div animate.enter="fade-in-on-enter" class="list-group-item">
               <!-- Two column layout -->
               @if (getMetadata(node).root) {
-                <div [@fadeInOnEnter] style="border-left: solid 15px;" class="card card-default clickable"
+                <div animate.enter="fade-in-on-enter" style="border-left: solid 15px;" class="card card-default clickable"
                   [ngClass]="{'active': hoverFeatureId === node.id}"
                   (click)="select(node, null, $event)" (mouseenter)="onListEntityHover($event, node)"
                   (mouseleave)="onListEntityHoverOff()">
@@ -172,7 +172,7 @@
             }
             <!-- Single column card -->
             @if (!getMetadata(node).root) {
-              <div [@fadeInOnEnter] class="card card-default clickable"
+              <div animate.enter="fade-in-on-enter" class="card card-default clickable"
                 (click)="select(node, null, $event)">
                 <div class="card-body">
                   <i (click)="handleExpand(node, $event)" class="fa fa-caret-left expand-arrow-ico float-end"
@@ -210,7 +210,7 @@
 
       @for (node of supportingData; track node) {
         <div class="list-group-item">
-          <div [@fadeInOnEnter] class="card card-default">
+          <div animate.enter="fade-in-on-enter" class="card card-default">
             <div class="card-body">
               <h4 style="word-break: break-all;">Supporting Data</h4>
               <div class="list-group">

@@ -31,7 +31,7 @@
           <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
             <ol class="breadcrumb">
               @for (label of labels; track label) {
-                <li class="breadcrumb-item" [@fadeInOnEnter]>
+                <li class="breadcrumb-item" animate.enter="fade-in-on-enter">
                   <span> {{label}}</span>
                 </li>
               }
@@ -71,7 +71,7 @@
             }
           </div>
           @if (page.selection.isNew) {
-            <div [@fadeInOnEnter] class="form-group">
+            <div animate.enter="fade-in-on-enter" class="form-group">
               <div class="row">
                 <div class="col-md-8">
                   <input autofocus [(ngModel)]="page.selection.label" name="label" type="input" class="form-control"
@@ -87,7 +87,7 @@
                 </div>
               </div>
               @if (hasField('collectionDate')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <label for="platform" style="margin-top: 10px;">Collection Date:</label>
                     <input [(ngModel)]="page.selection.collectionDate" name="collectionDate" type="date" class="form-control"
@@ -96,7 +96,7 @@
                 </div>
               }
               @if (hasField('collectionEndDate')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <label for="platform" style="margin-top: 10px;">Collection End Date:</label>
                     <input [(ngModel)]="page.selection.collectionEndDate" name="collectionEndDate" type="date"
@@ -105,7 +105,7 @@
                 </div>
               }
               @if (hasField('shortName')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <label for="shortName" style="margin-top: 10px;">Short Name:</label>
                     <input [(ngModel)]="page.selection.shortName" name="shortName" type="text" class="form-control"
@@ -114,7 +114,7 @@
                 </div>
               }
               @if (hasField('restricted')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <boolean-field [(value)]="page.selection.restricted" label="Restricted">
                     </boolean-field>
@@ -122,7 +122,7 @@
                 </div>
               }
               @if (hasField('sunsetDate')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <label for="sunsetDate" style="margin-top: 10px;">Sunset Date:</label>
                     <input [(ngModel)]="page.selection.sunsetDate" name="sunsetDate" type="date" class="form-control" />
@@ -130,7 +130,7 @@
                 </div>
               }
               @if (hasField('projectType')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <label for="proejctType" style="margin-top: 10px;">Project Type:</label>
                     <select [(ngModel)]="page.selection.projectType" [name]="'projectType'">
@@ -143,7 +143,7 @@
                 </div>
               }
               @if (hasField('contractingOffice')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <label for="contractingOffice" style="margin-top: 10px;">Contracting Office:</label>
                     <input [(ngModel)]="page.selection.contractingOffice" name="contractingOffice" type="text"
@@ -152,7 +152,7 @@
                 </div>
               }
               @if (hasField('vendor')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <label for="vendor" style="margin-top: 10px;">Vendor:</label>
                     <input [(ngModel)]="page.selection.vendor" name="vendor" type="text" class="form-control"
@@ -161,7 +161,7 @@
                 </div>
               }
               @if (hasField('hasPIIConcern')) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <boolean-field [(value)]="page.selection.hasPIIConcern" label="Has PII Concern">
                     </boolean-field>
@@ -169,7 +169,7 @@
                 </div>
               }
               @if (hasField('isPrivate') && hasField('hasPIIConcern') && !page.selection.hasPIIConcern) {
-                <div [@fadeInOnEnter] class="row">
+                <div animate.enter="fade-in-on-enter" class="row">
                   <div class="col-md-8">
                     <boolean-field [(value)]="page.selection.isPrivate" label="Make Collection Private">
                     </boolean-field>
@@ -187,7 +187,7 @@
 
     <!-- Summary page -->
     @if (page.type === 'SUMMARY') {
-      <div [@fadeInOnEnter] class="row">
+      <div animate.enter="fade-in-on-enter" class="row">
         <div class="col-md-2"></div>
         <div class="col-md-8">
           @for (selection of selections; track selection) {

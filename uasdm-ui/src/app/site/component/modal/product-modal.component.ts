@@ -16,11 +16,7 @@ import { ProductDetail, ProductDocument, SiteEntity } from '@site/model/manageme
 import { ManagementService } from '@site/service/management.service';
 import { ProductService } from '@site/service/product.service';
 
-import {
-	fadeInOnEnterAnimation,
-	fadeOutOnLeaveAnimation,
-	bounceInOnEnterAnimation,
-} from 'angular-animations';
+
 import { environment } from 'src/environments/environment';
 import { MetadataModalComponent } from './metadata-modal.component';
 
@@ -37,11 +33,6 @@ import { IdmDatePipe } from '@shared/pipe/idmdate.pipe';
     templateUrl: './product-modal.component.html',
     providers: [CollectionModalComponent],
     styleUrls: ['./product-modal.component.css'],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation(),
-        bounceInOnEnterAnimation()
-    ],
     imports: [RouterLink, TabsetComponent, TabDirective, NgxPaginationModule, ArtifactPageComponent, CollectionModalComponent, SafeHtmlPipe, IdmDatePipe]
 })
 export class ProductModalComponent implements OnInit {

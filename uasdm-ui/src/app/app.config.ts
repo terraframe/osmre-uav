@@ -10,8 +10,6 @@ import { HTTP_INTERCEPTORS, withInterceptorsFromDi } from '@angular/common/http'
 import { HttpErrorInterceptor } from '@core/service/http-error.interceptor';
 import { ConfigurationService } from '@core/service/configuration.service';
 import { provideHttpClient } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 
@@ -28,8 +26,6 @@ export const appConfig: ApplicationConfig = {
       useFactory: (s: PlatformLocation) => s.getBaseHrefFromDOM(),
       deps: [PlatformLocation]
     },
-    provideAnimationsAsync(),
-    provideAnimations(),
     provideMarkdown(),
     provideHttpClient(withInterceptorsFromDi()),
     {

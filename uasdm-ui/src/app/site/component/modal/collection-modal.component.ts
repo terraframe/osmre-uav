@@ -17,12 +17,7 @@ import { ManagementService } from '@site/service/management.service';
 import { MetadataService } from '@site/service/metadata.service';
 import { MetadataModalComponent } from './metadata-modal.component';
 
-import {
-  fadeInOnEnterAnimation,
-  fadeOutOnLeaveAnimation,
-  slideInLeftOnEnterAnimation,
-  slideInRightOnEnterAnimation,
-} from 'angular-animations';
+
 import { ArtifactPageComponent } from './artifact-page.component';
 import { RunProcessModalComponent } from './run-process-modal.component';
 import { environment } from 'src/environments/environment';
@@ -50,12 +45,6 @@ import { ImageSetService } from '@site/service/image-set.service';
   templateUrl: './collection-modal.component.html',
   styleUrls: ['./collection-modal.component.scss'],
   providers: [BasicConfirmModalComponent, ArtifactPageComponent],
-  animations: [
-    fadeInOnEnterAnimation(),
-    fadeOutOnLeaveAnimation(),
-    slideInLeftOnEnterAnimation(),
-    slideInRightOnEnterAnimation(),
-  ],
   imports: [
     RouterLink,
     TabsetComponent,

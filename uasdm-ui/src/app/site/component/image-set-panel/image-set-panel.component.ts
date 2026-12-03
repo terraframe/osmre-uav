@@ -7,7 +7,7 @@ import { Location, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, UrlTree } from '@angular/router';
 import { Clipboard } from '@angular/cdk/clipboard';
-import { bounceInOnEnterAnimation, bounceOutOnLeaveAnimation, fadeInOnEnterAnimation, fadeOutOnLeaveAnimation } from 'angular-animations';
+
 import { BsModalService } from 'ngx-bootstrap/modal';
 
 import { BasicConfirmModalComponent } from '@shared/component/modal/basic-confirm-modal.component';
@@ -32,12 +32,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     selector: 'image-set-panel',
     templateUrl: './image-set-panel.component.html',
     styleUrl: './image-set-panel.component.scss',
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation(),
-        bounceInOnEnterAnimation(),
-        bounceOutOnLeaveAnimation()
-    ],
     imports: [FormsModule, NgClass, SafeHtmlPipe]
 })
 export class ImageSetPanelComponent implements OnDestroy {

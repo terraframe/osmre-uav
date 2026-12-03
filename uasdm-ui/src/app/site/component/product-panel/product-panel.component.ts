@@ -14,12 +14,7 @@ import { CollectionProductView, Filter, Product, ProductCriteria, SELECTION_TYPE
 import { ProductService } from '@site/service/product.service';
 import { ManagementService } from '@site/service/management.service';
 
-import {
-    fadeInOnEnterAnimation,
-    fadeOutOnLeaveAnimation,
-    bounceInOnEnterAnimation,
-    bounceOutOnLeaveAnimation
-} from 'angular-animations';
+
 import { environment } from 'src/environments/environment';
 import { ConfigurationService } from '@core/service/configuration.service';
 import EnvironmentUtil from '@core/utility/environment-util';
@@ -37,12 +32,6 @@ import { SafeHtmlPipe } from '@shared/pipe/safe-html.pipe';
     selector: 'product-panel',
     templateUrl: './product-panel.component.html',
     styleUrl: './product-panel.component.scss',
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation(),
-        bounceInOnEnterAnimation(),
-        bounceOutOnLeaveAnimation()
-    ],
     imports: [FormsModule, NgClass, PopoverDirective, SafeHtmlPipe]
 })
 export class ProductPanelComponent implements OnDestroy {

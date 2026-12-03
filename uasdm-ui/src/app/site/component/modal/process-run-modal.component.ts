@@ -13,10 +13,7 @@ import { SiteEntity, UploadForm, Task, Selection, CollectionArtifacts, ProcessCo
 import { ManagementService } from '@site/service/management.service';
 import { environment } from 'src/environments/environment';
 
-import {
-	fadeInOnEnterAnimation,
-	fadeOutOnLeaveAnimation
-} from 'angular-animations';
+
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-field.component';
@@ -26,10 +23,6 @@ import { BooleanFieldComponent } from '@shared/component/boolean-field/boolean-f
     selector: 'process-run-modal',
     templateUrl: './process-run-modal.component.html',
     styleUrls: [],
-    animations: [
-        fadeInOnEnterAnimation(),
-        fadeOutOnLeaveAnimation()
-    ],
     imports: [FormsModule, BooleanFieldComponent]
 })
 export class ProcessRunModalComponent implements OnInit, OnDestroy {

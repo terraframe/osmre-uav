@@ -30,7 +30,7 @@
 
       <div class="col-md-8">
 
-        <div [@fadeInOnEnter] class="form-group">
+        <div animate.enter="fade-in-on-enter" class="form-group">
           @if (component) {
             <h2 style="margin-bottom: 20px;">Upload to {{component.name}}</h2>
           }
@@ -41,14 +41,14 @@
                 [placeholder]="'Product group name...'" required />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Collection Date:</label>
               <input [(ngModel)]="metadata.collectionDate" name="collectionDate" type="date" class="form-control"
                 required />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="platform" style="margin-top: 10px;">Collection End Date:</label>
               <input [(ngModel)]="metadata.collectionEndDate" name="collectionEndDate" type="date"
@@ -56,20 +56,20 @@
             </div>
           </div>
 
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="shortName" style="margin-top: 10px;">Short Name:</label>
               <input [(ngModel)]="metadata.shortName" name="shortName" type="text" class="form-control"
                 maxlength="8" required />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="sunsetDate" style="margin-top: 10px;">Sunset Date:</label>
               <input [(ngModel)]="metadata.sunsetDate" name="sunsetDate" type="date" class="form-control" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="proejctType" style="margin-top: 10px;">Project Type:</label>
               <select [(ngModel)]="metadata.projectType" [name]="'projectType'">
@@ -81,14 +81,14 @@
             </div>
           </div>
 
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="contractingOffice" style="margin-top: 10px;">Contracting Office:</label>
               <input [(ngModel)]="metadata.contractingOffice" name="contractingOffice" type="text"
                 class="form-control" maxlength="50" />
             </div>
           </div>
-          <div [@fadeInOnEnter] class="row">
+          <div animate.enter="fade-in-on-enter" class="row">
             <div class="col-md-8">
               <label for="vendor" style="margin-top: 10px;">Vendor:</label>
               <input [(ngModel)]="metadata.vendor" name="vendor" type="text" class="form-control"

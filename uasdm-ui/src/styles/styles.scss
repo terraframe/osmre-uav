@@ -767,3 +767,22 @@ button.maplibregl-popup-close-button {
 .maplibregl-popup-content>img {
   max-width: 300px;
 }
+/* Enter/leave animations used with Angular's animate.enter / animate.leave
+   (replaces the angular-animations fadeInOnEnter / fadeOutOnLeave triggers) */
+.fade-in-on-enter {
+  animation: uasdm-fade-in 1000ms ease;
+}
+
+.fade-out-on-leave {
+  animation: uasdm-fade-out 1000ms ease;
+}
+
+@keyframes uasdm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes uasdm-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

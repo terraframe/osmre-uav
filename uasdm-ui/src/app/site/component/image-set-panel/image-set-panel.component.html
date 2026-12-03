@@ -8,7 +8,7 @@
   <div class="list-group">
 
     @if (sets.length < 1) {
-      <div [@fadeInOnEnter] style="padding: 10px;text-align: center;color: grey;">
+      <div animate.enter="fade-in-on-enter" style="padding: 10px;text-align: center;color: grey;">
         <h4>
           @if (loading) {
             <span>
@@ -25,7 +25,7 @@
 
     @for (set of sets; track set) {
       <div class="list-group-item" style="padding-left: 3px; padding-right: 3px;">
-        <div class="card card-default" [@fadeInOnEnter] [@fadeOutOnLeave]>
+        <div class="card card-default" animate.enter="fade-in-on-enter" animate.leave="fade-out-on-leave">
           <div class="card-body">
             <h5 class="card-title" style="color:#a0a0a0">
               {{set.name}}

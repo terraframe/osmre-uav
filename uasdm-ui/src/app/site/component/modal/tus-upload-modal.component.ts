@@ -4,10 +4,7 @@
 
 import { Component, OnInit, HostListener, OnDestroy } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import {
-	fadeInOnEnterAnimation,
-	fadeOutOnLeaveAnimation
-} from 'angular-animations';
+
 
 import { Subject } from 'rxjs';
 
@@ -34,10 +31,6 @@ type SupportedRow = { type: string; formats: string };
 	templateUrl: './tus-upload-modal.component.html',
 	styleUrls: [
 		'./upload-modal.component.css',
-	],
-	animations: [
-		fadeInOnEnterAnimation(),
-		fadeOutOnLeaveAnimation()
 	],
 	imports: [FormsModule, BooleanFieldComponent, NgxFileDropModule, DecimalPipe]
 })
