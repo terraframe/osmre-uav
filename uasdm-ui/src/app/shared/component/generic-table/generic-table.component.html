@@ -5,7 +5,7 @@
 -->
 <div>
 
-	<p-table #dt [columns]="cols" [value]="page.resultSet" [autoLayout]="true" [scrollable]="true"
+	<p-table #dt [columns]="cols" [value]="page.resultSet" [scrollable]="true"
 		[resizableColumns]="true" sortMode="multiple" styleClass="p-datatable-gridlines" [lazy]="true"
 		(onLazyLoad)="onPageChange($event)" [paginator]="true" [totalRecords]="page.count" [rows]="page.pageSize"
 		[loading]="loading" loadingIcon="fa fa-spinner fa-spin" columnResizeMode="expand" [multiSortMeta]="config.sort != null ? [config.sort] : []">
@@ -35,10 +35,10 @@
 							(input)="handleInput(dt, $event.target, col, 'contains')">
 						<input *ngSwitchCase="'NUMBER'" pInputText type="number" placeholder="Filter by number..."
 							(input)="handleInput(dt, $event.target, col, 'equals')">
-						<p-dropdown *ngSwitchCase="'BOOLEAN'" appendTo="body" [options]="booleanOptions"
+						<p-select *ngSwitchCase="'BOOLEAN'" appendTo="body" [options]="booleanOptions"
 							placeholder="Filter by category..."
 							(onChange)="handleInput(dt, $event, col, 'equals')" optionLabel="label"
-							optionValue="value" [virtualScroll]="true"></p-dropdown>
+							optionValue="value" [virtualScroll]="true"></p-select>
 					</ng-container>
 				</th>
 			</tr>

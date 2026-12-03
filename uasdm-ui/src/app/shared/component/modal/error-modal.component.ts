@@ -2,9 +2,9 @@
 ///
 ///
 
-import { Component, Inject, Input } from '@angular/core';
+import { Component, Inject, Input, DOCUMENT } from '@angular/core';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
-import { DOCUMENT } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 
 @Component({
