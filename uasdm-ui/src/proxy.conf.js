@@ -1,6 +1,28 @@
 /*
  *
  */
+/**
+ * The Angular dev server (Vite) applies the proxy before serving its own
+ * files, so the "/" catch-all below would otherwise forward index.html and
+ * the dev bundles to the server (i.e. serve the files from the WAR).
+ * Returning the request URL from `bypass` tells the dev server to handle it
+ * itself; returning undefined proxies it.
+ */
+function serveFromDevServer(req) {
+    const path = (req.url || "/").split("?")[0];
+
+    const isDevServerFile =
+        path === "/" ||
+        path === "/index.html" ||
+        path.startsWith("/@") ||            // Vite internals: /@vite/client, /@fs/..., /@id/..., /@ng/...
+        path.startsWith("/assets/") ||
+        path.startsWith("/media/") ||        // fonts/images referenced from styles
+        path.startsWith("/node_modules/") ||
+        /^\/[^/]+\.(js|mjs|css|map)$/.test(path); // main.js, polyfills.js, styles.css, chunk-*.js
+
+    return isDevServerFile ? req.url : undefined;
+}
+
 const PROXY_CONFIG = [
     {
         context: [
@@ -37,6 +59,7 @@ const PROXY_CONFIG = [
         context: [
             "/"
         ],
+        bypass: serveFromDevServer,
         target: "https://localhost:8443/",
         "changeOrigin": true,       // solves CORS Error in F12
         "logLevel": "debug",         //"info": prints out in console
