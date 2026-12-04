@@ -742,14 +742,13 @@ export class ManagementService {
 
 	pushToEros(collectionId: string): Promise<void> {
 
-		const headers = new HttpHeaders({
-			'Content-Type': 'application/json'
-		});
+		// ErosController.push reads collectionId as a @RequestParam
+		const params = new HttpParams().set('collectionId', collectionId);
 
 		this.eventService.start();
 
 		return this.http
-			.post<void>(environment.apiUrl + '/eros/push', JSON.stringify({ collectionId: collectionId }), { headers: headers })
+			.post<void>(environment.apiUrl + '/api/eros/push', null, { params: params })
 			.pipe(finalize(() => {
 				this.eventService.complete();
 			}))
@@ -797,14 +796,6 @@ export class ManagementService {
 		}
 
 		return false;
-	}
-
-	bureaus(): Promise<{ value: string, label: string }[]> {
-		const params: HttpParams = new HttpParams();
-
-		return this.http
-			.get<{ value: string, label: string }[]>(environment.apiUrl + '/uav/bureaus', { params: params })
-			.toPromise()
 	}
 
 	getTotals(text: string, filters: any[]): Promise<any> {
