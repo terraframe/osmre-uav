@@ -138,6 +138,17 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
       throw new GeoLocationFileInvalidFormatException(t.getMessage(), t);
     }
     
+    // Step 2. Check for images in the collection which aren't in the geo
+    // location file. This is a hard error, since it wouldn't have coordinates.
+    for (String lowerName : imageNames.keySet())
+    {
+      if (!geoLocFilenames.contains(lowerName))
+      {
+        results.addWarning("The geo location file did not include a reference to " + imageNames.get(lowerName) + " (an image in your collection). Open Drone Map can try to georeference those images but it is not guaranteed to work.");
+      }
+    }
+
+    
     return results;
   }
   
