@@ -17,7 +17,6 @@ import { ManagementService } from '@site/service/management.service';
 import { MetadataService } from '@site/service/metadata.service';
 import { MetadataModalComponent } from './metadata-modal.component';
 
-
 import { ArtifactPageComponent } from './artifact-page.component';
 import { RunProcessModalComponent } from './run-process-modal.component';
 import { environment } from 'src/environments/environment';
@@ -55,8 +54,8 @@ import { ImageSetService } from '@site/service/image-set.service';
     NgxPaginationModule,
     SafeHtmlPipe,
     IdmDatePipe,
-    ContextMenuModule
-],
+    ContextMenuModule,
+  ],
 })
 export class CollectionModalComponent implements OnInit, OnDestroy {
   entity: SiteEntity;
@@ -369,24 +368,6 @@ export class CollectionModalComponent implements OnInit, OnDestroy {
 
   isProcessable(item: any): boolean {
     return this.metadataService.isProcessable(item.type);
-  }
-
-  handleErosPush(): void {
-    this.processRunning = true;
-
-    this.service
-      .pushToEros(this.entity.id)
-      .then((data) => {
-        this.processRunning = false;
-
-        setTimeout(() => {
-          this.showOrthoRerunMessage = false;
-          this.statusMessage = 'Your process is started.';
-        }, 30000);
-      })
-      .catch((err: HttpErrorResponse) => {
-        this.error(err);
-      });
   }
 
   handleRunOrtho(): void {

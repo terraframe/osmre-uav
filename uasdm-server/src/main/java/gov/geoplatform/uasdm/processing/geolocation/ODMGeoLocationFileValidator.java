@@ -138,13 +138,6 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
       throw new GeoLocationFileInvalidFormatException(t.getMessage(), t);
     }
     
-    // Step 2. Check for images in the collection which aren't in the geo location file. This is a hard error, since it wouldn't have coordinates.
-    for (String lowerName : imageNames.keySet()) {
-      if (!geoLocFilenames.contains(lowerName)) {
-        results.addError("The geo location file did not include a reference to " + imageNames.get(lowerName) + " (an image in your collection). Processing the collection would cause this image to not have a valid geo location.");
-      }
-    }
-    
     return results;
   }
   
