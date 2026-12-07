@@ -1,17 +1,17 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.service;
 
@@ -50,7 +50,6 @@ import com.runwaysdk.session.Session;
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import co.elastic.clients.elasticsearch._types.ElasticsearchException;
 import co.elastic.clients.elasticsearch._types.GeoShapeRelation;
-import co.elastic.clients.elasticsearch._types.Script;
 import co.elastic.clients.elasticsearch._types.ScriptSortType;
 import co.elastic.clients.elasticsearch._types.SortOrder;
 import co.elastic.clients.elasticsearch._types.aggregations.Aggregate;
@@ -100,50 +99,6 @@ public class ElasticSearchIndexService implements IndexService
 
   private RestClient    restClient;
 
-  /**
-   * TODO:
-   * This method copy/pasted from solr to maintain compatibility with existing code.
-   * 
-   * That being said: AI recommends a better solution is to stop using 'query_string'
-   * for literal user text. Instead it recommends using 'simple_query_string' as the
-   * more "fault-tolerant alternative".
-   * 
-   * I don't really have time to dig into all of that so I'm doing the simplest thing
-   * I can here to remove the solrj dependency (which has tons of security vulnerabilities).
-   */
-  public static String escapeQueryChars(String s) {
-    StringBuilder sb = new StringBuilder();
-    for (int i = 0; i < s.length(); i++) {
-      char c = s.charAt(i);
-      // These characters are part of the query syntax and must be escaped
-      if (c == '\\'
-          || c == '+'
-          || c == '-'
-          || c == '!'
-          || c == '('
-          || c == ')'
-          || c == ':'
-          || c == '^'
-          || c == '['
-          || c == ']'
-          || c == '\"'
-          || c == '{'
-          || c == '}'
-          || c == '~'
-          || c == '*'
-          || c == '?'
-          || c == '|'
-          || c == '&'
-          || c == ';'
-          || c == '/'
-          || Character.isWhitespace(c)) {
-        sb.append('\\');
-      }
-      sb.append(c);
-    }
-    return sb.toString();
-  }
-  
   @Override
   public boolean startup()
   {
@@ -248,9 +203,23 @@ public class ElasticSearchIndexService implements IndexService
 
   }
 
+  private ElasticsearchClient createClient()
+  {
+    // Create the transport with a Jackson mapper
+    ElasticsearchTransport transport = new RestClientTransport(this.getRestClient(), new JacksonJsonpMapper());
+
+    // And create the API client
+    return new ElasticsearchClient(transport);
+  }
+
   @Override
   public synchronized void shutdown()
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       if (this.restClient != null)
@@ -266,18 +235,14 @@ public class ElasticSearchIndexService implements IndexService
     }
   }
 
-  private ElasticsearchClient createClient()
-  {
-    // Create the transport with a Jackson mapper
-    ElasticsearchTransport transport = new RestClientTransport(this.getRestClient(), new JacksonJsonpMapper());
-
-    // And create the API client
-    return new ElasticsearchClient(transport);
-  }
-
   @Override
   public void clear()
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       ElasticsearchClient client = createClient();
@@ -293,8 +258,14 @@ public class ElasticSearchIndexService implements IndexService
     }
   }
 
+  @Override
   public void deleteDocuments(String fieldId, String oid)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       DeleteByQueryRequest request = new DeleteByQueryRequest.Builder().index(COMPONENT_INDEX_NAME).query(q -> {
@@ -310,8 +281,14 @@ public class ElasticSearchIndexService implements IndexService
     }
   }
 
+  @Override
   public void deleteDocument(UasComponentIF component, String key)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       List<Query> conditions = new LinkedList<Query>();
@@ -331,8 +308,14 @@ public class ElasticSearchIndexService implements IndexService
     }
   }
 
+  @Override
   public void updateOrCreateDocument(List<UasComponentIF> ancestors, UasComponentIF component, String key, String name)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     Hit<ElasticDocument> existing = this.find(component, key);
 
     try
@@ -361,8 +344,14 @@ public class ElasticSearchIndexService implements IndexService
     }
   }
 
+  @Override
   public void updateOrCreateMetadataDocument(List<UasComponentIF> ancestors, UasComponentIF component, String key, String name, File metadata)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     Hit<ElasticDocument> existing = this.find(component, key);
 
     try
@@ -420,6 +409,11 @@ public class ElasticSearchIndexService implements IndexService
   @Override
   public void updateComponent(UasComponentIF component, boolean isNameModified)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       ElasticsearchClient client = createClient();
@@ -462,8 +456,14 @@ public class ElasticSearchIndexService implements IndexService
     }
   }
 
+  @Override
   public void createDocument(List<UasComponentIF> ancestors, UasComponentIF component)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       ElasticsearchClient client = createClient();
@@ -499,8 +499,14 @@ public class ElasticSearchIndexService implements IndexService
     }
   }
 
+  @Override
   public List<QueryResult> query(String text)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return new LinkedList<QueryResult>();
+    }
+
     List<QueryResult> results = new LinkedList<>();
 
     if (text != null && !text.trim().isEmpty())
@@ -511,174 +517,46 @@ public class ElasticSearchIndexService implements IndexService
 
         String queryText = text.trim();
 
-        // TODO : Running this custom sort script is naturally going to be expensive, especially on broad searches. The alternative is to set a 'hierarchyDepth' field on each indexed object and sort directly by that.
-        String hierarchySortScript =
-            "if (doc.containsKey('filename.keyword') && doc['filename.keyword'].size() > 0) return 5; " +
-            "if (doc.containsKey('collectionId.keyword') && doc['collectionId.keyword'].size() > 0) return 4; " +
-            "if (doc.containsKey('missionId.keyword') && doc['missionId.keyword'].size() > 0) return 3; " +
-            "if (doc.containsKey('projectId.keyword') && doc['projectId.keyword'].size() > 0) return 2; " +
-            "if (doc.containsKey('siteId.keyword') && doc['siteId.keyword'].size() > 0) return 1; " +
-            "if (doc.containsKey('label.keyword') && doc['label.keyword'].size() > 0) return 6; " +
-            "return 99;";
+        // TODO : Running this custom sort script is naturally going to be
+        // expensive, especially on broad searches. The alternative is to set a
+        // 'hierarchyDepth' field on each indexed object and sort directly by
+        // that.
+        String hierarchySortScript = "if (doc.containsKey('filename.keyword') && doc['filename.keyword'].size() > 0) return 5; " + "if (doc.containsKey('collectionId.keyword') && doc['collectionId.keyword'].size() > 0) return 4; " + "if (doc.containsKey('missionId.keyword') && doc['missionId.keyword'].size() > 0) return 3; " + "if (doc.containsKey('projectId.keyword') && doc['projectId.keyword'].size() > 0) return 2; " + "if (doc.containsKey('siteId.keyword') && doc['siteId.keyword'].size() > 0) return 1; " + "if (doc.containsKey('label.keyword') && doc['label.keyword'].size() > 0) return 6; " + "return 99;";
 
-        SearchResponse<ElasticDocument> search = client.search(s -> s
-            .index(COMPONENT_INDEX_NAME, LOCATION_INDEX_NAME)
+        SearchResponse<ElasticDocument> search = client.search(s -> s.index(COMPONENT_INDEX_NAME, LOCATION_INDEX_NAME)
 
-            .query(q -> q.bool(top -> top
-                .must(must -> must.bool(b -> b
+            .query(q -> q.bool(top -> top.must(must -> must.bool(b -> b
 
-                    // Exact location label match
-                    .should(sh -> sh.term(t -> t
-                        .field("label.keyword")
-                        .value(queryText)
-                        .boost(10.0f)
-                    ))
+                // Exact location label match
+                .should(sh -> sh.term(t -> t.field("label.keyword").value(queryText).boost(10.0f)))
 
-                    // Exact component hierarchy matches
-                    .should(sh -> sh.term(t -> t
-                        .field("siteName.keyword")
-                        .value(queryText)
-                        .boost(35.0f)
-                    ))
-                    .should(sh -> sh.term(t -> t
-                        .field("projectName.keyword")
-                        .value(queryText)
-                        .boost(30.0f)
-                    ))
-                    .should(sh -> sh.term(t -> t
-                        .field("missionName.keyword")
-                        .value(queryText)
-                        .boost(25.0f)
-                    ))
-                    .should(sh -> sh.term(t -> t
-                        .field("collectionName.keyword")
-                        .value(queryText)
-                        .boost(20.0f)
-                    ))
+                // Exact component hierarchy matches
+                .should(sh -> sh.term(t -> t.field("siteName.keyword").value(queryText).boost(35.0f))).should(sh -> sh.term(t -> t.field("projectName.keyword").value(queryText).boost(30.0f))).should(sh -> sh.term(t -> t.field("missionName.keyword").value(queryText).boost(25.0f))).should(sh -> sh.term(t -> t.field("collectionName.keyword").value(queryText).boost(20.0f)))
 
-                    // Prefix/contains matching
-                    .should(sh -> sh.wildcard(w -> w
-                        .field("siteName.keyword")
-                        .value("*" + queryText + "*")
-                        .caseInsensitive(true)
-                        .boost(20.0f)
-                    ))
-                    .should(sh -> sh.wildcard(w -> w
-                        .field("projectName.keyword")
-                        .value("*" + queryText + "*")
-                        .caseInsensitive(true)
-                        .boost(18.0f)
-                    ))
-                    .should(sh -> sh.wildcard(w -> w
-                        .field("missionName.keyword")
-                        .value("*" + queryText + "*")
-                        .caseInsensitive(true)
-                        .boost(16.0f)
-                    ))
-                    .should(sh -> sh.wildcard(w -> w
-                        .field("collectionName.keyword")
-                        .value("*" + queryText + "*")
-                        .caseInsensitive(true)
-                        .boost(14.0f)
-                    ))
-                    .should(sh -> sh.wildcard(w -> w
-                        .field("label.keyword")
-                        .value("*" + queryText + "*")
-                        .caseInsensitive(true)
-                        .boost(10.0f)
-                    ))
-                    .should(sh -> sh.wildcard(w -> w
-                        .field("filename.keyword")
-                        .value("*" + queryText + "*")
-                        .caseInsensitive(true)
-                        .boost(1.0f)
-                    ))
+                // Prefix/contains matching
+                .should(sh -> sh.wildcard(w -> w.field("siteName.keyword").value("*" + queryText + "*").caseInsensitive(true).boost(20.0f))).should(sh -> sh.wildcard(w -> w.field("projectName.keyword").value("*" + queryText + "*").caseInsensitive(true).boost(18.0f))).should(sh -> sh.wildcard(w -> w.field("missionName.keyword").value("*" + queryText + "*").caseInsensitive(true).boost(16.0f))).should(sh -> sh.wildcard(w -> w.field("collectionName.keyword").value("*" + queryText + "*").caseInsensitive(true).boost(14.0f))).should(sh -> sh.wildcard(w -> w.field("label.keyword").value("*" + queryText + "*").caseInsensitive(true).boost(10.0f))).should(sh -> sh.wildcard(w -> w.field("filename.keyword").value("*" + queryText + "*").caseInsensitive(true).boost(1.0f)))
 
-                    // Phrase matches
-                    .should(sh -> sh.matchPhrase(mp -> mp
-                        .field("siteName")
-                        .query(queryText)
-                        .boost(20.0f)
-                    ))
-                    .should(sh -> sh.matchPhrase(mp -> mp
-                        .field("projectName")
-                        .query(queryText)
-                        .boost(18.0f)
-                    ))
-                    .should(sh -> sh.matchPhrase(mp -> mp
-                        .field("missionName")
-                        .query(queryText)
-                        .boost(16.0f)
-                    ))
-                    .should(sh -> sh.matchPhrase(mp -> mp
-                        .field("collectionName")
-                        .query(queryText)
-                        .boost(14.0f)
-                    ))
-                    .should(sh -> sh.matchPhrase(mp -> mp
-                        .field("label")
-                        .query(queryText)
-                        .boost(10.0f)
-                    ))
+                // Phrase matches
+                .should(sh -> sh.matchPhrase(mp -> mp.field("siteName").query(queryText).boost(20.0f))).should(sh -> sh.matchPhrase(mp -> mp.field("projectName").query(queryText).boost(18.0f))).should(sh -> sh.matchPhrase(mp -> mp.field("missionName").query(queryText).boost(16.0f))).should(sh -> sh.matchPhrase(mp -> mp.field("collectionName").query(queryText).boost(14.0f))).should(sh -> sh.matchPhrase(mp -> mp.field("label").query(queryText).boost(10.0f)))
 
-                    // Fuzzy all-terms
-                    .should(sh -> sh.multiMatch(mm -> mm
-                        .fields(
-                            "siteName^10",
-                            "projectName^8",
-                            "missionName^6",
-                            "collectionName^4",
-                            "bureau^2",
-                            "description",
-                            "filename^0.2",
-                            "label^3"
-                        )
-                        .query(queryText)
-                        .operator(Operator.And)
-                        .fuzziness("AUTO")
-                        .boost(3.0f)
-                    ))
+                // Fuzzy all-terms
+                .should(sh -> sh.multiMatch(mm -> mm.fields("siteName^10", "projectName^8", "missionName^6", "collectionName^4", "bureau^2", "description", "filename^0.2", "label^3").query(queryText).operator(Operator.And).fuzziness("AUTO").boost(3.0f)))
 
-                    // Fuzzy partial fallback
-                    .should(sh -> sh.multiMatch(mm -> mm
-                        .fields(
-                            "siteName^10",
-                            "projectName^8",
-                            "missionName^6",
-                            "collectionName^4",
-                            "bureau^2",
-                            "description",
-                            "filename^0.2",
-                            "label^3"
-                        )
-                        .query(queryText)
-                        .operator(Operator.Or)
-                        .fuzziness("AUTO")
-                        .boost(1.0f)
-                    ))
+                // Fuzzy partial fallback
+                .should(sh -> sh.multiMatch(mm -> mm.fields("siteName^10", "projectName^8", "missionName^6", "collectionName^4", "bureau^2", "description", "filename^0.2", "label^3").query(queryText).operator(Operator.Or).fuzziness("AUTO").boost(1.0f)))
 
-                    .minimumShouldMatch("1")
-                ))
-            ))
+                .minimumShouldMatch("1")))))
 
             // Hard hierarchy ordering:
-            // site -> project -> mission -> collection -> document -> location/other
-            .sort(so -> so.script(ss -> ss
-                .type(ScriptSortType.Number)
-                .order(SortOrder.Asc)
-                .script(sc -> sc
-                    .lang("painless")
-                    .source(hierarchySortScript)
-                )
-            ))
+            // site -> project -> mission -> collection -> document ->
+            // location/other
+            .sort(so -> so.script(ss -> ss.type(ScriptSortType.Number).order(SortOrder.Asc).script(sc -> sc.lang("painless").source(hierarchySortScript))))
 
-            // Within each hierarchy bucket, keep normal Elasticsearch relevance.
-            .sort(so -> so.score(sc -> sc
-                .order(SortOrder.Desc)
-            )),
+            // Within each hierarchy bucket, keep normal Elasticsearch
+            // relevance.
+            .sort(so -> so.score(sc -> sc.order(SortOrder.Desc))),
 
-            ElasticDocument.class
-        );
+            ElasticDocument.class);
 
         for (Hit<ElasticDocument> hit : search.hits().hits())
         {
@@ -730,6 +608,11 @@ public class ElasticSearchIndexService implements IndexService
   @Override
   public void createStacItems(ProductIF product)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     StacItem item = product.toStacItem();
 
     if (item != null)
@@ -768,6 +651,11 @@ public class ElasticSearchIndexService implements IndexService
   @Override
   public void removeStacItems(ProductIF product)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       ElasticsearchClient client = createClient();
@@ -790,8 +678,14 @@ public class ElasticSearchIndexService implements IndexService
     service.remove(product.getOid());
   }
 
+  @Override
   public JSONArray getTotals(String text, JSONArray filters)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return new JSONArray();
+    }
+
     JSONArray results = new JSONArray();
 
     try
@@ -914,9 +808,15 @@ public class ElasticSearchIndexService implements IndexService
 
     return results;
   }
-  
+
+  @Override
   public Page<StacItem> getItems(JSONObject criteria, Integer pageSize, Integer pageNumber)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return new Page<StacItem>();
+    }
+
     Page<StacItem> page = new Page<StacItem>();
     page.setPageNumber(pageNumber);
     page.setPageSize(pageSize);
@@ -1074,6 +974,11 @@ public class ElasticSearchIndexService implements IndexService
   @Override
   public void createDocument(LabeledPropertyGraphSynchronization synchronization, VertexObject object)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       LocalizedValue localizedValue = LocalizedValueConverter.convert(object.getEmbeddedComponent("displayLabel"));
@@ -1100,6 +1005,11 @@ public class ElasticSearchIndexService implements IndexService
   @Override
   public void deleteDocuments(LabeledPropertyGraphSynchronization synchronization)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       DeleteByQueryRequest request = new DeleteByQueryRequest.Builder().index(LOCATION_INDEX_NAME).query(q -> {
@@ -1118,6 +1028,11 @@ public class ElasticSearchIndexService implements IndexService
   @Override
   public void deleteDocuments(LabeledPropertyGraphTypeVersion version)
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       DeleteByQueryRequest request = new DeleteByQueryRequest.Builder().index(LOCATION_INDEX_NAME).query(q -> {
@@ -1136,6 +1051,11 @@ public class ElasticSearchIndexService implements IndexService
   @Override
   public void deleteStacIndex()
   {
+    if (!AppProperties.isSearchEnabled())
+    {
+      return;
+    }
+
     try
     {
       ElasticsearchClient client = createClient();
@@ -1155,4 +1075,33 @@ public class ElasticSearchIndexService implements IndexService
       throw new ProgrammingErrorException(e);
     }
   }
+
+  /**
+   * TODO: This method copy/pasted from solr to maintain compatibility with
+   * existing code.
+   * 
+   * That being said: AI recommends a better solution is to stop using
+   * 'query_string' for literal user text. Instead it recommends using
+   * 'simple_query_string' as the more "fault-tolerant alternative".
+   * 
+   * I don't really have time to dig into all of that so I'm doing the simplest
+   * thing I can here to remove the solrj dependency (which has tons of security
+   * vulnerabilities).
+   */
+  public static String escapeQueryChars(String s)
+  {
+    StringBuilder sb = new StringBuilder();
+    for (int i = 0; i < s.length(); i++)
+    {
+      char c = s.charAt(i);
+      // These characters are part of the query syntax and must be escaped
+      if (c == '\\' || c == '+' || c == '-' || c == '!' || c == '(' || c == ')' || c == ':' || c == '^' || c == '[' || c == ']' || c == '\"' || c == '{' || c == '}' || c == '~' || c == '*' || c == '?' || c == '|' || c == '&' || c == ';' || c == '/' || Character.isWhitespace(c))
+      {
+        sb.append('\\');
+      }
+      sb.append(c);
+    }
+    return sb.toString();
+  }
+
 }

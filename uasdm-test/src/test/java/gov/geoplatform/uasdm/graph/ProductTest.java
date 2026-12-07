@@ -246,7 +246,7 @@ public class ProductTest extends Area51DataTest
     MockRemoteFileService service = (MockRemoteFileService) RemoteFileFacade.getService();
     java.util.Collection<RemoteFileAction> actions = service.getActions();
 
-    Assert.assertEquals(3, actions.size());
+    Assert.assertEquals(5, actions.size());
 
     List<RemoteFileActionType> types = actions.stream().map(a -> a.getType()).collect(Collectors.toList());
 
@@ -254,6 +254,8 @@ public class ProductTest extends Area51DataTest
     // The stac items needs to be removed from the private bucket and
     // put into the public bucket as well as updating the asset urls
     Assert.assertTrue(types.contains(RemoteFileActionType.COPY));
+    Assert.assertTrue(types.contains(RemoteFileActionType.REMOVE_STAC_ITEM));
+    Assert.assertTrue(types.contains(RemoteFileActionType.PUT_STAC_ITEM));
   }
 
   @Test

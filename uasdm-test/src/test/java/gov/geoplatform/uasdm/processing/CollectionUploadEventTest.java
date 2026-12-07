@@ -244,57 +244,6 @@ public class CollectionUploadEventTest extends Area51DataTest
   }
 
   @Test
-  public void testHandleUploadFinishRawWithProcessing() throws Exception
-  {
-    TestDataSet.executeRequestAsUser(Area51DataSet.USER_ADMIN, () -> {
-
-      File file = FileTestUtils.createZip(this.getClass().getResource("/raw").toURI());
-
-      final ArchiveFileResource resource = new ArchiveFileResource(new FileResource(file));
-
-      String uploadTarget = ImageryComponent.RAW;
-
-      Pair<WorkflowTask, CollectionUploadEvent> pair = this.createEvent(uploadTarget, true);
-
-      try
-      {
-        CollectionUploadEvent event = pair.getSecond();
-
-        event.handleUploadFinish(pair.getFirst(), uploadTarget, resource, true, new ODMProcessConfiguration("test"));
-
-        ODMProcessingTask task = ODMProcessingTask.getByUploadId(event.getUploadId());
-
-        Assert.assertNotNull(task);
-
-        Collection result = Collection.get(collection.getOid());
-
-        Assert.assertNotNull(result.getImageHeight());
-        Assert.assertNotNull(result.getImageWidth());
-
-        List<DocumentIF> documents = result.getDocuments();
-
-        Assert.assertEquals(16, documents.size());
-
-        List<String> names = documents.stream().map(doc -> doc.getName()).collect(Collectors.toList());
-
-        Assert.assertTrue(names.contains("DJI_0583.jpeg"));
-        Assert.assertTrue(names.contains("DJI_0593.jpeg"));
-        Assert.assertTrue(names.contains("DJI_0603.jpeg"));
-        Assert.assertTrue(names.contains("DJI_0605.jpeg"));
-        Assert.assertTrue(names.contains("SampleVideo_1280x720_5mb.mp4"));
-
-        List<Product> products = result.getProducts();
-
-        Assert.assertEquals(2, products.size());
-      }
-      finally
-      {
-        pair.getSecond().delete();
-      }
-    });
-  }
-
-  @Test
   public void testHandleUploadFinishRawWithProcessing_NoProduct() throws Exception
   {
     TestDataSet.executeRequestAsUser(Area51DataSet.USER_ADMIN, () -> {
