@@ -1,17 +1,17 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.graph;
 
@@ -85,6 +85,7 @@ import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.processing.ODMZipPostProcessor;
+import gov.geoplatform.uasdm.processing.geolocation.ValidationErrorType;
 import gov.geoplatform.uasdm.processing.raw.FileUploadProcessor;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 import gov.geoplatform.uasdm.remote.RemoteFileFacade;
@@ -160,6 +161,51 @@ public abstract class UasComponent extends UasComponentBase implements UasCompon
   public abstract String getSolrNameField();
 
   protected abstract List<String> buildProductExpandClause();
+
+  @Override
+  public List<ValidationErrorType> getWarningsAsList()
+  {
+    List<ValidationErrorType> list = new LinkedList<>();
+
+    String warnings = this.getWarnings();
+
+    if (!StringUtils.isBlank(warnings))
+    {
+      JSONArray array = new JSONArray(warnings);
+
+      for (int i = 0; i < array.length(); i++)
+      {
+        String name = array.getString(i);
+
+        try
+        {
+          list.add(ValidationErrorType.valueOf(name));
+        }
+        catch (IllegalArgumentException e)
+        {
+          log.warn("Unknown validation warning type [" + name + "] on component [" + this.getOid() + "]");
+        }
+      }
+    }
+
+    return list;
+  }
+
+  @Override
+  public void setWarningsFromList(List<ValidationErrorType> warnings)
+  {
+    if (warnings == null || warnings.isEmpty())
+    {
+      this.setWarnings(null);
+    }
+    else
+    {
+      JSONArray array = new JSONArray();
+      warnings.forEach(type -> array.put(type.name()));
+
+      this.setWarnings(array.toString());
+    }
+  }
 
   @Override
   public String getS3location(ProductIF product, String folderOrFilename)
@@ -944,24 +990,28 @@ public abstract class UasComponent extends UasComponentBase implements UasCompon
     final GraphQuery<ProductIF> query = new GraphQuery<ProductIF>(statement.toString());
     query.setParameter("rid", this.getRID());
     query.setParameter("primary", true);
-    
+
     var results = query.getResults();
 
     // An error state. We can clean the data here.
-    if (results.size() > 1) {
+    if (results.size() > 1)
+    {
       log.error("ERROR: Multiple primary products detected on uas component [" + this.getOid() + "]. Cleaning the data by setting a random product to primary.");
-      
-      for (int i = 1; i < results.size(); ++i) {
-        Product product = ((Product)results.get(i));
+
+      for (int i = 1; i < results.size(); ++i)
+      {
+        Product product = ( (Product) results.get(i) );
         product.setPrimary(false);
         product.apply();
       }
-      
+
       return Optional.of(results.get(0));
-    } else if (results.size() == 0) {
+    }
+    else if (results.size() == 0)
+    {
       return Optional.empty();
     }
-    
+
     return Optional.ofNullable(results.get(0));
   }
 

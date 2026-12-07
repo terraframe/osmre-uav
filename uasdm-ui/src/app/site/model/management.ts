@@ -26,6 +26,18 @@ export const projectTypes: string[] = [
 	"Terrain"
 ];
 
+export enum ValidationErrorType {
+	INVALID_SRS = 'INVALID_SRS',
+	MISSING_VALUES = 'MISSING_VALUES',
+	LONGITUDE_OUT_OF_BOUNDS = 'LONGITUDE_OUT_OF_BOUNDS',
+	NON_NUMERIC_LONGITUDE = 'NON_NUMERIC_LONGITUDE',
+	LATITUDE_OUT_OF_BOUNDS = 'LATITUDE_OUT_OF_BOUNDS',
+	NON_NUMERIC_LATITUDE = 'NON_NUMERIC_LATITUDE',
+	NON_NUMERIC_VALUE = 'NON_NUMERIC_VALUE',
+	IMAGE_NOT_FOUND = 'IMAGE_NOT_FOUND',
+	IMAGE_NOT_REFERENCED = 'IMAGE_NOT_REFERENCED'
+}
+
 export class Condition {
 	name: string;
 	value: string;
@@ -78,7 +90,7 @@ export class SiteEntity {
 	collectionDate?: string;
 	collectionEndDate?: string;
 	hasAllZip?: boolean;
-	hasGeoLoggerWarning?: boolean;
+	warnings?: ValidationErrorType[];
 	shortName?: string;
 	restricted?: boolean;
 	sunsetDate?: string;

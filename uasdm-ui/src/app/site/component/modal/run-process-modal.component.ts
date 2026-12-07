@@ -8,7 +8,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import { ErrorHandler } from '@shared/component';
 
 import { ManagementService } from '@site/service/management.service';
-import { SiteEntity, ProcessConfig, ProcessConfigType } from '@site/model/management';
+import { SiteEntity, ProcessConfig, ProcessConfigType, ValidationErrorType } from '@site/model/management';
 import { Subject } from 'rxjs';
 
 import { RuntimeEstimate, getRuntimeDisplay } from '@site/model/odmrun';
@@ -115,7 +115,7 @@ export class RunProcessModalComponent implements OnInit, OnDestroy {
   }
 
   hasGeoLoggerWarning(): boolean {
-    return this.entity != null && this.entity.hasGeoLoggerWarning === true;
+    return this.entity?.warnings?.includes(ValidationErrorType.IMAGE_NOT_REFERENCED) === true;
   }
 
   isValid(): boolean {

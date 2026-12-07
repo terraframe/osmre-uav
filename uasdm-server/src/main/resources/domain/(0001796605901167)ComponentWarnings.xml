@@ -19,16 +19,18 @@
   <doIt>
     <create></create>
     <update>
-      <mdVertex name="gov.geoplatform.uasdm.graph.Collection">
+      <mdVertex name="gov.geoplatform.uasdm.graph.UasComponent">
         <create>
           <attributes>
-            <boolean name="hasGeoLoggerWarning" required="false" label="Has Geo Logger Warning" />
+            <text name="warnings"></text>
           </attributes>
         </create>      
       </mdVertex>
     </update>
   </doIt>
   <undoIt>
-    <delete></delete>
+    <delete>
+      <object key="gov.geoplatform.uasdm.graph.Collection.hasGeoLoggerWarning" type="com.runwaysdk.system.metadata.MdAttribute"/>
+    </delete>
   </undoIt>
 </version>

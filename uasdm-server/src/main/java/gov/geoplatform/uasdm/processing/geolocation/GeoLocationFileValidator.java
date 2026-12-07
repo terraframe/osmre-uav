@@ -111,7 +111,7 @@ abstract public class GeoLocationFileValidator
     {
       Collection collection = (Collection) component;
       collection.appLock();
-      collection.setHasGeoLoggerWarning(results.hasType(ValidationErrorType.IMAGE_NOT_REFERENCED));
+      collection.setWarningsFromList(results.getWarnings().stream().map(GeoLocationValidationMessage::getType).distinct().collect(Collectors.toList()));
       collection.apply();
     }
   }

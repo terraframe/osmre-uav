@@ -57,6 +57,7 @@ import gov.geoplatform.uasdm.model.ComponentWithAttributes;
 import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.UasComponentIF;
+import gov.geoplatform.uasdm.processing.geolocation.ValidationErrorType;
 import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.remote.RemoteFileMetadata;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
@@ -309,6 +310,18 @@ public abstract class UasComponent extends UasComponentBase implements UasCompon
     }
 
     return false;
+  }
+
+  @Override
+  public List<ValidationErrorType> getWarningsAsList()
+  {
+    return new LinkedList<>();
+  }
+
+  @Override
+  public void setWarningsFromList(List<ValidationErrorType> warnings)
+  {
+    throw new UnsupportedOperationException();
   }
 
   @Override

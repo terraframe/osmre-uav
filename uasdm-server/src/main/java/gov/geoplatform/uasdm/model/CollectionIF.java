@@ -107,10 +107,6 @@ public interface CollectionIF extends UasComponentIF
 
   public void setHasAllZip(Boolean b);
 
-  public Boolean getHasGeoLoggerWarning();
-
-  public void setHasGeoLoggerWarning(Boolean b);
-
   public Optional<CollectionMetadata> getMetadata();
 
   public ImageSet createImageSetIfNotExist(AssignImageSetView view);

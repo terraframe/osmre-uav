@@ -1,6 +1,6 @@
 package gov.geoplatform.uasdm.graph;
 
-@com.runwaysdk.business.ClassSignature(hash = 620977443)
+@com.runwaysdk.business.ClassSignature(hash = 986475137)
 /**
  * This class is generated automatically.
  * DO NOT MAKE CHANGES TO IT - THEY WILL BE OVERWRITTEN
@@ -21,7 +21,6 @@ public abstract class CollectionBase extends gov.geoplatform.uasdm.graph.UasComp
   public final static java.lang.String EXIFINCLUDED = "exifIncluded";
   public final static java.lang.String FLYINGHEIGHT = "flyingHeight";
   public final static java.lang.String HASALLZIP = "hasAllZip";
-  public final static java.lang.String HASGEOLOGGERWARNING = "hasGeoLoggerWarning";
   public final static java.lang.String IMAGEHEIGHT = "imageHeight";
   public final static java.lang.String IMAGEWIDTH = "imageWidth";
   public final static java.lang.String METADATAUPLOADED = "metadataUploaded";
@@ -38,7 +37,7 @@ public abstract class CollectionBase extends gov.geoplatform.uasdm.graph.UasComp
   public final static java.lang.String WEATHERCONDITIONS = "weatherConditions";
   public final static java.lang.String WESTBOUND = "westBound";
   @SuppressWarnings("unused")
-  private static final long serialVersionUID = 620977443;
+  private static final long serialVersionUID = 986475137;
   
   public CollectionBase()
   {
@@ -203,22 +202,6 @@ public abstract class CollectionBase extends gov.geoplatform.uasdm.graph.UasComp
   public void setHasAllZip(Boolean value)
   {
     this.setValue(HASALLZIP, value);
-  }
-  
-  public Boolean getHasGeoLoggerWarning()
-  {
-    return (Boolean) this.getObjectValue(HASGEOLOGGERWARNING);
-  }
-  
-  public static com.runwaysdk.dataaccess.MdAttributeBooleanDAOIF getHasGeoLoggerWarningMd()
-  {
-    com.runwaysdk.dataaccess.MdClassDAOIF mdClassIF = com.runwaysdk.dataaccess.metadata.MdClassDAO.getMdClassDAO(gov.geoplatform.uasdm.graph.Collection.CLASS);
-    return (com.runwaysdk.dataaccess.MdAttributeBooleanDAOIF)mdClassIF.definesAttribute(HASGEOLOGGERWARNING);
-  }
-  
-  public void setHasGeoLoggerWarning(Boolean value)
-  {
-    this.setValue(HASGEOLOGGERWARNING, value);
   }
   
   public Integer getImageHeight()

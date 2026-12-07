@@ -1,17 +1,17 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.view;
 
@@ -31,112 +31,114 @@ import org.locationtech.jts.io.geojson.GeoJsonReader;
 import org.locationtech.jts.io.geojson.GeoJsonWriter;
 
 import gov.geoplatform.uasdm.graph.CollectionFormat;
+import gov.geoplatform.uasdm.processing.geolocation.ValidationErrorType;
+import net.geoprism.registry.JsonCollectors;
 
 public class SiteItem implements TreeComponent
 {
-  public static String        ID                  = "id";
+  public static String              ID                  = "id";
 
-  public static String        TYPE                = "type";
+  public static String              TYPE                = "type";
 
-  public static String        TYPE_LABEL          = "typeLabel";
+  public static String              TYPE_LABEL          = "typeLabel";
 
-  public static String        OWNER_NAME          = "ownerName";
+  public static String              OWNER_NAME          = "ownerName";
 
-  public static String        OWNER_PHONE         = "ownerPhone";
+  public static String              OWNER_PHONE         = "ownerPhone";
 
-  public static String        OWNER_EMAIL         = "ownerEmail";
+  public static String              OWNER_EMAIL         = "ownerEmail";
 
-  public static String        PRIVILEGE_TYPE      = "privilegeType";
+  public static String              PRIVILEGE_TYPE      = "privilegeType";
 
-  public static String        IS_PRIVATE          = "isPrivate";
+  public static String              IS_PRIVATE          = "isPrivate";
 
-  public static String        HAS_PII_CONCERN     = "hasPIIConcern";
+  public static String              HAS_PII_CONCERN     = "hasPIIConcern";
 
-  public static String        IS_OWNER            = "isOwner";
+  public static String              IS_OWNER            = "isOwner";
 
-  public static String        NUMBER_OF_CHILDREN  = "numberOfChildren";
+  public static String              NUMBER_OF_CHILDREN  = "numberOfChildren";
 
-  public static String        METADATA_UPLOADED   = "metadataUploaded";
+  public static String              METADATA_UPLOADED   = "metadataUploaded";
 
-  public static String        CHILDREN            = "children";
+  public static String              CHILDREN            = "children";
 
-  public static String        GEOMETRY            = "geometry";
+  public static String              GEOMETRY            = "geometry";
 
-  public static String        UAV                 = "uav";
+  public static String              UAV                 = "uav";
 
-  public static String        PILOT_NAME          = "pilotName";
+  public static String              PILOT_NAME          = "pilotName";
 
-  public static String        PLATFORM            = "platform";
+  public static String              PLATFORM            = "platform";
 
-  public static String        SENSOR              = "sensor";
+  public static String              SENSOR              = "sensor";
 
-  public static String        FORMAT              = "format";
+  public static String              FORMAT              = "format";
 
-  public static String        IS_LIDAR            = "isLidar";
+  public static String              IS_LIDAR            = "isLidar";
 
-  public static String        IS_RADIOMETRIC      = "isRadiometric";
+  public static String              IS_RADIOMETRIC      = "isRadiometric";
 
-  public static String        IS_MULTISPECTRAL    = "isMultispectral";
+  public static String              IS_MULTISPECTRAL    = "isMultispectral";
 
-  public static String        COLLECTION_DATE     = "collectionDate";
+  public static String              COLLECTION_DATE     = "collectionDate";
 
-  public static String        COLLECTION_END_DATE = "collectionEndDate";
+  public static String              COLLECTION_END_DATE = "collectionEndDate";
 
-  public static String        DATE_TIME           = "dateTime";
+  public static String              DATE_TIME           = "dateTime";
 
-  private String              id;
+  private String                    id;
 
-  private String              type;
+  private String                    type;
 
-  private String              typeLabel;
+  private String                    typeLabel;
 
-  private boolean             owner;
+  private boolean                   owner;
 
-  private String              ownerName;
+  private String                    ownerName;
 
-  private String              ownerPhone;
+  private String                    ownerPhone;
 
-  private String              ownerEmail;
+  private String                    ownerEmail;
 
-  private String              privilegeType;
+  private String                    privilegeType;
 
-  private Boolean             metadataUploaded;
+  private Boolean                   metadataUploaded;
 
-  private String              format;
+  private String                    format;
 
-  private Boolean             isLidar;
+  private Boolean                   isLidar;
 
-  private Boolean             isRadiometric;
+  private Boolean                   isRadiometric;
 
-  private Boolean             isMultispectral;
+  private Boolean                   isMultispectral;
 
-  private Geometry            geometry;
+  private Geometry                  geometry;
 
-  private Long                numberOfChildren;
+  private Long                      numberOfChildren;
 
-  private String              pilotName;
+  private String                    pilotName;
 
-  private String              collectionDate;
+  private String                    collectionDate;
 
-  private String              collectionEndDate;
+  private String                    collectionEndDate;
 
-  private String              dateTime;
+  private String                    dateTime;
 
-  private JSONObject          uav;
+  private JSONObject                uav;
 
-  private JSONObject          platform;
+  private JSONObject                platform;
 
-  private JSONObject          sensor;
+  private JSONObject                sensor;
 
-  private boolean             hasAllZip           = false;
+  private boolean                   hasAllZip           = false;
 
-  private boolean             hasGeoLoggerWarning = false;
+  private List<TreeComponent>       children;
 
-  private List<TreeComponent> children;
+  private Map<String, Object>       values;
 
-  private Map<String, Object> values;
+  private List<AttributeType>       attributes;
 
-  private List<AttributeType> attributes;
+  private List<ValidationErrorType> warnings;
 
   public SiteItem()
   {
@@ -144,6 +146,7 @@ public class SiteItem implements TreeComponent
     this.values = new HashMap<String, Object>();
     this.metadataUploaded = false;
     this.owner = false;
+    this.warnings = new LinkedList<>();
   }
 
   public boolean isHasAllZip()
@@ -156,14 +159,14 @@ public class SiteItem implements TreeComponent
     this.hasAllZip = hasAllZip;
   }
 
-  public boolean isHasGeoLoggerWarning()
+  public List<ValidationErrorType> getWarnings()
   {
-    return hasGeoLoggerWarning;
+    return warnings;
   }
 
-  public void setHasGeoLoggerWarning(boolean hasGeoLoggerWarning)
+  public void setWarnings(List<ValidationErrorType> warnings)
   {
-    this.hasGeoLoggerWarning = hasGeoLoggerWarning;
+    this.warnings = warnings;
   }
 
   @Override
@@ -442,7 +445,7 @@ public class SiteItem implements TreeComponent
     obj.put(IS_RADIOMETRIC, this.getIsRadiometric());
     obj.put(IS_MULTISPECTRAL, this.getIsMultispectral());
     obj.put("hasAllZip", this.hasAllZip);
-    obj.put("hasGeoLoggerWarning", this.hasGeoLoggerWarning);
+    obj.put("warnings", this.warnings.stream().map(t -> t.name()).toList());
 
     if (this.getType().equals("Collection"))
     {

@@ -108,18 +108,6 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
   }
 
   @Override
-  public Boolean getHasGeoLoggerWarning()
-  {
-    return Boolean.FALSE;
-  }
-
-  @Override
-  public void setHasGeoLoggerWarning(Boolean b)
-  {
-    throw new UnsupportedOperationException();
-  }
-
-  @Override
   public String getPocEmail()
   {
     throw new UnsupportedOperationException();

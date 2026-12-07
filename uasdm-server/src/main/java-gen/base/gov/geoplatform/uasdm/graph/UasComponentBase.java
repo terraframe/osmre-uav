@@ -1,21 +1,6 @@
-/**
- * Copyright 2020 The Department of Interior
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package gov.geoplatform.uasdm.graph;
 
-@com.runwaysdk.business.ClassSignature(hash = -1823267559)
+@com.runwaysdk.business.ClassSignature(hash = 2014046242)
 /**
  * This class is generated automatically.
  * DO NOT MAKE CHANGES TO IT - THEY WILL BE OVERWRITTEN
@@ -36,8 +21,9 @@ public abstract class UasComponentBase extends com.runwaysdk.business.graph.Vert
   public final static java.lang.String OWNER = "owner";
   public final static java.lang.String S3LOCATION = "s3location";
   public final static java.lang.String SEQ = "seq";
+  public final static java.lang.String WARNINGS = "warnings";
   @SuppressWarnings("unused")
-  private static final long serialVersionUID = -1823267559;
+  private static final long serialVersionUID = 2014046242;
   
   public UasComponentBase()
   {
@@ -216,6 +202,22 @@ public abstract class UasComponentBase extends com.runwaysdk.business.graph.Vert
     this.setValue(SEQ, value);
   }
   
+  public String getWarnings()
+  {
+    return (String) this.getObjectValue(WARNINGS);
+  }
+  
+  public static com.runwaysdk.dataaccess.MdAttributeTextDAOIF getWarningsMd()
+  {
+    com.runwaysdk.dataaccess.MdClassDAOIF mdClassIF = com.runwaysdk.dataaccess.metadata.MdClassDAO.getMdClassDAO(gov.geoplatform.uasdm.graph.UasComponent.CLASS);
+    return (com.runwaysdk.dataaccess.MdAttributeTextDAOIF)mdClassIF.definesAttribute(WARNINGS);
+  }
+  
+  public void setWarnings(String value)
+  {
+    this.setValue(WARNINGS, value);
+  }
+  
   protected String getDeclaredType()
   {
     return CLASS;
@@ -235,6 +237,22 @@ public abstract class UasComponentBase extends com.runwaysdk.business.graph.Vert
   public java.util.List<gov.geoplatform.uasdm.graph.Document> getComponentHasDocumentChildDocuments()
   {
     return super.getChildren("gov.geoplatform.uasdm.graph.ComponentHasDocument",gov.geoplatform.uasdm.graph.Document.class);
+  }
+  
+  public com.runwaysdk.business.graph.EdgeObject addComponentHasImageSetChild(gov.geoplatform.uasdm.graph.ImageSet imageSet)
+  {
+    return super.addChild(imageSet, "gov.geoplatform.uasdm.graph.ComponentHasImageSet");
+  }
+  
+  public void removeComponentHasImageSetChild(gov.geoplatform.uasdm.graph.ImageSet imageSet)
+  {
+    super.removeChild(imageSet, "gov.geoplatform.uasdm.graph.ComponentHasImageSet");
+  }
+  
+  @SuppressWarnings("unchecked")
+  public java.util.List<gov.geoplatform.uasdm.graph.ImageSet> getComponentHasImageSetChildImageSets()
+  {
+    return super.getChildren("gov.geoplatform.uasdm.graph.ComponentHasImageSet",gov.geoplatform.uasdm.graph.ImageSet.class);
   }
   
   public com.runwaysdk.business.graph.EdgeObject addComponentHasProductChild(gov.geoplatform.uasdm.graph.Product product)
