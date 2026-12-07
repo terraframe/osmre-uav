@@ -112,6 +112,7 @@ public class CollectionConverter extends Converter<CollectionIF>
     // MetadataXMLGenerator.FILENAME);
 
     siteItem.setPilotName(collection.getPocName());
+    siteItem.setHasGeoLoggerWarning(Boolean.TRUE.equals(collection.getHasGeoLoggerWarning()));
 
     collection.getMetadata().ifPresent(metadata -> {
       if (metadata.getCollectionDate() != null)

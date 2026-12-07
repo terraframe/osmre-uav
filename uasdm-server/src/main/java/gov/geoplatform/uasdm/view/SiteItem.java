@@ -130,6 +130,8 @@ public class SiteItem implements TreeComponent
 
   private boolean             hasAllZip           = false;
 
+  private boolean             hasGeoLoggerWarning = false;
+
   private List<TreeComponent> children;
 
   private Map<String, Object> values;
@@ -152,6 +154,16 @@ public class SiteItem implements TreeComponent
   public void setHasAllZip(boolean hasAllZip)
   {
     this.hasAllZip = hasAllZip;
+  }
+
+  public boolean isHasGeoLoggerWarning()
+  {
+    return hasGeoLoggerWarning;
+  }
+
+  public void setHasGeoLoggerWarning(boolean hasGeoLoggerWarning)
+  {
+    this.hasGeoLoggerWarning = hasGeoLoggerWarning;
   }
 
   @Override
@@ -430,6 +442,7 @@ public class SiteItem implements TreeComponent
     obj.put(IS_RADIOMETRIC, this.getIsRadiometric());
     obj.put(IS_MULTISPECTRAL, this.getIsMultispectral());
     obj.put("hasAllZip", this.hasAllZip);
+    obj.put("hasGeoLoggerWarning", this.hasGeoLoggerWarning);
 
     if (this.getType().equals("Collection"))
     {

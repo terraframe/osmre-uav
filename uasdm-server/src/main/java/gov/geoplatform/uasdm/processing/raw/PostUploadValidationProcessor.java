@@ -112,8 +112,9 @@ public class PostUploadValidationProcessor
           }
           else {
             // Validate
-            if (allImageNames.size() > 0)
-              GeoLocationFileValidator.validate(odmConfig.getGeoLocationFormat(), glFile, allImageNames, task);
+            if (allImageNames.size() > 0) {
+              GeoLocationFileValidator.validate(odmConfig.getGeoLocationFormat(), glFile, allImageNames, task);              
+            }
             
             // Convert
             if (odmConfig.getGeoLocationFormat().equals(FileFormat.RX1R2))

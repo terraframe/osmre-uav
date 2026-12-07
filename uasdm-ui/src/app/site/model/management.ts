@@ -78,6 +78,7 @@ export class SiteEntity {
 	collectionDate?: string;
 	collectionEndDate?: string;
 	hasAllZip?: boolean;
+	hasGeoLoggerWarning?: boolean;
 	shortName?: string;
 	restricted?: boolean;
 	sunsetDate?: string;

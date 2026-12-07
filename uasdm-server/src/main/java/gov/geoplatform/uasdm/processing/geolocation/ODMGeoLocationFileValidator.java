@@ -58,7 +58,7 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
         {
           if (!line.strip().equals("EPSG:4326"))
           {
-            results.addError("First line must be 'EPSG:4326'");
+            results.add(ValidationErrorType.INVALID_SRS);
           }
         }
         else
@@ -67,7 +67,7 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
           
           if (vals.length < 3)
           {
-            results.addError("Line [" + num + "] must contain at least three values.");
+            results.add(ValidationErrorType.MISSING_VALUES, num, 3);
           }
           
           for (int i = 0; i < vals.length; ++i)
@@ -78,7 +78,7 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
                 String lowercaseName = vals[i].toLowerCase();
                 if (!imageNames.containsKey(lowercaseName))
                 {
-                  results.addWarning("Line [" + num + "] references an image [" + vals[i] + "] which does not exist. Image names are not case sensitive.");
+                  results.add(ValidationErrorType.IMAGE_NOT_FOUND, num, vals[i]);
                 }
                 geoLocFilenames.add(lowercaseName);
                 break;
@@ -88,12 +88,12 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
                   BigDecimal longitude = new BigDecimal(vals[i]);
                   if (longitude.compareTo(new BigDecimal(180)) > 0 || longitude.compareTo(new BigDecimal(-180)) < 0)
                   {
-                    results.addError("Line [" + num + "] contains a longitude which is out of bounds. Longitude must be between -180 and 180.");
+                    results.add(ValidationErrorType.LONGITUDE_OUT_OF_BOUNDS, num);
                   }
                 }
                 catch (Throwable t)
                 {
-                  results.addError("Line [" + num + "] contains a non-numeric longitude.");
+                  results.add(ValidationErrorType.NON_NUMERIC_LONGITUDE, num);
                 }
                 break;
               case 2:
@@ -102,12 +102,12 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
                   BigDecimal latitude = new BigDecimal(vals[i]);
                   if (latitude.compareTo(new BigDecimal(90)) > 0 || latitude.compareTo(new BigDecimal(-90)) < 0)
                   {
-                    results.addError("Line [" + num + "] contains a latitude which is out of bounds. Latitude must be between -90 and 90.");
+                    results.add(ValidationErrorType.LATITUDE_OUT_OF_BOUNDS, num);
                   }
                 }
                 catch (Throwable t)
                 {
-                  results.addError("Line [" + num + "] contains a non-numeric latitude.");
+                  results.add(ValidationErrorType.NON_NUMERIC_LATITUDE, num);
                 }
                 break;
               case 3: case 4: case 5: case 6: case 7: case 8:
@@ -117,7 +117,7 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
                 }
                 catch (Throwable t)
                 {
-                  results.addError("Line [" + num + "] contains a non-numeric value.");
+                  results.add(ValidationErrorType.NON_NUMERIC_VALUE, num);
                 }
                 break;
               default:
@@ -144,7 +144,7 @@ public class ODMGeoLocationFileValidator extends GeoLocationFileValidator
     {
       if (!geoLocFilenames.contains(lowerName))
       {
-        results.addWarning("The geo location file did not include a reference to " + imageNames.get(lowerName) + " (an image in your collection). Open Drone Map can try to georeference those images but it is not guaranteed to work.");
+        results.add(ValidationErrorType.IMAGE_NOT_REFERENCED, imageNames.get(lowerName));
       }
     }
 

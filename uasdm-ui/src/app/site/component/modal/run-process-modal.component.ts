@@ -50,6 +50,8 @@ export class RunProcessModalComponent implements OnInit, OnDestroy {
 
   isAdvancedSettingsCollapsed = false;
 
+  acknowledgeGeoLoggerWarning = false;
+
   estimate: RuntimeEstimate;
 
   public loading = true;
@@ -112,8 +114,14 @@ export class RunProcessModalComponent implements OnInit, OnDestroy {
       });
   }
 
+  hasGeoLoggerWarning(): boolean {
+    return this.entity != null && this.entity.hasGeoLoggerWarning === true;
+  }
+
   isValid(): boolean {
     if (this.config.hasntUploadedGeoLocationFile) return false;
+
+    if (this.hasGeoLoggerWarning() && !this.acknowledgeGeoLoggerWarning) return false;
 
     if (this.config.type === ProcessConfigType.LIDAR) {
       return (

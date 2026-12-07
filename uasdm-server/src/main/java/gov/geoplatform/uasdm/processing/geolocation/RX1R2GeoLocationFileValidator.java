@@ -52,6 +52,7 @@ public class RX1R2GeoLocationFileValidator extends GeoLocationFileValidator
         // First line might be a SRS
         if (num == 1 && line.length == 1 && line[0].trim().toUpperCase().startsWith("EPSG"))
         {
+          num++;
           continue;
         }
 
@@ -63,7 +64,7 @@ public class RX1R2GeoLocationFileValidator extends GeoLocationFileValidator
 
           if (!imageNames.containsKey(fileName.toLowerCase()))
           {
-            results.addWarning("Line [" + num + "] references an image [" + fileName + "] which does not exist in the collection. Image names are not case sensitive.");
+            results.add(ValidationErrorType.IMAGE_NOT_FOUND, num, fileName);
           }
 
           try
@@ -72,12 +73,12 @@ public class RX1R2GeoLocationFileValidator extends GeoLocationFileValidator
 
             if (latitude.compareTo(new BigDecimal(90)) > 0 || latitude.compareTo(new BigDecimal(-90)) < 0)
             {
-              results.addError("Line [" + num + "] contains a latitude which is out of bounds. Latitude must be between -90 and 90.");
+              results.add(ValidationErrorType.LATITUDE_OUT_OF_BOUNDS, num);
             }
           }
           catch (Throwable t)
           {
-            results.addError("Line [" + num + "] contains a non-numeric latitude.");
+            results.add(ValidationErrorType.NON_NUMERIC_LATITUDE, num);
           }
 
           try
@@ -86,12 +87,12 @@ public class RX1R2GeoLocationFileValidator extends GeoLocationFileValidator
 
             if (longitude.compareTo(new BigDecimal(180)) > 0 || longitude.compareTo(new BigDecimal(-180)) < 0)
             {
-              results.addError("Line [" + num + "] contains a longitude which is out of bounds. Longitude must be between -180 and 180.");
+              results.add(ValidationErrorType.LONGITUDE_OUT_OF_BOUNDS, num);
             }
           }
           catch (Throwable t)
           {
-            results.addError("Line [" + num + "] contains a non-numeric longitude.");
+            results.add(ValidationErrorType.NON_NUMERIC_LONGITUDE, num);
           }
 
           try
@@ -100,12 +101,12 @@ public class RX1R2GeoLocationFileValidator extends GeoLocationFileValidator
           }
           catch (Throwable t)
           {
-            results.addError("Line [" + num + "] contains a non-numeric value.");
+            results.add(ValidationErrorType.NON_NUMERIC_VALUE, num);
           }
         }
         else
         {
-          results.addError("Expected at least 4 values on line [" + num + "].");
+          results.add(ValidationErrorType.MISSING_VALUES, num, 4);
         }
 
         num++;
@@ -122,7 +123,7 @@ public class RX1R2GeoLocationFileValidator extends GeoLocationFileValidator
     {
       if (!geoLocFilenames.contains(lowerName))
       {
-        results.addWarning("The geo location file did not include a reference to " + imageNames.get(lowerName) + " (an image in your collection). Open Drone Map can try to georeference those images but it is not guaranteed to work.");
+        results.add(ValidationErrorType.IMAGE_NOT_REFERENCED, imageNames.get(lowerName));
       }
     }
 

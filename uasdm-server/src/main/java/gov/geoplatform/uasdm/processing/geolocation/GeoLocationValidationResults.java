@@ -20,52 +20,66 @@ import java.util.List;
 
 public class GeoLocationValidationResults
 {
-  private List<String> errors = new ArrayList<String>();
-  
-  private List<String> warnings = new ArrayList<String>();
+  private List<GeoLocationValidationMessage> errors   = new ArrayList<GeoLocationValidationMessage>();
+
+  private List<GeoLocationValidationMessage> warnings = new ArrayList<GeoLocationValidationMessage>();
 
   public GeoLocationValidationResults()
   {
-    
+
   }
-  
+
+  /**
+   * Records a problem of the given type. The message is built from the type's
+   * template and the arguments, and it goes into the errors or the warnings
+   * depending on the type's severity.
+   */
+  public void add(ValidationErrorType type, Object... args)
+  {
+    GeoLocationValidationMessage message = new GeoLocationValidationMessage(type, type.format(args));
+
+    if (type.isError())
+    {
+      this.errors.add(message);
+    }
+    else
+    {
+      this.warnings.add(message);
+    }
+  }
+
   public boolean hasErrors()
   {
     return errors.size() > 0;
   }
-  
-  public List<String> getErrors()
+
+  public List<GeoLocationValidationMessage> getErrors()
   {
     return errors;
   }
 
-  public void setErrors(List<String> errors)
+  public void setErrors(List<GeoLocationValidationMessage> errors)
   {
     this.errors = errors;
   }
-  
-  public void addError(String error)
-  {
-    this.errors.add(error);
-  }
-  
+
   public boolean hasWarnings()
   {
     return warnings.size() > 0;
   }
-  
-  public List<String> getWarnings()
+
+  public List<GeoLocationValidationMessage> getWarnings()
   {
     return warnings;
   }
 
-  public void setWarnings(List<String> warnings)
+  public void setWarnings(List<GeoLocationValidationMessage> warnings)
   {
     this.warnings = warnings;
   }
-  
-  public void addWarning(String warning)
+
+  public boolean hasType(ValidationErrorType type)
   {
-    this.warnings.add(warning);
+    return this.errors.stream().anyMatch(m -> m.getType() == type) || this.warnings.stream().anyMatch(m -> m.getType() == type);
   }
 }
