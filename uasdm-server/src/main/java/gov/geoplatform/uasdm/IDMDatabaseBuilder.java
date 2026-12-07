@@ -15,7 +15,6 @@
  */
 package gov.geoplatform.uasdm;
 
-import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 import net.geoprism.build.GeoprismDatabaseBuilder;
 import net.geoprism.build.GeoprismDatabaseBuilderIF;
@@ -32,7 +31,7 @@ public class IDMDatabaseBuilder extends GeoprismDatabaseBuilder implements Geopr
     // Place mandatory shutdown hooks (without which will cause the patcher to
     // hang) here.
 
-    IndexFacade.shutdown();
+//    IndexFacade.shutdown();
     CollectionReportFacade.shutdown();
   }
 }
