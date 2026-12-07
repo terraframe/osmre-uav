@@ -14,7 +14,9 @@
 # limitations under the License.
 #
 
-FROM maven:3-openjdk-11
+# Pinned to Ubuntu 24.04 (noble): its CMake 3.28 and GCC 13 can build
+# PotreeConverter. Newer releases ship CMake 4, which rejects its bundled libs.
+FROM maven:3-eclipse-temurin-17-noble
 
 ENV LOG_LEVEL=warning
 
@@ -25,7 +27,7 @@ ENV PIP_ROOT_USER_ACTION=ignore
 
 # Set environment variables to avoid prompts and for Miniconda installation
 ENV DEBIAN_FRONTEND=noninteractive
-ENV CONDA_DIR /opt/conda
+ENV CONDA_DIR=/opt/conda
 ENV PATH=$CONDA_DIR/bin:$PATH
 
 ENV WORKSPACE=/workspace
@@ -36,8 +38,11 @@ ENV MAVEN_TEST_FORK_COUNT=0
 RUN mkdir $WORKSPACE
 WORKDIR $WORKSPACE
 
+# Install tools the build uses (the Debian based maven image included these)
+RUN apt-get update && apt-get -y install wget git curl
+
 # Install exiftool
-RUN apt-get update && apt-get -y install exiftool 
+RUN apt-get update && apt-get -y install libimage-exiftool-perl
 
 # Install GDAL and COG Tiff validator
 #RUN apt-get update && apt-get -y install libgdal-dev gdal-bin python3 pip wget
@@ -45,22 +50,7 @@ RUN apt-get update && apt-get -y install exiftool
 RUN wget https://raw.githubusercontent.com/OSGeo/gdal/master/swig/python/gdal-utils/osgeo_utils/samples/validate_cloud_optimized_geotiff.py -O validate_cloud_optimized_geotiff.py
 RUN mkdir -p /usr/local/tomcat && cp validate_cloud_optimized_geotiff.py /usr/local/tomcat/validate_cloud_optimized_geotiff.py
 
-RUN apt-get update && apt-get -y install python3 pip wget
-
-# INSTALL compilers and build toold
-RUN apt-get install -y wget git cmake build-essential gcc g++ 
-
-# INSTALL PotreeConverter
-WORKDIR /opt
-RUN git clone https://github.com/potree/PotreeConverter.git
-WORKDIR /opt/PotreeConverter
-RUN mkdir build
-WORKDIR /opt/PotreeConverter/build
-RUN apt-get install -y libboost-all-dev libtbb-dev
-RUN cmake -DCMAKE_BUILD_TYPE=Release ..
-RUN make
-
-
+RUN apt-get update && apt-get -y install python3 python3-pip wget
 
 ### Install Conda from miniforge ###
 ## Commands taken from official conda-forge Dockerfile at:
@@ -89,11 +79,19 @@ RUN apt-get update > /dev/null && \
     echo ". ${CONDA_DIR}/etc/profile.d/conda.sh && conda activate base" >> /etc/skel/.bashrc && \
     echo ". ${CONDA_DIR}/etc/profile.d/conda.sh && conda activate base" >> ~/.bashrc
 
+# Make sure conda's shared libs (sqlite, etc.) are preferred over system libs
+ENV LD_LIBRARY_PATH=${CONDA_DIR}/lib:${LD_LIBRARY_PATH}
+
+# Ensure libmamba + sqlite in base are consistent and usable
+RUN conda install -n base -y -c conda-forge \
+      "sqlite>=3.45" \
+      "libxml2<2.14" \
+      conda-libmamba-solver libmamba \
+ && conda config --set solver libmamba
 
 
 # Install GDAL
 RUN conda install -c conda-forge gdal proj proj-data
-
 
 # Install silvimetric
 WORKDIR /opt/silvimetric
