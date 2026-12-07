@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package gov.geoplatform.uasdm;
+package gov.geoplatform.uasdm.config;
 
 import java.util.List;
 
@@ -33,6 +33,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.springframework.web.servlet.view.JstlView;
 
+import gov.geoplatform.uasdm.AppProperties;
 import me.desair.tus.server.TusFileUploadService;
 import me.desair.tus.server.upload.UuidUploadIdFactory;
 import net.geoprism.EncodingFilter;
@@ -50,13 +51,15 @@ import net.geoprism.spring.web.JsonExceptionHandler;
     "net.geoprism.spring", //
     "gov.geoplatform.uasdm.cog",
     "gov.geoplatform.uasdm.controller", //
+    "gov.geoplatform.uasdm.index", //
     "gov.geoplatform.uasdm.odm",
     "gov.geoplatform.uasdm.remote",
     "gov.geoplatform.uasdm.service",
     "gov.geoplatform.uasdm.processing",
     "gov.geoplatform.uasdm.service.business",
     "gov.geoplatform.uasdm.session",
-    "gov.geoplatform.uasdm.maintenance" }, excludeFilters = { //
+    "gov.geoplatform.uasdm.maintenance",
+    "gov.geoplatform.uasdm.config"}, excludeFilters = { //
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "net.geoprism.registry.service.SessionFilter"), //
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "net.geoprism.registry.controller.*"), //
 })

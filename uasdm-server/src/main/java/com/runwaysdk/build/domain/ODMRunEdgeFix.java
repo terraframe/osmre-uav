@@ -55,8 +55,6 @@ public class ODMRunEdgeFix implements Runnable
   public void run()
   {
     transaction();
-    
-    IndexFacade.shutdown();
   }
 
   @Transaction

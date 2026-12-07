@@ -31,7 +31,6 @@ public class IDMDatabaseBuilder extends GeoprismDatabaseBuilder implements Geopr
     // Place mandatory shutdown hooks (without which will cause the patcher to
     // hang) here.
 
-//    IndexFacade.shutdown();
     CollectionReportFacade.shutdown();
   }
 }

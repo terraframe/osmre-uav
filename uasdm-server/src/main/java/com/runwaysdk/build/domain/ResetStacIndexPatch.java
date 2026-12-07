@@ -38,7 +38,6 @@ public class ResetStacIndexPatch implements Runnable
     {
       if (args.length > 0 && Boolean.valueOf(args[0]))
       {
-        IndexFacade.shutdown();
         CollectionReportFacade.finish();
         CacheShutdown.shutdown();
       }
@@ -52,8 +51,6 @@ public class ResetStacIndexPatch implements Runnable
     logger.error("Deleting entire STAC index");
 
     IndexFacade.deleteStacIndex();
-    
-    IndexFacade.shutdown();
     
     logger.error("Finished");
   }

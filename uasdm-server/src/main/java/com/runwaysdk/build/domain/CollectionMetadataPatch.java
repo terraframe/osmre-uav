@@ -49,7 +49,6 @@ public class CollectionMetadataPatch implements Runnable
     {
       if (args.length > 0 && Boolean.valueOf(args[0]))
       {
-        IndexFacade.shutdown();
         CollectionReportFacade.finish();
         CacheShutdown.shutdown();
       }

@@ -50,8 +50,6 @@ public class KnowStacIndexPatch implements Runnable
 
     IndexFacade.deleteStacIndex();
 
-    IndexFacade.shutdown();
-
     try
     {
       Thread.sleep(60 * 1000L);
@@ -99,7 +97,6 @@ public class KnowStacIndexPatch implements Runnable
     {
       if (args.length > 0 && Boolean.valueOf(args[0]))
       {
-        IndexFacade.shutdown();
         CollectionReportFacade.finish();
         CacheShutdown.shutdown();
       }

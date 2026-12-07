@@ -33,7 +33,7 @@ sudo docker rm -f $(docker ps -a -q --filter="name=postgres") || true
 sudo docker run --name postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgis/postgis:14-3.2
   
 sudo docker rm -f $(docker ps -a -q --filter="name=orientdb") || true
-sudo docker run -d --name orientdb -p 2424:2424 -p 2480:2480  -e ORIENTDB_ROOT_PASSWORD=root orientdb:3.2
+sudo docker run -d --name orientdb -p 2424:2424 -p 2480:2480  -e ORIENTDB_ROOT_PASSWORD=root -e ORIENTDB_OPTS_MEMORY="-Dnetwork.maxConcurrentSessions=2500 -Dnetwork.binary.maxLength=56384 -Ddb.custom.support=true" orientdb:3.2.57 
 
 sudo docker rm -f $(docker ps -a -q --filter="name=elasticsearch") || true
 # sysctl -w vm.max_map_count=262144 # Only works on Ubuntu. Our host OS is currently AL2
@@ -57,7 +57,7 @@ sudo docker build -t uasdm-test .
 set +e
 sudo -E docker run --name uasdm-test --rm --network=host \
 -v /docker-tmp/test-results:/workspace/uasdm-test/target/surefire-reports \
--e MAVEN_OPTS="-Xmx3500M -Xms256M -XX:+HeapDumpOnOutOfMemoryError" \
+-e MAVEN_OPTS="-Xmx3500M -Xms256M -XX:+HeapDumpOnOutOfMemoryError -Ddb.custom.support=true" \
 uasdm-test
 ecode=$?
 

@@ -47,7 +47,7 @@
 
   <context-param>
     <param-name>contextConfigLocation</param-name>
-    <param-value>gov.geoplatform.uasdm.SpringAppConfig</param-value>
+    <param-value>gov.geoplatform.uasdm.config.SpringAppConfig</param-value>
   </context-param>
 
   <listener>
@@ -138,10 +138,6 @@
 
   <listener>
     <listener-class>net.geoprism.SchedulerContextListener</listener-class>
-  </listener>
-
-  <listener>
-    <listener-class>gov.geoplatform.uasdm.index.IndexContextListener</listener-class>
   </listener>
 
   <listener>

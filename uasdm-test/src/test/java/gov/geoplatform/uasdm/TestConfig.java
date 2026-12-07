@@ -3,6 +3,7 @@ package gov.geoplatform.uasdm;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 
+import gov.geoplatform.uasdm.config.SpringAppConfig;
 import gov.geoplatform.uasdm.mock.MockIndex;
 import gov.geoplatform.uasdm.mock.MockODMService;
 import gov.geoplatform.uasdm.odm.ODMServiceIF;
