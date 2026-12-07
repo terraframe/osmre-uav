@@ -67,13 +67,11 @@ import gov.geoplatform.uasdm.graph.Sensor;
 import gov.geoplatform.uasdm.graph.UAV;
 import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.mock.MockIndex;
-import gov.geoplatform.uasdm.mock.MockODMService;
-import gov.geoplatform.uasdm.mock.MockRemoteFileService;
-import gov.geoplatform.uasdm.odm.ODMFacade;
 import gov.geoplatform.uasdm.odm.ODMStatusServer;
 import gov.geoplatform.uasdm.odm.OnceTaskService;
 import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.service.IndexService;
+import gov.geoplatform.uasdm.service.MockRemoteFileService;
 import net.geoprism.GeoprismUser;
 import net.geoprism.GeoprismUserQuery;
 import net.geoprism.gis.geoserver.GeoserverFacade;
@@ -225,9 +223,8 @@ abstract public class TestDataSet
   public void setUpSuiteData()
   {
     // Setup mock services
-    RemoteFileFacade.setService(new MockRemoteFileService());
+    ((MockRemoteFileService) RemoteFileFacade.getService()).clear();
     IndexService.setIndex(new MockIndex());
-    ODMFacade.setService(new MockODMService());
     ODMStatusServer.setService(new OnceTaskService());
 
     TestDataSet.deleteAllSchedulerData();
@@ -270,7 +267,7 @@ abstract public class TestDataSet
     setUpAfterApply();
 
     // Reset mock services
-    RemoteFileFacade.setService(new MockRemoteFileService());
+    ((MockRemoteFileService) RemoteFileFacade.getService()).clear();
     IndexService.setIndex(new MockIndex());
   }
 

@@ -22,21 +22,16 @@ import org.json.JSONObject;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.AbstractSpringTest;
 import gov.geoplatform.uasdm.GenericException;
 import gov.geoplatform.uasdm.InstanceTestClassListener;
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
 import gov.geoplatform.uasdm.model.Page;
 import org.junit.Assert;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
-public class PlatformTest implements InstanceTestClassListener
+public class PlatformTest extends AbstractSpringTest implements InstanceTestClassListener
 {
   private static PlatformManufacturer manufacturer;
 

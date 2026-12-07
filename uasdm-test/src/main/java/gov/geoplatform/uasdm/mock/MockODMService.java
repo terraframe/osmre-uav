@@ -18,7 +18,6 @@ package gov.geoplatform.uasdm.mock;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
-import com.runwaysdk.resource.ApplicationFileResource;
 import com.runwaysdk.resource.ApplicationResource;
 import com.runwaysdk.resource.ArchiveFileResource;
 import com.runwaysdk.resource.CloseableFile;

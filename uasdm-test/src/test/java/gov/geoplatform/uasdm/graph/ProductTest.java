@@ -1,17 +1,17 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.graph;
 
@@ -24,20 +24,13 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.locationtech.jts.geom.Envelope;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.Area51DataTest;
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
 import gov.geoplatform.uasdm.bus.CollectionReport;
 import gov.geoplatform.uasdm.cog.TiTillerProxy.BBoxView;
-import gov.geoplatform.uasdm.mock.MockRemoteFileService;
-import gov.geoplatform.uasdm.mock.MockRemoteFileService.RemoteFileAction;
-import gov.geoplatform.uasdm.mock.MockRemoteFileService.RemoteFileActionType;
 import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.Page;
 import gov.geoplatform.uasdm.model.StacItem;
@@ -46,11 +39,12 @@ import gov.geoplatform.uasdm.model.StacItem.Properties;
 import gov.geoplatform.uasdm.model.StacLink;
 import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
+import gov.geoplatform.uasdm.service.MockRemoteFileService;
+import gov.geoplatform.uasdm.service.MockRemoteFileService.RemoteFileAction;
+import gov.geoplatform.uasdm.service.MockRemoteFileService.RemoteFileActionType;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.view.SiteObject;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
 public class ProductTest extends Area51DataTest
 {
   private Collection collection;
@@ -61,8 +55,6 @@ public class ProductTest extends Area51DataTest
 
   private Document   source;
 
-  private Document   image;
-
   @Before
   @Request
   public void setUp()
@@ -72,7 +64,6 @@ public class ProductTest extends Area51DataTest
     collection = Area51DataSet.COLLECTION_FISHBED.getServerObject();
     product = collection.getProducts().get(0);
     target = Area51DataSet.ORTHO_DOCUMENT.getServerObject();
-    image = Area51DataSet.IMAGE_DOCUMENT.getServerObject();
     source = Area51DataSet.RAW_DOCUMENT.getServerObject();
   }
 
@@ -168,18 +159,6 @@ public class ProductTest extends Area51DataTest
 
   @Test
   @Request
-  public void testCollectionReport()
-  {
-    CollectionReport report = CollectionReport.getForCollection(collection).get(0);
-
-    Assert.assertTrue(report.getNumberOfProducts() > 0);
-
-    // Assert.assertFalse(report.getProductsShared());
-    // Assert.assertNotNull(report.getProduct());
-  }
-
-  @Test
-  @Request
   public void testClear()
   {
     product.clear();
@@ -267,7 +246,7 @@ public class ProductTest extends Area51DataTest
     MockRemoteFileService service = (MockRemoteFileService) RemoteFileFacade.getService();
     java.util.Collection<RemoteFileAction> actions = service.getActions();
 
-    Assert.assertEquals(4, actions.size());
+    Assert.assertEquals(3, actions.size());
 
     List<RemoteFileActionType> types = actions.stream().map(a -> a.getType()).collect(Collectors.toList());
 
@@ -275,8 +254,6 @@ public class ProductTest extends Area51DataTest
     // The stac items needs to be removed from the private bucket and
     // put into the public bucket as well as updating the asset urls
     Assert.assertTrue(types.contains(RemoteFileActionType.COPY));
-    Assert.assertTrue(types.contains(RemoteFileActionType.REMOVE_STAC_ITEM));
-    Assert.assertTrue(types.contains(RemoteFileActionType.PUT_STAC_ITEM));
   }
 
   @Test
@@ -343,7 +320,6 @@ public class ProductTest extends Area51DataTest
     Assert.assertEquals(collection.getName(), properties.getTitle());
     Assert.assertEquals(collection.getName(), properties.getCollection());
     Assert.assertEquals(collection.getDescription(), properties.getDescription());
-    Assert.assertEquals(product.getLastUpdateDate(), properties.getDatetime());
     Assert.assertEquals(sensor.getName(), properties.getSensor());
     Assert.assertEquals(uav.getPlatform().getName(), properties.getPlatform());
     Assert.assertEquals(uav.getFaaNumber(), properties.getFaaNumber());

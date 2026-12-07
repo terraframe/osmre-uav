@@ -35,6 +35,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 import com.opencsv.exceptions.CsvValidationException;
 import com.runwaysdk.dataaccess.ProgrammingErrorException;
@@ -53,9 +54,10 @@ import gov.geoplatform.uasdm.odm.ODMProcessConfiguration.Quality;
 import gov.geoplatform.uasdm.processing.geolocation.ODMGeoLocationProcessConverter;
 import gov.geoplatform.uasdm.resource.LoggingCloseableFile;
 
+@Service
 public class ODMService implements ODMServiceIF
 {
-  private static HTTPConnector connector;
+  private HTTPConnector        connector;
 
   private static final Logger  logger = LoggerFactory.getLogger(ODMService.class);
 

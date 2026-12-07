@@ -1,17 +1,17 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.graph;
 
@@ -84,10 +84,12 @@ import gov.geoplatform.uasdm.remote.BasicFileMetadata;
 import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
 import gov.geoplatform.uasdm.remote.s3.InputStreamObjectWrapper;
+import gov.geoplatform.uasdm.service.TiTillerFactoryService;
 import gov.geoplatform.uasdm.view.AttributeType;
 import gov.geoplatform.uasdm.view.SiteObject;
 import gov.geoplatform.uasdm.view.SiteObjectsResultSet;
 import net.geoprism.GeoprismUser;
+import net.geoprism.spring.core.ApplicationContextHolder;
 
 public class Collection extends CollectionBase implements ImageryComponent, CollectionIF
 {
@@ -180,11 +182,9 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
   {
     ComponentHasDocumentQuery query = new ComponentHasDocumentQuery(this, Collection.RAW);
 
-    return query.getDocuments().stream()
-        .map(document -> (DocumentIF) document)
-        .collect(Collectors.toList());
+    return query.getDocuments().stream().map(document -> (DocumentIF) document).collect(Collectors.toList());
   }
-  
+
   public Long getRawCount()
   {
     ComponentHasDocumentQuery query = new ComponentHasDocumentQuery(this, Collection.RAW);
@@ -195,7 +195,7 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
   public CollectionFormat getFormat()
   {
     var metadata = this.getMetadata().orElse(null);
-    
+
     if (metadata != null && metadata.getFormat() != null)
       return metadata.getFormat();
 
@@ -206,18 +206,18 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
     return CollectionFormat.valueOf(this.getSCollectionFormat());
   }
 
-//  public void setFormat(CollectionFormat format)
-//  {
-//    this.setSCollectionFormat(format == null ? null : format.name());
-//  }
-//
-//  public void setFormat(String format)
-//  {
-//    if (format != null)
-//      CollectionFormat.valueOf(format); // validate
-//
-//    this.setSCollectionFormat(format);
-//  }
+  // public void setFormat(CollectionFormat format)
+  // {
+  // this.setSCollectionFormat(format == null ? null : format.name());
+  // }
+  //
+  // public void setFormat(String format)
+  // {
+  // if (format != null)
+  // CollectionFormat.valueOf(format); // validate
+  //
+  // this.setSCollectionFormat(format);
+  // }
 
   @Override
   public UasComponent createDefaultChild()
@@ -366,9 +366,12 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
     // @see https://github.com/OpenDroneMap/ODM/issues/1658
     if (this.isMultiSpectral() && key.matches(Product.THUMBNAIL_ORTHO_PNG_REGEX))
     {
+      TiTillerFactoryService service = ApplicationContextHolder.getBean(TiTillerFactoryService.class);
+      TiTillerProxy proxy = service.create();
+
       Product product = this.getProducts().get(0); // TODO : This might be the
-                                                   // wrong product...
-      InputStream is = new TiTillerProxy().getCogPreview(product, product.getMappableOrtho().get(), new CogPreviewParams(250, 250));
+      // wrong product...
+      InputStream is = proxy.getCogPreview(product, product.getMappableOrtho().get(), new CogPreviewParams(250, 250));
 
       try
       {
@@ -786,7 +789,6 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
     return product;
   }
 
-  
   public static java.util.Collection<CollectionIF> getMissingMetadata(Integer pageNumber, Integer pageSize)
   {
     SingleActor singleActor = GeoprismUser.getCurrentUser();
@@ -882,7 +884,7 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
 
     return component.getOid();
   }
-  
+
   @Override
   public List<ComponentImageSet> getDerivedImageSets(String sortField, String sortOrder)
   {

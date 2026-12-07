@@ -23,23 +23,18 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.AbstractSpringTest;
 import gov.geoplatform.uasdm.InstanceTestClassListener;
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
 import gov.geoplatform.uasdm.Util;
 import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.test.TestDataSet;
 import net.geoprism.GeoprismUser;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
-public class ChildrenQueryTest implements InstanceTestClassListener
+public class ChildrenQueryTest extends AbstractSpringTest implements InstanceTestClassListener
 {
   private static Area51DataSet testData;
 

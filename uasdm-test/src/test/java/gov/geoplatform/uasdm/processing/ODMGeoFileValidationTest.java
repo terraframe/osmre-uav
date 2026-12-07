@@ -15,127 +15,312 @@
  */
 package gov.geoplatform.uasdm.processing;
 
-import java.util.TreeSet;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
-import org.apache.commons.lang.StringUtils;
+import org.junit.Assert;
+import org.junit.Rule;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.test.context.ContextConfiguration;
+import org.junit.rules.TemporaryFolder;
 
-import com.runwaysdk.resource.ArchiveFileResource;
-import com.runwaysdk.resource.CloseableFile;
+import com.runwaysdk.resource.ApplicationFileResource;
 import com.runwaysdk.resource.FileResource;
 
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
-import gov.geoplatform.uasdm.odm.ODMFacade.ODMProcessingPayload;
+import gov.geoplatform.uasdm.AbstractSpringTest;
 import gov.geoplatform.uasdm.odm.ODMProcessConfiguration.FileFormat;
 import gov.geoplatform.uasdm.processing.geolocation.GeoLocationFileInvalidFormatException;
 import gov.geoplatform.uasdm.processing.geolocation.GeoLocationFileValidator;
+import gov.geoplatform.uasdm.processing.geolocation.GeoLocationValidationMessage;
 import gov.geoplatform.uasdm.processing.geolocation.GeoLocationValidationResults;
+import gov.geoplatform.uasdm.processing.geolocation.ODMGeoLocationFileValidator;
+import gov.geoplatform.uasdm.processing.geolocation.ValidationErrorType;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
-public class ODMGeoFileValidationTest
+public class ODMGeoFileValidationTest extends AbstractSpringTest
 {
-  @Test
-  public void testValidate()
-  {
-    ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
+  private static final String HEADER = "EPSG:4326";
 
-    payload.addImage("DSC00001.jpg", 10L);
-    payload.addImage("DSC00002.jpg", 10L);
-    payload.addImage("DSC00003.jpg", 10L);
+  private static final Set<String> IMAGES = new HashSet<>(Arrays.asList("DSC00001.jpg", "DSC00002.jpg", "DSC00003.jpg"));
 
-    payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg    -092.5672988  47.6537057    0589.32\nDSC00002.jpg   -092.5672988  47.6537057    0589.32\nDSC00003.jpg   -092.5672988  47.6537057    0589.32");
-    validateThrowErrors(payload);
-  }
+  @Rule
+  public TemporaryFolder tempFolder = new TemporaryFolder();
 
   @Test
-  public void testValidateWhitespace()
+  public void testValidFile() throws IOException
   {
-    ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg -092.5672988 47.6537057 0589.32", //
+        "DSC00002.jpg -092.5672988 47.6537057 0589.32", //
+        "DSC00003.jpg -092.5672988 47.6537057 0589.32");
 
-    payload.addImage("DSC00001.jpg", 10L);
-    payload.addImage("DSC00002.jpg", 10L);
-    payload.addImage("DSC00003.jpg", 10L);
+    assertClean(results);
+  }
 
-    payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg	-092.5672988   47.6537057	0589.32\nDSC00002.jpg   -092.5672988  47.6537057	0589.32\nDSC00003.jpg   -092.5672988  47.6537057	0589.32");
-    validateThrowErrors(payload);
+  @Test
+  public void testValidFileMixedWhitespace() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg\t-092.5672988   47.6537057\t0589.32", //
+        "DSC00002.jpg   -092.5672988  47.6537057\t0589.32", //
+        "DSC00003.jpg \t -092.5672988 \t 47.6537057 0589.32");
+
+    assertClean(results);
+  }
+
+  @Test
+  public void testValidFileAllOptionalColumns() throws IOException
+  {
+    // image lon lat alt omega phi kappa horz_accuracy vert_accuracy extras
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg -92.5 47.6 589.32 1.0 2.0 3.0 0.5 0.7 extras-are-ignored", //
+        "DSC00002.jpg -92.5 47.6 589.32 1.0 2.0 3.0 0.5 0.7", //
+        "DSC00003.jpg -92.5 47.6");
+
+    assertClean(results);
+  }
+
+  @Test
+  public void testHeaderWithSurroundingWhitespace() throws IOException
+  {
+    GeoLocationValidationResults results = validate("  EPSG:4326  ", //
+        "DSC00001.jpg -92.5 47.6 589.32", //
+        "DSC00002.jpg -92.5 47.6 589.32", //
+        "DSC00003.jpg -92.5 47.6 589.32");
+
+    assertClean(results);
+  }
+
+  @Test
+  public void testImageNamesAreCaseInsensitive() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "dsc00001.JPG -92.5 47.6 589.32", //
+        "Dsc00002.Jpg -92.5 47.6 589.32", //
+        "DSC00003.JPG -92.5 47.6 589.32");
+
+    assertClean(results);
+  }
+
+  @Test
+  public void testCoordinateBoundariesAreInclusive() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg 180 90 0", //
+        "DSC00002.jpg -180 -90 0", //
+        "DSC00003.jpg 0 0 0");
+
+    assertClean(results);
+  }
+
+  @Test
+  public void testMissingSrsHeader() throws IOException
+  {
+    GeoLocationValidationResults results = validate( //
+        "DSC00001.jpg -92.5 47.6 589.32", //
+        "DSC00002.jpg -92.5 47.6 589.32", //
+        "DSC00003.jpg -92.5 47.6 589.32");
+
+    Assert.assertTrue(results.hasErrors());
+    assertTypes(results.getErrors(), ValidationErrorType.INVALID_SRS);
+
+    // The first line is consumed as the header, so its image is never
+    // referenced
+    assertTypes(results.getWarnings(), ValidationErrorType.IMAGE_NOT_REFERENCED);
+    Assert.assertTrue(results.getWarnings().get(0).getMessage().contains("DSC00001.jpg"));
+  }
+
+  @Test
+  public void testWrongSrsHeader() throws IOException
+  {
+    GeoLocationValidationResults results = validate("EPSG:3857", //
+        "DSC00001.jpg -92.5 47.6 589.32", //
+        "DSC00002.jpg -92.5 47.6 589.32", //
+        "DSC00003.jpg -92.5 47.6 589.32");
+
+    assertTypes(results.getErrors(), ValidationErrorType.INVALID_SRS);
+    Assert.assertFalse(results.hasWarnings());
+  }
+
+  @Test
+  public void testMissingValues() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg -92.5 47.6 589.32", //
+        "DSC00002.jpg -92.5", //
+        "DSC00003.jpg -92.5 47.6 589.32");
+
+    assertTypes(results.getErrors(), ValidationErrorType.MISSING_VALUES);
+    Assert.assertEquals(ValidationErrorType.MISSING_VALUES.format(3, 3), results.getErrors().get(0).getMessage());
+    Assert.assertFalse(results.hasWarnings());
+  }
+
+  @Test
+  public void testLongitudeOutOfBounds() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg -0192.5672988 47.6537057 0589.32", //
+        "DSC00002.jpg 180.0001 47.6537057 0589.32", //
+        "DSC00003.jpg -92.5672988 47.6537057 0589.32");
+
+    assertTypes(results.getErrors(), ValidationErrorType.LONGITUDE_OUT_OF_BOUNDS, ValidationErrorType.LONGITUDE_OUT_OF_BOUNDS);
+    Assert.assertEquals(ValidationErrorType.LONGITUDE_OUT_OF_BOUNDS.format(2), results.getErrors().get(0).getMessage());
+    Assert.assertEquals(ValidationErrorType.LONGITUDE_OUT_OF_BOUNDS.format(3), results.getErrors().get(1).getMessage());
+  }
+
+  @Test
+  public void testLatitudeOutOfBounds() throws IOException
+  {
+    // Lat and lon swapped on the first row: lon is in range, lat is not
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg 47.6537057 -092.5672988 0589.32", //
+        "DSC00002.jpg -92.5672988 90.0001 0589.32", //
+        "DSC00003.jpg -92.5672988 47.6537057 0589.32");
+
+    assertTypes(results.getErrors(), ValidationErrorType.LATITUDE_OUT_OF_BOUNDS, ValidationErrorType.LATITUDE_OUT_OF_BOUNDS);
+    Assert.assertEquals(ValidationErrorType.LATITUDE_OUT_OF_BOUNDS.format(2), results.getErrors().get(0).getMessage());
+    Assert.assertEquals(ValidationErrorType.LATITUDE_OUT_OF_BOUNDS.format(3), results.getErrors().get(1).getMessage());
+  }
+
+  @Test
+  public void testNonNumericLongitude() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg abc 47.6 589.32", //
+        "DSC00002.jpg -92.5 47.6 589.32", //
+        "DSC00003.jpg -92.5 47.6 589.32");
+
+    assertTypes(results.getErrors(), ValidationErrorType.NON_NUMERIC_LONGITUDE);
+    Assert.assertEquals(ValidationErrorType.NON_NUMERIC_LONGITUDE.format(2), results.getErrors().get(0).getMessage());
+  }
+
+  @Test
+  public void testNonNumericLatitude() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg -92.5 47.6 589.32", //
+        "DSC00002.jpg -92.5 N47.6 589.32", //
+        "DSC00003.jpg -92.5 47.6 589.32");
+
+    assertTypes(results.getErrors(), ValidationErrorType.NON_NUMERIC_LATITUDE);
+    Assert.assertEquals(ValidationErrorType.NON_NUMERIC_LATITUDE.format(3), results.getErrors().get(0).getMessage());
+  }
+
+  @Test
+  public void testNonNumericOptionalValues() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg -92.5 47.6 589.32m", //
+        "DSC00002.jpg -92.5 47.6 589.32 1.0 2.0 3.0 0.5 high", //
+        "DSC00003.jpg -92.5 47.6 589.32 1.0 2.0 3.0 0.5 0.7 not-validated");
+
+    assertTypes(results.getErrors(), ValidationErrorType.NON_NUMERIC_VALUE, ValidationErrorType.NON_NUMERIC_VALUE);
+    Assert.assertEquals(ValidationErrorType.NON_NUMERIC_VALUE.format(2), results.getErrors().get(0).getMessage());
+    Assert.assertEquals(ValidationErrorType.NON_NUMERIC_VALUE.format(3), results.getErrors().get(1).getMessage());
+  }
+
+  @Test
+  public void testImageNotFoundIsWarning() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg -92.5 47.6 589.32", //
+        "DSC00002.jpg -92.5 47.6 589.32", //
+        "DSC00003.jpg -92.5 47.6 589.32", //
+        "DSC00004.jpg -92.5 47.6 589.32");
+
+    Assert.assertFalse(results.hasErrors());
+    assertTypes(results.getWarnings(), ValidationErrorType.IMAGE_NOT_FOUND);
+    Assert.assertEquals(ValidationErrorType.IMAGE_NOT_FOUND.format(5, "DSC00004.jpg"), results.getWarnings().get(0).getMessage());
+  }
+
+  @Test
+  public void testImageNotReferencedIsWarning() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "dsc00001.jpg -92.5 47.6 589.32", //
+        "DSC00003.jpg -92.5 47.6 589.32");
+
+    Assert.assertFalse(results.hasErrors());
+    assertTypes(results.getWarnings(), ValidationErrorType.IMAGE_NOT_REFERENCED);
+
+    // The message uses the image's name as it appears in the collection
+    Assert.assertEquals(ValidationErrorType.IMAGE_NOT_REFERENCED.format("DSC00002.jpg"), results.getWarnings().get(0).getMessage());
+  }
+
+  @Test
+  public void testHeaderOnly() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER);
+
+    Assert.assertFalse(results.hasErrors());
+    Assert.assertEquals(IMAGES.size(), results.getWarnings().size());
+    Assert.assertTrue(results.getWarnings().stream().allMatch(w -> w.getType() == ValidationErrorType.IMAGE_NOT_REFERENCED));
+  }
+
+  @Test
+  public void testMultipleProblemsAreAllReported() throws IOException
+  {
+    GeoLocationValidationResults results = validate(HEADER, //
+        "DSC00001.jpg 200 47.6 589.32", //
+        "DSC00002.jpg -92.5 -95 589.32", //
+        "DSC00005.jpg -92.5 47.6 alt");
+
+    assertTypes(results.getErrors(), ValidationErrorType.LONGITUDE_OUT_OF_BOUNDS, ValidationErrorType.LATITUDE_OUT_OF_BOUNDS, ValidationErrorType.NON_NUMERIC_VALUE);
+    Assert.assertTrue(results.hasType(ValidationErrorType.IMAGE_NOT_FOUND));
+    Assert.assertTrue(results.hasType(ValidationErrorType.IMAGE_NOT_REFERENCED));
+    Assert.assertEquals(2, results.getWarnings().size());
+  }
+
+  @Test
+  public void testStaticValidateDispatchesToOdmValidator() throws IOException
+  {
+    ApplicationFileResource resource = write(HEADER, //
+        "DSC00001.jpg -92.5 47.6 589.32", //
+        "DSC00002.jpg -92.5 47.6 589.32", //
+        "DSC00003.jpg 47.6 -92.5 589.32");
+
+    GeoLocationValidationResults results = GeoLocationFileValidator.validate(FileFormat.ODM, resource, IMAGES);
+
+    assertTypes(results.getErrors(), ValidationErrorType.LATITUDE_OUT_OF_BOUNDS);
   }
 
   @Test(expected = GeoLocationFileInvalidFormatException.class)
-  public void testNoEPSG()
+  public void testUnreadableFile()
   {
-    ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
+    File missing = new File(tempFolder.getRoot(), "does-not-exist.txt");
 
-    payload.addImage("DSC00001.jpg", 10L);
-    payload.addImage("DSC00002.jpg", 10L);
-    payload.addImage("DSC00003.jpg", 10L);
-
-    payload.setGeoLocationFile("DSC00001.jpg    -092.5672988   47.6537057   0589.32\\nDSC00002.jpg   -092.5672988  47.6537057    0589.32\\nDSC00003.jpg   -092.5672988   47.6537057   0589.32");
-    validateThrowErrors(payload);
+    new ODMGeoLocationFileValidator(FileFormat.ODM, new FileResource(missing), IMAGES).validate();
   }
 
-  @Test(expected = GeoLocationFileInvalidFormatException.class)
-  public void testValidateBadCase()
+  private GeoLocationValidationResults validate(String... lines) throws IOException
   {
-    ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
-
-    payload.addImage("DSC00001.jpg", 10L);
-    payload.addImage("DSC00002.jpg", 10L);
-    payload.addImage("DSC00003.jpg", 10L);
-
-    payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg -092.5672988 47.6537057 0589.32\nDSC00002.jpg -092.5672988 47.6537057 0589.32\nDSC00003.jpg -092.5672988 47.6537057 0589.32");
-    validateThrowErrors(payload);
+    return new ODMGeoLocationFileValidator(FileFormat.ODM, write(lines), IMAGES).validate();
   }
 
-  /*
-   * @Test(expected = GeoLocationFileInvalidFormatException.class) public void
-   * testValidateMissingFile() { ODMProcessingPayload payload = new
-   * ODMProcessingPayload(new CloseableFile(""));
-   * 
-   * payload.addImage("DSC00001.jpg", 10L); payload.addImage("DSC00002.jpg",
-   * 10L); payload.addImage("DSC00003.jpg", 10L);
-   * 
-   * payload.
-   * setGeoLocationFile("DSC00001.jpg 47.6537057 -092.5672988 0589.32\nDSC00002.jpg 47.6537057 -092.5672988 0589.32"
-   * ); GeoLocationFileValidator.validate(FileFormat.RX1R2, payload); }
-   */
-
-  @Test(expected = GeoLocationFileInvalidFormatException.class)
-  public void testValidateLatBounds()
+  private ApplicationFileResource write(String... lines) throws IOException
   {
-    ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
+    File file = tempFolder.newFile();
 
-    payload.addImage("DSC00001.jpg", 10L);
-    payload.addImage("DSC00002.jpg", 10L);
-    payload.addImage("DSC00003.jpg", 10L);
+    Files.write(file.toPath(), String.join("\n", lines).getBytes(StandardCharsets.UTF_8));
 
-    payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg -092.5672988 47.6537057 0589.32\nDSC00002.jpg 47.6537057 -092.5672988 0589.32\nDSC00003.jpg 47.6537057 -092.5672988 0589.32");
-    validateThrowErrors(payload);
+    return new FileResource(file);
   }
 
-  @Test(expected = GeoLocationFileInvalidFormatException.class)
-  public void testValidateLongBounds()
+  private void assertClean(GeoLocationValidationResults results)
   {
-    ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
-
-    payload.addImage("DSC00001.jpg", 10L);
-    payload.addImage("DSC00002.jpg", 10L);
-    payload.addImage("DSC00003.jpg", 10L);
-
-    payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg -0192.5672988 47.6537057 0589.32\nDSC00002.jpg -092.5672988 47.6537057 0589.32\nDSC00003.jpg -092.567298847.6537057  0589.32");
-    validateThrowErrors(payload);
+    Assert.assertFalse("Unexpected errors: " + results.getErrors(), results.hasErrors());
+    Assert.assertFalse("Unexpected warnings: " + results.getWarnings(), results.hasWarnings());
   }
 
-  private void validateThrowErrors(ODMProcessingPayload payload)
+  private void assertTypes(List<GeoLocationValidationMessage> messages, ValidationErrorType... expected)
   {
-    GeoLocationValidationResults results = GeoLocationFileValidator.validate(FileFormat.ODM, payload.getArchive(), new TreeSet<>());
+    List<ValidationErrorType> actual = messages.stream().map(GeoLocationValidationMessage::getType).collect(Collectors.toList());
 
-    if (results.hasErrors())
-    {
-      throw new GeoLocationFileInvalidFormatException(StringUtils.join(results.getErrors(), ", "));
-    }
+    Assert.assertEquals(Arrays.asList(expected), actual);
   }
 }

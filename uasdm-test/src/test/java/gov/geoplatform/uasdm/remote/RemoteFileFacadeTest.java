@@ -25,30 +25,24 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.AppProperties;
 import gov.geoplatform.uasdm.Area51DataTest;
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.Document;
 import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.mock.MockRemoteFileMetadata;
-import gov.geoplatform.uasdm.mock.MockRemoteFileService;
-import gov.geoplatform.uasdm.mock.MockRemoteFileService.RemoteFileAction;
-import gov.geoplatform.uasdm.mock.MockRemoteFileService.RemoteFileActionType;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.processing.InMemoryMonitor;
+import gov.geoplatform.uasdm.service.MockRemoteFileService;
+import gov.geoplatform.uasdm.service.MockRemoteFileService.RemoteFileAction;
+import gov.geoplatform.uasdm.service.MockRemoteFileService.RemoteFileActionType;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.view.SiteObject;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
 public class RemoteFileFacadeTest extends Area51DataTest
 {
   private Product               product;

@@ -17,20 +17,15 @@ package gov.geoplatform.uasdm.tile;
 
 import org.junit.Assert;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.query.QueryFactory;
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.AbstractSpringTest;
 import gov.geoplatform.uasdm.LPGGeometry.PostgisVectorTileBuilder;
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
 import net.geoprism.graph.LabeledPropertyGraphSynchronizationQuery;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
-public class VectorTileBuilderTest
+public class VectorTileBuilderTest extends AbstractSpringTest
 {
   @Test
   @Request

@@ -48,7 +48,10 @@ import net.geoprism.spring.web.JsonExceptionHandler;
     "net.geoprism.rbac", //
     "net.geoprism.registry.spring", //
     "net.geoprism.spring", //
+    "gov.geoplatform.uasdm.cog",
     "gov.geoplatform.uasdm.controller", //
+    "gov.geoplatform.uasdm.odm",
+    "gov.geoplatform.uasdm.remote",
     "gov.geoplatform.uasdm.service",
     "gov.geoplatform.uasdm.processing",
     "gov.geoplatform.uasdm.service.business",

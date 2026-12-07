@@ -18,19 +18,14 @@ package gov.geoplatform.uasdm.graph;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.session.Request;
 
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
+import gov.geoplatform.uasdm.AbstractSpringTest;
 import gov.geoplatform.uasdm.model.Page;
 import org.junit.Assert;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
-public class PlatformTypeTest
+public class PlatformTypeTest extends AbstractSpringTest
 {
 
   @Test

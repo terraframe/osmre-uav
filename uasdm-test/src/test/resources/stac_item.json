@@ -118,14 +118,13 @@
 		"properties": {
 			"datetime": "2021-09-17T00:00:00Z",
 			"mission": "Test Miission",
-			"site": "Marble",
-			"serialNumber": "RGB",
-			"project": "Testing",
-			"sensor": "Sensor 1",
-			"collection": "collection 2",
+			"geoplatform:site": "Marble",
+			"geoplatform:serial_number": "RGB",
+			"geoplatform:project": "Testing",
+			"geoplatform:sensor": "Sensor 1",
+			"geoplatform:collection": "collection 2",
 			"title": "collection 2",
-			"updated": "2021-09-20T17:38:41.000+00:00",
 			"platform": "Platform 1",
-			"faaNumber": "RGB"
+			"geoplatform:faa_number": "RGB"
 		}
 	}

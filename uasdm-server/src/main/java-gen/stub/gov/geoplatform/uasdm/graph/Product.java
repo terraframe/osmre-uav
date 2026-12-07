@@ -1,17 +1,17 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.graph;
 
@@ -89,6 +89,7 @@ import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
 import gov.geoplatform.uasdm.remote.s3.S3RemoteFileService;
 import gov.geoplatform.uasdm.service.IndexService;
+import gov.geoplatform.uasdm.service.TiTillerFactoryService;
 import gov.geoplatform.uasdm.service.business.IDMHierarchyTypeSnapshotBusinessService;
 import gov.geoplatform.uasdm.service.request.IDMLabeledPropertyGraphSynchronizationService;
 import gov.geoplatform.uasdm.view.CollectionCriteria;
@@ -126,7 +127,7 @@ public class Product extends ProductBase implements ProductIF
   public static final String  MAPPABLE_DEM_REGEX        = ".*\\/" + ODMZipPostProcessor.DEM_GDAL + "\\/[^\\/]+" + CogTifProcessor.COG_EXTENSION.replaceAll("\\.", "\\\\.");
 
   public static final String  GEO_LOCATION_FILE         = "geo.txt";
-  
+
   public static final String  GCP_FILE                  = "gcp_list.txt";
 
   private static final Logger logger                    = LoggerFactory.getLogger(Product.class);
@@ -234,8 +235,10 @@ public class Product extends ProductBase implements ProductIF
     {
       CollectionIF col = ( (CollectionIF) component );
 
-      for (ProductIF prod : col.getProducts()) {
-        if (!prod.getOid().equals(this.getOid())) {
+      for (ProductIF prod : col.getProducts())
+      {
+        if (!prod.getOid().equals(this.getOid()))
+        {
           Product newPrimary = (Product) prod;
           newPrimary.setPrimary(true);
           newPrimary.apply();
@@ -895,10 +898,14 @@ public class Product extends ProductBase implements ProductIF
             String rootPath = FilenameUtils.getPath(document.getS3location());
             String baseName = FilenameUtils.getBaseName(document.getName());
 
-            try {
+            try
+            {
               RemoteFileFacade.copyObject(rootPath + "thumbnails/" + baseName + ".png", AppProperties.getBucketName(), rootPath + "thumbnails/" + baseName + ".png", AppProperties.getPublicBucketName());
-            } catch (NoSuchKeyException ex) {
-              // Thumbnails, while important, are not important enough to fail the entire publishing job
+            }
+            catch (NoSuchKeyException ex)
+            {
+              // Thumbnails, while important, are not important enough to fail
+              // the entire publishing job
               logger.error("Error encountered whilst publishing thumbnail for product [" + this.getOid() + "].", ex);
             }
           }
@@ -916,10 +923,14 @@ public class Product extends ProductBase implements ProductIF
             String rootPath = FilenameUtils.getPath(document.getS3location());
             String baseName = FilenameUtils.getBaseName(document.getName());
 
-            try {
+            try
+            {
               RemoteFileFacade.deleteObject(rootPath + "thumbnails/" + baseName + ".png", AppProperties.getPublicBucketName());
-            } catch (NoSuchKeyException ex) {
-              // Thumbnails, while important, are not important enough to fail the entire publishing job
+            }
+            catch (NoSuchKeyException ex)
+            {
+              // Thumbnails, while important, are not important enough to fail
+              // the entire publishing job
               logger.error("Error encountered whilst unpublishing thumbnail for product [" + this.getOid() + "].", ex);
             }
           }
@@ -1173,7 +1184,9 @@ public class Product extends ProductBase implements ProductIF
     {
       try
       {
-        TiTillerProxy proxy = new TiTillerProxy();
+        TiTillerFactoryService service = ApplicationContextHolder.getBean(TiTillerFactoryService.class);
+        TiTillerProxy proxy = service.create();
+
         TitilerCogStatistics stats = proxy.getCogStatistics(location);
 
         if (stats != null)

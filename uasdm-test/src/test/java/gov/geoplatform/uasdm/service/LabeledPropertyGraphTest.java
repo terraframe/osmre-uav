@@ -21,9 +21,7 @@ import java.util.List;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.business.graph.EdgeObject;
 import com.runwaysdk.business.graph.GraphQuery;
@@ -33,8 +31,6 @@ import com.runwaysdk.system.metadata.MdEdge;
 import com.runwaysdk.system.metadata.MdVertex;
 
 import gov.geoplatform.uasdm.Area51DataTest;
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
 import gov.geoplatform.uasdm.graph.SynchronizationEdge;
 import gov.geoplatform.uasdm.mock.MockRegistryConnectionBuilder;
 import net.geoprism.graph.GeoObjectTypeSnapshot;
@@ -47,8 +43,6 @@ import net.geoprism.registry.lpg.adapter.RegistryConnectorIF;
 import net.geoprism.registry.service.business.LabeledPropertyGraphSynchronizationBusinessServiceIF;
 import net.geoprism.registry.service.business.LabeledPropertyGraphTypeVersionBusinessServiceIF;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
 public class LabeledPropertyGraphTest extends Area51DataTest
 {
   @Autowired

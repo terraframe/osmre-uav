@@ -15,8 +15,6 @@
  */
 package gov.geoplatform.uasdm.odm;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -41,7 +39,7 @@ import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.odm.ODMProcessConfiguration.FileFormat;
 import gov.geoplatform.uasdm.processing.RadiometricImageryPreProcessor;
-import gov.geoplatform.uasdm.processing.geolocation.RX1R2GeoFileConverter;
+import net.geoprism.spring.core.ApplicationContextHolder;
 
 public class ODMFacade
 {
@@ -119,26 +117,28 @@ public class ODMFacade
     }
   }
 
-  private static ODMServiceIF service = new ODMService();
-
-  public synchronized static void setService(ODMServiceIF service)
+  /**
+   * Static access to the ODMServiceIF bean for callers which are not managed by
+   * Spring. Spring beans should inject ODMServiceIF directly instead.
+   */
+  public static ODMServiceIF getService()
   {
-    ODMFacade.service = service;
+    return ApplicationContextHolder.getBean(ODMServiceIF.class);
   }
 
   public static TaskOutputResponse taskOutput(String uuid)
   {
-    return service.taskOutput(uuid);
+    return getService().taskOutput(uuid);
   }
 
   public static TaskRemoveResponse taskRemove(String uuid)
   {
-    return service.taskRemove(uuid);
+    return getService().taskRemove(uuid);
   }
 
   public static CloseableFile taskDownload(String uuid)
   {
-    return service.taskDownload(uuid);
+    return getService().taskDownload(uuid);
   }
 
   /*
@@ -150,27 +150,27 @@ public class ODMFacade
    */
   public static NewResponse taskNew(ArchiveFileResource images, boolean isMultispectral, ODMProcessConfiguration configuration, Collection col, AbstractWorkflowTask task)
   {
-    return service.taskNew(images, isMultispectral, configuration, col, task);
+    return getService().taskNew(images, isMultispectral, configuration, col, task);
   }
 
   public static NewResponse taskNewInit(Collection collection, int imagesCount, boolean isMultispectral, ODMProcessConfiguration configuration)
   {
-    return service.taskNewInit(collection, imagesCount, isMultispectral, configuration);
+    return getService().taskNewInit(collection, imagesCount, isMultispectral, configuration);
   }
 
   public static ODMResponse taskNewUpload(String uuid, ApplicationResource image)
   {
-    return service.taskNewUpload(uuid, image);
+    return getService().taskNewUpload(uuid, image);
   }
 
   public static ODMResponse taskNewCommit(String uuid)
   {
-    return service.taskNewCommit(uuid);
+    return getService().taskNewCommit(uuid);
   }
 
   public static InfoResponse taskInfo(String uuid)
   {
-    return service.taskInfo(uuid);
+    return getService().taskInfo(uuid);
   }
 
   public static ODMProcessingPayload filterAndExtract(ArchiveFileResource archive, ODMProcessConfiguration configuration, Collection col) throws IOException, CsvValidationException

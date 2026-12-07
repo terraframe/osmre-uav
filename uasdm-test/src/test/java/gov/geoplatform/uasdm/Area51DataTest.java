@@ -25,7 +25,7 @@ import gov.geoplatform.uasdm.graph.Project;
 import gov.geoplatform.uasdm.graph.Site;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 
-public abstract class Area51DataTest implements InstanceTestClassListener
+public abstract class Area51DataTest extends AbstractSpringTest implements InstanceTestClassListener
 {
   protected static Area51DataSet testData;
 

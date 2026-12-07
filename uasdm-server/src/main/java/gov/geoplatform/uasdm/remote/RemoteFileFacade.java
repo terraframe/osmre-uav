@@ -33,137 +33,135 @@ import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.processing.StatusMonitorIF;
-import gov.geoplatform.uasdm.remote.s3.S3RemoteFileService;
 import gov.geoplatform.uasdm.view.SiteObject;
 import gov.geoplatform.uasdm.view.SiteObjectsResultSet;
+import net.geoprism.spring.core.ApplicationContextHolder;
 
 public class RemoteFileFacade
 {
-  private static RemoteFileService service = new S3RemoteFileService();
-
-  public static synchronized void setService(RemoteFileService service)
+  /**
+   * Static access to the RemoteFileService bean for callers which are not
+   * managed by Spring. Spring beans should inject RemoteFileService directly
+   * instead.
+   */
+  public static RemoteFileService getService()
   {
-    RemoteFileFacade.service = service;
-  }
-
-  public static synchronized RemoteFileService getService()
-  {
-    return service;
+    return ApplicationContextHolder.getBean(RemoteFileService.class);
   }
 
   public static void download(String key, File destination) throws FileNotFoundException, IOException
   {
-    service.download(key, destination);
+    getService().download(key, destination);
   }
 
   public static RemoteFileObject proxy(String url)
   {
-    return service.proxy(url);
+    return getService().proxy(url);
   }
 
   public static String presignUrl(String key, Duration duration)
   {
-    return service.presignUrl(key, duration);
+    return getService().presignUrl(key, duration);
   }
 
   public static RemoteFileObject download(String key)
   {
-    return service.download(key);
+    return getService().download(key);
   }
 
   public static RemoteFileObject download(String key, String range)
   {
-    return service.download(key, range);
+    return getService().download(key, range);
   }
 
   public static void createFolder(String key)
   {
-    service.createFolder(key);
+    getService().createFolder(key);
   }
 
   public static void copyObject(String sourceKey, String sourceBucket, String destKey, String destBucket)
   {
-    service.copyObject(sourceKey, sourceBucket, destKey, destBucket);
+    getService().copyObject(sourceKey, sourceBucket, destKey, destBucket);
   }
 
   public static void copyFolder(String sourceKey, String sourceBucket, String destKey, String destBucket)
   {
-    service.copyFolder(sourceKey, sourceBucket, destKey, destBucket);
+    getService().copyFolder(sourceKey, sourceBucket, destKey, destBucket);
   }
 
   public static void deleteObject(String key)
   {
-    service.deleteObject(key);
+    getService().deleteObject(key);
   }
 
   public static void deleteObject(String key, String bucket)
   {
-    service.deleteObject(key, bucket);
+    getService().deleteObject(key, bucket);
   }
 
   public static void deleteObjects(String key)
   {
-    service.deleteObjects(key);
+    getService().deleteObjects(key);
   }
 
   public static void deleteObjects(String key, String bucket)
   {
-    service.deleteObjects(key, bucket);
+    getService().deleteObjects(key, bucket);
   }
 
   public static SiteObjectsResultSet getSiteObjects(UasComponentIF component, String folder, List<SiteObject> objects, Long pageNumber, Long pageSize)
   {
-    return service.getSiteObjects(component, folder, objects, pageNumber, pageSize);
+    return getService().getSiteObjects(component, folder, objects, pageNumber, pageSize);
   }
 
   public static void uploadFile(File child, String key, StatusMonitorIF monitor)
   {
-    service.uploadFile(child, key, monitor);
+    getService().uploadFile(child, key, monitor);
   }
 
   public static void uploadFile(String key, RemoteFileMetadata metadata, InputStream stream)
   {
-    service.putFile(key, metadata, stream);
+    getService().putFile(key, metadata, stream);
   }
 
   public static Long calculateSize(UasComponentIF component)
   {
-    return service.calculateSize(component);
+    return getService().calculateSize(component);
   }
 
   public static void uploadDirectory(File directory, String key, StatusMonitorIF monitor, boolean includeSubDirectories)
   {
-    service.uploadDirectory(directory, key, monitor, includeSubDirectories);
+    getService().uploadDirectory(directory, key, monitor, includeSubDirectories);
   }
 
   public static void uploadDirectory(File directory, String key, String bucket, StatusMonitorIF monitor, boolean includeSubDirectories)
   {
-    service.uploadDirectory(directory, key, bucket, monitor, includeSubDirectories);
+    getService().uploadDirectory(directory, key, bucket, monitor, includeSubDirectories);
   }
 
   public static boolean objectExists(String key)
   {
-    return service.objectExists(key);
+    return getService().objectExists(key);
   }
 
   public static Optional<String> findSuffix(String key, String suffix)
   {
-    return service.findSuffix(key, suffix);
+    return getService().findSuffix(key, suffix);
   }
 
   public static void putStacItem(StacItem item)
   {
-    service.putStacItem(item);
+    getService().putStacItem(item);
   }
 
   public static void removeStacItem(ProductIF product)
   {
-    service.removeStacItem(product);
+    getService().removeStacItem(product);
   }
 
   public static StacItem getStacItem(ProductIF product)
   {
-    RemoteFileObject object = service.getStacItem(product);
+    RemoteFileObject object = getService().getStacItem(product);
 
     if (object != null)
     {
@@ -183,17 +181,17 @@ public class RemoteFileFacade
 
   public static BBoxView getBoundingBox(Product product, DocumentIF mappable)
   {
-    return service.getBoundingBox(product, mappable);
+    return getService().getBoundingBox(product, mappable);
   }
 
   public static String getUrl(String bucket, String key)
   {
-    return service.getUrl(bucket, key);
+    return getService().getUrl(bucket, key);
   }
 
   public static void destroy()
   {
-    service.destroy();
+    getService().destroy();
   }
 
 }

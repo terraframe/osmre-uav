@@ -1,17 +1,17 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.service.business;
 
@@ -20,6 +20,7 @@ import java.net.URLDecoder;
 import java.util.List;
 
 import org.json.JSONObject;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -39,12 +40,14 @@ import gov.geoplatform.uasdm.cog.TiTillerProxy;
 import gov.geoplatform.uasdm.graph.Document;
 import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.model.DocumentIF;
+import gov.geoplatform.uasdm.service.TiTillerFactoryService;
 import net.geoprism.security.UnauthorizedAccessException;
 
 @Service
 public class CloudOptimizedGeoTiffBusinessService
 {
-  private TiTillerProxy proxy = new TiTillerProxy();
+  @Autowired
+  private TiTillerFactoryService service;
 
   // @Request(RequestType.SESSION)
   public ResponseEntity<?> tiles(String sessionId, String path, String matrixSetId, String x, String y, String z, String scale, String format, MultiValueMap<String, String> queryParams)
@@ -65,6 +68,7 @@ public class CloudOptimizedGeoTiffBusinessService
         validateAccess(sessionId, path);
       }
 
+      TiTillerProxy proxy = service.create();
       InputStream inputStream = proxy.tiles(path, matrixSetId, x, y, z, scale, format, queryParams);
       InputStreamResource inputStreamResource = new InputStreamResource(inputStream);
 
@@ -102,7 +106,7 @@ public class CloudOptimizedGeoTiffBusinessService
   {
     DocumentIF document = Document.find(path);
     boolean isPublished = isPublished(document);
-    
+
     if (UserDAOIF.PUBLIC_USER_ID.equals(Session.getCurrentSession().getUser().getOid()) && !isPublished)
     {
       throw new UnauthorizedAccessException();
@@ -120,6 +124,7 @@ public class CloudOptimizedGeoTiffBusinessService
       contextPath = contextPath + "/api";
     }
 
+    TiTillerProxy proxy = service.create();
     return proxy.tilejson(document, contextPath, isPublished);
   }
 

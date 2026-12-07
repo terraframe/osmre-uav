@@ -21,84 +21,20 @@ import java.util.Map;
 
 import org.junit.Assert;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.runwaysdk.session.Request;
 
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
+import gov.geoplatform.uasdm.AbstractSpringTest;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.model.StacItem.Asset;
 import gov.geoplatform.uasdm.model.StacItem.Properties;
 import gov.geoplatform.uasdm.model.StacLink;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
-public class SiteItemTest
+public class StacItemTest extends AbstractSpringTest
 {
-  // private static Area51DataSet testData;
-  //
-  // private Product product;
-  //
-  // private Collection collection;
-  //
-  // private Document target;
-  //
-  // private Document source;
-  //
-  // private Document image;
-  //
-  // @BeforeClass
-  // public static void setUpClass()
-  // {
-  // testData = new Area51DataSet();
-  // testData.setUpSuiteData();
-  // }
-  //
-  // @AfterClass
-  // public static void cleanUpClass()
-  // {
-  // if (testData != null)
-  // {
-  // testData.tearDownMetadata();
-  // }
-  // }
-  //
-  // @Before
-  // @Request
-  // public void setUp()
-  // {
-  // testData.setUpInstanceData();
-  //
-  // collection = Area51DataSet.COLLECTION_FISHBED.getServerObject();
-  // product = Product.createIfNotExist(collection);
-  // target = Document.createIfNotExist(collection, collection.getS3location() +
-  // ImageryComponent.ORTHO + "/test.cog.tif", "test.cog.tif", "", "");
-  // image = Document.createIfNotExist(collection, collection.getS3location() +
-  // ImageryComponent.ORTHO + "/test.png", "test.png", "", "");
-  // source = Document.createIfNotExist(collection, collection.getS3location() +
-  // ImageryComponent.RAW + "/test.jpg", "test.jpg", "", "");
-  //
-  // product.addDocumentGeneratedProductParent(source).apply();
-  // product.addDocuments(Arrays.asList(target, image));
-  // }
-  //
-  // @After
-  // @Request
-  // public void tearDown()
-  // {
-  // if (product != null)
-  // {
-  // product.delete();
-  // }
-  //
-  // testData.tearDownInstanceData();
-  // }
-
   @Test
   @Request
   public void testDeserialization() throws Exception

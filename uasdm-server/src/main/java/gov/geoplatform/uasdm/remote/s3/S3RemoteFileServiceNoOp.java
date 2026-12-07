@@ -23,7 +23,6 @@ import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 
 import gov.geoplatform.uasdm.cog.TiTillerProxy.BBoxView;
 import gov.geoplatform.uasdm.graph.Product;
@@ -38,7 +37,6 @@ import gov.geoplatform.uasdm.remote.RemoteFileService;
 import gov.geoplatform.uasdm.view.SiteObject;
 import gov.geoplatform.uasdm.view.SiteObjectsResultSet;
 
-@Service
 public class S3RemoteFileServiceNoOp implements RemoteFileService
 {
   public static final String STAC_BUCKET = "-stac-";

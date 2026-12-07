@@ -24,17 +24,14 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.locationtech.jts.geom.Point;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.query.QueryFactory;
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.AbstractSpringTest;
 import gov.geoplatform.uasdm.InstanceTestClassListener;
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
 import gov.geoplatform.uasdm.Util;
 import gov.geoplatform.uasdm.mock.MockRegistryConnectionBuilder;
 import gov.geoplatform.uasdm.model.UasComponentIF;
@@ -47,9 +44,7 @@ import net.geoprism.registry.lpg.adapter.RegistryConnectorFactory;
 import net.geoprism.registry.lpg.adapter.RegistryConnectorIF;
 import net.geoprism.registry.service.business.LabeledPropertyGraphSynchronizationBusinessServiceIF;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
-public class SiteQueryTest implements InstanceTestClassListener
+public class SiteQueryTest extends AbstractSpringTest implements InstanceTestClassListener
 {
   private static Area51DataSet                                 testData;
 

@@ -210,6 +210,7 @@ public class StacItem implements JSONSerializable
     @JsonInclude(Include.NON_NULL)
     private List<String> roles;
 
+    @JsonInclude(Include.NON_EMPTY)
     private List<Band>   bands;
 
     public Asset()
@@ -334,9 +335,11 @@ public class StacItem implements JSONSerializable
     @JsonProperty(NAMESPACE + ":serial_number")
     private String                 serialNumber;
 
+    @JsonInclude(Include.NON_NULL)
     @JsonProperty(NAMESPACE + ":operational")
     private List<StacLocation>     operational;
 
+    @JsonInclude(Include.NON_NULL)
     @JsonProperty(NAMESPACE + ":agency")
     private List<StacOrganization> agency;
 

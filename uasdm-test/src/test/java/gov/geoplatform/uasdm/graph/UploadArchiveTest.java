@@ -22,8 +22,6 @@ import java.util.List;
 
 import org.junit.Assert;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.springframework.test.context.ContextConfiguration;
 
 import com.runwaysdk.resource.ArchiveFileResource;
 import com.runwaysdk.resource.FileResource;
@@ -31,15 +29,11 @@ import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.Area51DataTest;
 import gov.geoplatform.uasdm.InstanceTestClassListener;
-import gov.geoplatform.uasdm.SpringInstanceTestClassRunner;
-import gov.geoplatform.uasdm.TestConfig;
 import gov.geoplatform.uasdm.bus.WorkflowAction;
 import gov.geoplatform.uasdm.bus.WorkflowTask;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.util.FileTestUtils;
 
-@ContextConfiguration(classes = { TestConfig.class })
-@RunWith(SpringInstanceTestClassRunner.class)
 public class UploadArchiveTest extends Area51DataTest implements InstanceTestClassListener
 {
   @Test
