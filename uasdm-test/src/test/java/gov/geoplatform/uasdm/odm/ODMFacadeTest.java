@@ -30,7 +30,7 @@ import com.runwaysdk.resource.ArchiveFileResource;
 import com.runwaysdk.resource.FileResource;
 
 import gov.geoplatform.uasdm.AbstractSpringTest;
-import gov.geoplatform.uasdm.odm.ODMFacade.ODMProcessingPayload;
+import gov.geoplatform.uasdm.facade.ODMFacade;
 import gov.geoplatform.uasdm.util.FileTestUtils;
 
 public class ODMFacadeTest extends AbstractSpringTest

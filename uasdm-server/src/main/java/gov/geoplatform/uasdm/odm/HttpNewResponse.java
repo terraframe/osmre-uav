@@ -19,8 +19,6 @@ import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import gov.geoplatform.uasdm.odm.ODMFacade.ODMProcessingPayload;
-
 public class HttpNewResponse extends HttpODMResponse implements NewResponse
 {
 

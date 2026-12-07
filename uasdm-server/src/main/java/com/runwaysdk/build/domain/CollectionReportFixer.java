@@ -27,13 +27,13 @@ import com.runwaysdk.dataaccess.transaction.Transaction;
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.bus.CollectionReport;
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.Platform;
 import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.graph.Sensor;
 import gov.geoplatform.uasdm.graph.UAV;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class CollectionReportFixer implements Runnable
 {
@@ -49,7 +49,7 @@ public class CollectionReportFixer implements Runnable
     {
       if (args.length > 0 && Boolean.valueOf(args[0]))
       {
-        IndexService.shutdown();
+        IndexFacade.shutdown();
         CollectionReportFacade.shutdown();
       }
 

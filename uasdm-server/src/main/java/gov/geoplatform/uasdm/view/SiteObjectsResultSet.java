@@ -24,7 +24,7 @@ import org.apache.commons.io.FilenameUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 
 public class SiteObjectsResultSet
 {

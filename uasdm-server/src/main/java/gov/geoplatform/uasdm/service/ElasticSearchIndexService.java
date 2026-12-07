@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package gov.geoplatform.uasdm.index.elastic;
+package gov.geoplatform.uasdm.service;
 
 import java.io.File;
 import java.io.IOException;
@@ -41,6 +41,7 @@ import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.io.WKTWriter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 import com.runwaysdk.business.graph.VertexObject;
 import com.runwaysdk.dataaccess.ProgrammingErrorException;
@@ -68,13 +69,14 @@ import co.elastic.clients.json.jackson.JacksonJsonpMapper;
 import co.elastic.clients.transport.ElasticsearchTransport;
 import co.elastic.clients.transport.rest_client.RestClientTransport;
 import gov.geoplatform.uasdm.AppProperties;
-import gov.geoplatform.uasdm.index.Index;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
+import gov.geoplatform.uasdm.index.elastic.ElasticDocument;
+import gov.geoplatform.uasdm.index.elastic.ElasticLocation;
 import gov.geoplatform.uasdm.model.Page;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.SiteIF;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.model.UasComponentIF;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.service.business.KnowStacBusinessService;
 import gov.geoplatform.uasdm.view.QueryLocationResult;
 import gov.geoplatform.uasdm.view.QueryResult;
@@ -85,9 +87,10 @@ import net.geoprism.registry.conversion.LocalizedValueConverter;
 import net.geoprism.registry.model.ServerOrganization;
 import net.geoprism.spring.core.ApplicationContextHolder;
 
-public class ElasticSearchIndex implements Index
+@Service
+public class ElasticSearchIndexService implements IndexService
 {
-  private static Logger logger               = LoggerFactory.getLogger(ElasticSearchIndex.class);
+  private static Logger logger               = LoggerFactory.getLogger(ElasticSearchIndexService.class);
 
   public static String  COMPONENT_INDEX_NAME = "components";
 
@@ -188,32 +191,32 @@ public class ElasticSearchIndex implements Index
 
           try
           {
-            client.indices().get(g -> g.index(ElasticSearchIndex.STAC_INDEX_NAME));
+            client.indices().get(g -> g.index(ElasticSearchIndexService.STAC_INDEX_NAME));
           }
           catch (ElasticsearchException e)
           {
             // Index doesn't exist, create it
-            client.indices().create(i -> i.index(ElasticSearchIndex.STAC_INDEX_NAME).mappings(m -> m.properties("geometry", p -> p.geoShape(v -> v)).properties("properties.datetime", p -> p.date(v -> v)).properties("properties.start_datetime", p -> p.date(v -> v)).properties("properties.end_datetime", p -> p.date(v -> v)).properties("properties.updated", p -> p.date(v -> v)).properties("properties.created", p -> p.date(v -> v)).properties("assets", p -> p.object(v -> v.enabled(false)))));
+            client.indices().create(i -> i.index(ElasticSearchIndexService.STAC_INDEX_NAME).mappings(m -> m.properties("geometry", p -> p.geoShape(v -> v)).properties("properties.datetime", p -> p.date(v -> v)).properties("properties.start_datetime", p -> p.date(v -> v)).properties("properties.end_datetime", p -> p.date(v -> v)).properties("properties.updated", p -> p.date(v -> v)).properties("properties.created", p -> p.date(v -> v)).properties("assets", p -> p.object(v -> v.enabled(false)))));
           }
 
           try
           {
-            client.indices().get(g -> g.index(ElasticSearchIndex.LOCATION_INDEX_NAME));
+            client.indices().get(g -> g.index(ElasticSearchIndexService.LOCATION_INDEX_NAME));
           }
           catch (ElasticsearchException e)
           {
             // Index doesn't exist, create it
-            client.indices().create(i -> i.index(ElasticSearchIndex.LOCATION_INDEX_NAME));
+            client.indices().create(i -> i.index(ElasticSearchIndexService.LOCATION_INDEX_NAME));
           }
 
           try
           {
-            client.indices().get(g -> g.index(ElasticSearchIndex.COMPONENT_INDEX_NAME));
+            client.indices().get(g -> g.index(ElasticSearchIndexService.COMPONENT_INDEX_NAME));
           }
           catch (ElasticsearchException e)
           {
             // Index doesn't exist, create it
-            client.indices().create(i -> i.index(ElasticSearchIndex.COMPONENT_INDEX_NAME));
+            client.indices().create(i -> i.index(ElasticSearchIndexService.COMPONENT_INDEX_NAME));
           }
         }
         catch (Exception e)
@@ -796,7 +799,7 @@ public class ElasticSearchIndex implements Index
       ElasticsearchClient client = createClient();
 
       SearchRequest.Builder s = new SearchRequest.Builder();
-      s.index(ElasticSearchIndex.STAC_INDEX_NAME).size(0).aggregations("totals", a -> a.filters(v -> v.filters(b -> {
+      s.index(ElasticSearchIndexService.STAC_INDEX_NAME).size(0).aggregations("totals", a -> a.filters(v -> v.filters(b -> {
         HashMap<String, Query> map = new HashMap<String, Query>();
         map.put("site_count", new Query.Builder().queryString(m -> m.fields("properties.site").query("*" + escapeQueryChars(text) + "*")).build());
         map.put("project_count", new Query.Builder().queryString(m -> m.fields("properties.project").query("*" + escapeQueryChars(text) + "*")).build());
@@ -925,7 +928,7 @@ public class ElasticSearchIndex implements Index
       ElasticsearchClient client = createClient();
 
       SearchRequest.Builder s = new SearchRequest.Builder();
-      s.index(ElasticSearchIndex.STAC_INDEX_NAME);
+      s.index(ElasticSearchIndexService.STAC_INDEX_NAME);
       s.size(pageSize);
       s.from(pageSize * ( pageNumber - 1 ));
 

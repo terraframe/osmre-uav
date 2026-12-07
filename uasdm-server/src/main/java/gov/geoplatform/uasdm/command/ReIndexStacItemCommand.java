@@ -21,9 +21,9 @@ import org.slf4j.LoggerFactory;
 import com.runwaysdk.build.domain.CogTiffPatcher;
 import com.runwaysdk.dataaccess.Command;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.model.ComponentFacade;
 import gov.geoplatform.uasdm.model.ProductIF;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class ReIndexStacItemCommand implements Command
 {
@@ -41,7 +41,7 @@ public class ReIndexStacItemCommand implements Command
   {
     try
     {
-      IndexService.createStacItems(this.product);
+      IndexFacade.createStacItems(this.product);
     }
     catch (RuntimeException e)
     {
@@ -58,7 +58,7 @@ public class ReIndexStacItemCommand implements Command
     {
       ProductIF original = ComponentFacade.getProduct(this.product.getOid());
 
-      IndexService.createStacItems(original);
+      IndexFacade.createStacItems(original);
     }
     catch (RuntimeException e)
     {

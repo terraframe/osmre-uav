@@ -22,8 +22,8 @@ import org.slf4j.LoggerFactory;
 
 import com.runwaysdk.dataaccess.Command;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.model.UasComponentIF;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class IndexCreateDocumentCommand implements Command
 {
@@ -44,7 +44,7 @@ public class IndexCreateDocumentCommand implements Command
   {
     try
     {
-      IndexService.createDocument(this.ancestors, this.component);
+      IndexFacade.createDocument(this.ancestors, this.component);
     }
     catch (RuntimeException e)
     {
@@ -60,7 +60,7 @@ public class IndexCreateDocumentCommand implements Command
   {
     try
     {
-      IndexService.deleteDocuments(this.component.getSolrIdField(), this.component.getOid());
+      IndexFacade.deleteDocuments(this.component.getSolrIdField(), this.component.getOid());
     }
     catch (RuntimeException e)
     {

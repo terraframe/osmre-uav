@@ -20,8 +20,8 @@ import org.slf4j.LoggerFactory;
 
 import com.runwaysdk.dataaccess.Command;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.model.UasComponentIF;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class IndexDeleteDocumentCommand implements Command
 {
@@ -46,7 +46,7 @@ public class IndexDeleteDocumentCommand implements Command
 
     try
     {
-      IndexService.deleteDocument(component, key);
+      IndexFacade.deleteDocument(component, key);
     }
     catch (RuntimeException e)
     {

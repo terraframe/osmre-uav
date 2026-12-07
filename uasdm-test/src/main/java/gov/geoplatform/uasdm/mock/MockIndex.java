@@ -24,17 +24,17 @@ import org.json.JSONObject;
 
 import com.runwaysdk.business.graph.VertexObject;
 
-import gov.geoplatform.uasdm.index.Index;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.model.Page;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.model.UasComponentIF;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
+import gov.geoplatform.uasdm.service.IndexService;
 import gov.geoplatform.uasdm.view.QueryResult;
 import net.geoprism.graph.LabeledPropertyGraphSynchronization;
 import net.geoprism.graph.LabeledPropertyGraphTypeVersion;
 
-public class MockIndex implements Index
+public class MockIndex implements IndexService
 {
 
   public static enum IndexActionType {
@@ -66,6 +66,15 @@ public class MockIndex implements Index
   }
 
   private List<IndexAction> actions = new LinkedList<IndexAction>();
+
+  /**
+   * Forgets the recorded actions. Not to be confused with {@link #clear()},
+   * which is the IndexService operation and is recorded as an action.
+   */
+  public void reset()
+  {
+    this.actions.clear();
+  }
 
   public List<IndexAction> getActions()
   {

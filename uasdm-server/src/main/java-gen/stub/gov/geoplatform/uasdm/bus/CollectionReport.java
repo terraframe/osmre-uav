@@ -49,6 +49,7 @@ import com.runwaysdk.session.Request;
 import com.runwaysdk.system.Actor;
 
 import gov.geoplatform.uasdm.Util;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.Platform;
 import gov.geoplatform.uasdm.graph.Product;
@@ -61,7 +62,6 @@ import gov.geoplatform.uasdm.model.Page;
 import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.odm.ODMProcessingTask;
 import gov.geoplatform.uasdm.odm.ODMStatus;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import net.geoprism.account.GeoprismActorIF;
 import net.geoprism.registry.model.ServerOrganization;
 

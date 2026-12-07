@@ -27,9 +27,9 @@ import com.runwaysdk.dataaccess.cache.globalcache.ehcache.CacheShutdown;
 import com.runwaysdk.dataaccess.metadata.graph.MdVertexDAO;
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.service.IndexService;
 import gov.geoplatform.uasdm.service.business.KnowStacBusinessService;
 
 public class KnowStacIndexPatch implements Runnable
@@ -48,9 +48,9 @@ public class KnowStacIndexPatch implements Runnable
   {
     logger.error("Deleting entire STAC index");
 
-    IndexService.deleteStacIndex();
+    IndexFacade.deleteStacIndex();
 
-    IndexService.shutdown();
+    IndexFacade.shutdown();
 
     try
     {
@@ -66,7 +66,7 @@ public class KnowStacIndexPatch implements Runnable
     this.getProducts().forEach(product -> {
       service.remove(product.getOid());
 
-      IndexService.createStacItems(product);
+      IndexFacade.createStacItems(product);
     });
 
     logger.error("Finished");
@@ -99,7 +99,7 @@ public class KnowStacIndexPatch implements Runnable
     {
       if (args.length > 0 && Boolean.valueOf(args[0]))
       {
-        IndexService.shutdown();
+        IndexFacade.shutdown();
         CollectionReportFacade.finish();
         CacheShutdown.shutdown();
       }

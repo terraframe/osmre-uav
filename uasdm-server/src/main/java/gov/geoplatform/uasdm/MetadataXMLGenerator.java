@@ -45,6 +45,7 @@ import com.runwaysdk.resource.CloseableFile;
 import com.runwaysdk.transport.conversion.ConversionException;
 
 import gov.geoplatform.uasdm.bus.MissingMetadataMessage;
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Platform;
 import gov.geoplatform.uasdm.graph.PlatformType;
 import gov.geoplatform.uasdm.graph.Product;
@@ -60,7 +61,6 @@ import gov.geoplatform.uasdm.model.ProjectIF;
 import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 import gov.geoplatform.uasdm.resource.LoggingCloseableFile;
-import gov.geoplatform.uasdm.service.IndexService;
 import gov.geoplatform.uasdm.view.FlightMetadata;
 import gov.geoplatform.uasdm.view.FlightMetadata.ArtifactMetadata;
 import gov.geoplatform.uasdm.view.FlightMetadata.CollectionMetadata;
@@ -650,7 +650,7 @@ public class MetadataXMLGenerator
       meta.setFileSize(temp.length());
       component.createDocumentIfNotExist(key, fileName, meta);
 
-      IndexService.updateOrCreateMetadataDocument(component.getAncestors(), component, key, fileName, temp);
+      IndexFacade.updateOrCreateMetadataDocument(component.getAncestors(), component, key, fileName, temp);
 
       // Remove any messages
       if (component instanceof CollectionIF)

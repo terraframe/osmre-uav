@@ -3,9 +3,11 @@ package gov.geoplatform.uasdm;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 
+import gov.geoplatform.uasdm.mock.MockIndex;
 import gov.geoplatform.uasdm.mock.MockODMService;
 import gov.geoplatform.uasdm.odm.ODMServiceIF;
 import gov.geoplatform.uasdm.remote.RemoteFileService;
+import gov.geoplatform.uasdm.service.IndexService;
 import gov.geoplatform.uasdm.service.MockRemoteFileService;
 import gov.geoplatform.uasdm.service.MockTiTillerFactoryService;
 import gov.geoplatform.uasdm.service.NoOpEmailBusinessService;
@@ -54,5 +56,16 @@ public class TestConfig extends SpringAppConfig
   public TiTillerFactoryService mockTiTillerFactoryService()
   {
     return new MockTiTillerFactoryService();
+  }
+
+  /**
+   * Replaces the Elasticsearch index with a mock which records the actions it
+   * receives. Tests reset it with {@link MockIndex#reset()}.
+   */
+  @Bean
+  @Primary
+  public IndexService mockIndexService()
+  {
+    return new MockIndex();
   }
 }

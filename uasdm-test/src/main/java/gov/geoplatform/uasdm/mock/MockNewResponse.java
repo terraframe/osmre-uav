@@ -18,7 +18,7 @@ package gov.geoplatform.uasdm.mock;
 import java.util.UUID;
 
 import gov.geoplatform.uasdm.odm.NewResponse;
-import gov.geoplatform.uasdm.odm.ODMFacade.ODMProcessingPayload;
+import gov.geoplatform.uasdm.odm.ODMProcessingPayload;
 
 public class MockNewResponse extends MockODMResponse implements NewResponse
 {

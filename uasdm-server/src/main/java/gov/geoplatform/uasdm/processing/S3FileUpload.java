@@ -21,12 +21,12 @@ import java.util.List;
 import com.runwaysdk.resource.ApplicationFileResource;
 
 import gov.geoplatform.uasdm.AppProperties;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.processing.ProcessResult.Status;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 
 public class S3FileUpload implements Processor
 {

@@ -13,14 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package gov.geoplatform.uasdm.odm;
+package gov.geoplatform.uasdm.facade;
 
 import java.io.IOException;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
-import java.util.Set;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -37,86 +35,20 @@ import gov.geoplatform.uasdm.bus.AbstractWorkflowTask;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.UasComponentIF;
+import gov.geoplatform.uasdm.odm.InfoResponse;
+import gov.geoplatform.uasdm.odm.NewResponse;
+import gov.geoplatform.uasdm.odm.ODMProcessConfiguration;
 import gov.geoplatform.uasdm.odm.ODMProcessConfiguration.FileFormat;
+import gov.geoplatform.uasdm.odm.ODMProcessingPayload;
+import gov.geoplatform.uasdm.odm.ODMResponse;
+import gov.geoplatform.uasdm.odm.ODMServiceIF;
+import gov.geoplatform.uasdm.odm.TaskOutputResponse;
+import gov.geoplatform.uasdm.odm.TaskRemoveResponse;
 import gov.geoplatform.uasdm.processing.RadiometricImageryPreProcessor;
 import net.geoprism.spring.core.ApplicationContextHolder;
 
 public class ODMFacade
 {
-  public static class ODMProcessingPayload implements AutoCloseable
-  {
-    private ArchiveFileResource archive;
-
-    private Set<String>         imageNames = new HashSet<String>();
-
-    private String              geoLocationFile;
-
-    private String              groundControlPointFile;
-
-    protected double            colSizeMb;
-
-    public ODMProcessingPayload(ArchiveFileResource archive)
-    {
-      this.archive = archive;
-    }
-
-    public void setGeoLocationFile(String geoLocationFile)
-    {
-      this.geoLocationFile = geoLocationFile;
-    }
-
-    public String getGeoLocationFile()
-    {
-      return geoLocationFile;
-    }
-
-    public String getGroundControlPointFile()
-    {
-      return groundControlPointFile;
-    }
-
-    public void setGroundControlPointFile(String groundControlPointFile)
-    {
-      this.groundControlPointFile = groundControlPointFile;
-    }
-
-    public ArchiveFileResource getArchive()
-    {
-      return archive;
-    }
-
-    public void addImage(String filename, double sizeMb)
-    {
-      imageNames.add(filename);
-      colSizeMb += sizeMb;
-    }
-
-    public int getRawCount()
-    {
-      return imageNames.size();
-    }
-
-    public Set<String> getImageNames()
-    {
-      return imageNames;
-    }
-
-    public void setColSizeMb(int colSizeMb)
-    {
-      this.colSizeMb = colSizeMb;
-    }
-
-    public double getColSizeMb()
-    {
-      return colSizeMb;
-    }
-
-    public void close()
-    {
-      this.archive.close();
-    }
-  }
-
   /**
    * Static access to the ODMServiceIF bean for callers which are not managed by
    * Spring. Spring beans should inject ODMServiceIF directly instead.

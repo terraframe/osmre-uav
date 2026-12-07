@@ -84,13 +84,13 @@ import co.elastic.clients.transport.ElasticsearchTransport;
 import co.elastic.clients.transport.rest_client.RestClientTransport;
 import gov.geoplatform.uasdm.bus.WorkflowTask;
 import gov.geoplatform.uasdm.bus.WorkflowTaskQuery;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.graph.ODMRun;
 import gov.geoplatform.uasdm.graph.Product;
-import gov.geoplatform.uasdm.index.elastic.ElasticSearchIndex;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.processing.SystemProcessExecutor;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
+import gov.geoplatform.uasdm.service.ElasticSearchIndexService;
 
 public class Sandbox
 {
@@ -321,7 +321,7 @@ public class Sandbox
       //
 
       SearchRequest.Builder s = new SearchRequest.Builder();
-      s.index(ElasticSearchIndex.STAC_INDEX_NAME, ElasticSearchIndex.COMPONENT_INDEX_NAME).size(1000);
+      s.index(ElasticSearchIndexService.STAC_INDEX_NAME, ElasticSearchIndexService.COMPONENT_INDEX_NAME).size(1000);
 
       SearchResponse<JsonNode> search = client.search(s.build(), JsonNode.class);
 

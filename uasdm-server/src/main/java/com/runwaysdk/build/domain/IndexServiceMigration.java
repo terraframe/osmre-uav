@@ -26,11 +26,11 @@ import com.runwaysdk.dataaccess.metadata.graph.MdVertexDAO;
 import com.runwaysdk.dataaccess.transaction.Transaction;
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.UasComponentIF;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class IndexServiceMigration implements Runnable
 {
@@ -77,14 +77,14 @@ public class IndexServiceMigration implements Runnable
   @Transaction
   protected void transaction()
   {
-    IndexService.clear();
+    IndexFacade.clear();
 
     this.migrateComponents();
     this.migrateProducts();
 
     if (standalone)
     {
-      IndexService.shutdown();
+      IndexFacade.shutdown();
     }
   }
 
@@ -97,7 +97,7 @@ public class IndexServiceMigration implements Runnable
     for (UasComponent component : components)
     {
       List<UasComponentIF> ancestors = component.getAncestors();
-      IndexService.createDocument(ancestors, component);
+      IndexFacade.createDocument(ancestors, component);
 
       List<DocumentIF> documents = component.getDocuments();
 
@@ -109,7 +109,7 @@ public class IndexServiceMigration implements Runnable
 
         String documentName = key.substring(key.lastIndexOf("/") + 1);
 
-        IndexService.updateOrCreateDocument(ancestors, component, key, documentName);
+        IndexFacade.updateOrCreateDocument(ancestors, component, key, documentName);
       }
     }
   }
@@ -122,7 +122,7 @@ public class IndexServiceMigration implements Runnable
 
     for (Product product : products)
     {
-      IndexService.createStacItems(product);
+      IndexFacade.createStacItems(product);
     }
   }
 

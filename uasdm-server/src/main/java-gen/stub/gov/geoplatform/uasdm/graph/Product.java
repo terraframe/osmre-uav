@@ -69,6 +69,8 @@ import gov.geoplatform.uasdm.cog.model.TitilerCogBandStatistic;
 import gov.geoplatform.uasdm.cog.model.TitilerCogStatistics;
 import gov.geoplatform.uasdm.command.IndexDeleteStacCommand;
 import gov.geoplatform.uasdm.command.ReIndexStacItemCommand;
+import gov.geoplatform.uasdm.facade.IndexFacade;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.EdgeType;
@@ -85,10 +87,8 @@ import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.processing.CogTifProcessor;
 import gov.geoplatform.uasdm.processing.ODMZipPostProcessor;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
 import gov.geoplatform.uasdm.remote.s3.S3RemoteFileService;
-import gov.geoplatform.uasdm.service.IndexService;
 import gov.geoplatform.uasdm.service.TiTillerFactoryService;
 import gov.geoplatform.uasdm.service.business.IDMHierarchyTypeSnapshotBusinessService;
 import gov.geoplatform.uasdm.service.request.IDMLabeledPropertyGraphSynchronizationService;
@@ -874,7 +874,7 @@ public class Product extends ProductBase implements ProductIF
       throw ex;
     }
 
-    IndexService.removeStacItems(this);
+    IndexFacade.removeStacItems(this);
 
     try
     {

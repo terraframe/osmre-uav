@@ -26,9 +26,9 @@ import com.fasterxml.jackson.databind.ObjectReader;
 import com.runwaysdk.build.domain.PatchConfig;
 import com.runwaysdk.dataaccess.cache.globalcache.ehcache.CacheShutdown;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.service.IndexService;
 import gov.geoplatform.uasdm.service.business.KnowStacBusinessService;
 
 public class Sandbox
@@ -58,7 +58,7 @@ public class Sandbox
     {
       if (args.length > 0 && Boolean.valueOf(args[0]))
       {
-        IndexService.shutdown();
+        IndexFacade.shutdown();
         CollectionReportFacade.finish();
         CacheShutdown.shutdown();
       }

@@ -16,7 +16,6 @@
 package gov.geoplatform.uasdm.service;
 
 import java.io.File;
-import java.util.LinkedList;
 import java.util.List;
 
 import org.json.JSONArray;
@@ -24,9 +23,6 @@ import org.json.JSONObject;
 
 import com.runwaysdk.business.graph.VertexObject;
 
-import gov.geoplatform.uasdm.AppProperties;
-import gov.geoplatform.uasdm.index.Index;
-import gov.geoplatform.uasdm.index.elastic.ElasticSearchIndex;
 import gov.geoplatform.uasdm.model.Page;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.StacItem;
@@ -35,169 +31,41 @@ import gov.geoplatform.uasdm.view.QueryResult;
 import net.geoprism.graph.LabeledPropertyGraphSynchronization;
 import net.geoprism.graph.LabeledPropertyGraphTypeVersion;
 
-public class IndexService
+public interface IndexService
 {
-  private static Index index = new ElasticSearchIndex();
+  public boolean startup();
 
-  public synchronized static void setIndex(Index i)
-  {
-    index = i;
-  }
+  public void shutdown();
 
-  public synchronized static Index getIndex()
-  {
-    return index;
-  }
+  public void deleteDocuments(String fieldId, String oid);
 
-  public static boolean startup()
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      return index.startup();
-    }
+  public void deleteDocument(UasComponentIF component, String key);
 
-    return true;
-  }
+  public void updateOrCreateDocument(List<UasComponentIF> ancestors, UasComponentIF component, String key, String name);
 
-  public static void shutdown()
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.shutdown();
-    }
-  }
+  public void updateOrCreateMetadataDocument(List<UasComponentIF> ancestors, UasComponentIF component, String key, String name, File metadata);
 
-  public static void clear()
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.clear();
-    }
-  }
+  public void updateComponent(UasComponentIF component, boolean isNameModified);
 
-  public static void deleteDocuments(String fieldId, String oid)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.deleteDocuments(fieldId, oid);
-    }
-  }
+  public void createDocument(List<UasComponentIF> ancestors, UasComponentIF component);
 
-  public static void deleteDocument(UasComponentIF component, String key)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.deleteDocument(component, key);
-    }
-  }
+  public List<QueryResult> query(String text);
 
-  public static void updateOrCreateDocument(List<UasComponentIF> ancestors, UasComponentIF component, String key, String name)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.updateOrCreateDocument(ancestors, component, key, name);
-    }
-  }
+  public void createStacItems(ProductIF product);
 
-  public static void updateOrCreateMetadataDocument(List<UasComponentIF> ancestors, UasComponentIF component, String key, String name, File metadata)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.updateOrCreateMetadataDocument(ancestors, component, key, name, metadata);
-    }
-  }
+  public void removeStacItems(ProductIF product);
 
-  public static void updateComponent(UasComponentIF component, boolean isNameModified)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.updateComponent(component, isNameModified);
-    }
-  }
+  public JSONArray getTotals(String text, JSONArray filters);
 
-  public static void createDocument(List<UasComponentIF> ancestors, UasComponentIF component)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.createDocument(ancestors, component);
-    }
-  }
+  public Page<StacItem> getItems(JSONObject criteria, Integer pageSize, Integer pageNumber);
 
-  public static List<QueryResult> query(String text)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      return index.query(text);
-    }
+  public void clear();
 
-    return new LinkedList<QueryResult>();
-  }
+  public void createDocument(LabeledPropertyGraphSynchronization synchronization, VertexObject object);
 
-  public static void createStacItems(ProductIF product)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.createStacItems(product);
-    }
-  }
+  public void deleteDocuments(LabeledPropertyGraphSynchronization synchronization);
+  
+  public void deleteDocuments(LabeledPropertyGraphTypeVersion version);
 
-  public static void removeStacItems(ProductIF product)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.removeStacItems(product);
-    }
-  }
-
-  public static JSONArray getTotals(String text, JSONArray filters)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      return index.getTotals(text, filters);
-    }
-
-    return new JSONArray();
-  }
-
-  public static Page<StacItem> getItems(JSONObject criteria, Integer pageSize, Integer pageNumber)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      return index.getItems(criteria, pageSize, pageNumber);
-    }
-
-    return new Page<StacItem>();
-  }
-
-  public static void createDocument(LabeledPropertyGraphSynchronization synchronization, VertexObject object)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.createDocument(synchronization, object);
-    }
-  }
-
-  public static void deleteDocuments(LabeledPropertyGraphSynchronization synchronization)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.deleteDocuments(synchronization);
-    }
-  }
-
-  public static void deleteDocuments(LabeledPropertyGraphTypeVersion version)
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.deleteDocuments(version);
-    }
-  }
-
-  public static void deleteStacIndex()
-  {
-    if (AppProperties.isSearchEnabled())
-    {
-      index.deleteStacIndex();
-    }
-  }
+  public void deleteStacIndex();
 }

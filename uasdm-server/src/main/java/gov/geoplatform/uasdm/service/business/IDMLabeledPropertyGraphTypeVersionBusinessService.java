@@ -39,9 +39,9 @@ import com.runwaysdk.system.metadata.MdGraphClassQuery;
 import com.runwaysdk.system.metadata.MdVertex;
 
 import gov.geoplatform.uasdm.LPGGeometry;
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Site;
 import gov.geoplatform.uasdm.graph.SynchronizationEdge;
-import gov.geoplatform.uasdm.service.IndexService;
 import net.geoprism.graph.GeoObjectTypeSnapshot;
 import net.geoprism.graph.LabeledPropertyGraphType;
 import net.geoprism.graph.LabeledPropertyGraphTypeEntry;
@@ -106,7 +106,7 @@ public class IDMLabeledPropertyGraphTypeVersionBusinessService extends LabeledPr
 
     super.delete(version);
 
-    IndexService.deleteDocuments(version);
+    IndexFacade.deleteDocuments(version);
   }
 
   @Override
@@ -114,7 +114,7 @@ public class IDMLabeledPropertyGraphTypeVersionBusinessService extends LabeledPr
   {
     super.truncate(version);
 
-    IndexService.deleteDocuments(version);
+    IndexFacade.deleteDocuments(version);
 
     LPGGeometry.delete(version);
   }

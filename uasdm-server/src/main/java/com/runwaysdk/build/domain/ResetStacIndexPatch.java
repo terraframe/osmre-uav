@@ -21,8 +21,8 @@ import org.slf4j.LoggerFactory;
 import com.runwaysdk.dataaccess.cache.globalcache.ehcache.CacheShutdown;
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class ResetStacIndexPatch implements Runnable
 {
@@ -38,7 +38,7 @@ public class ResetStacIndexPatch implements Runnable
     {
       if (args.length > 0 && Boolean.valueOf(args[0]))
       {
-        IndexService.shutdown();
+        IndexFacade.shutdown();
         CollectionReportFacade.finish();
         CacheShutdown.shutdown();
       }
@@ -51,9 +51,9 @@ public class ResetStacIndexPatch implements Runnable
   {
     logger.error("Deleting entire STAC index");
 
-    IndexService.deleteStacIndex();
+    IndexFacade.deleteStacIndex();
     
-    IndexService.shutdown();
+    IndexFacade.shutdown();
     
     logger.error("Finished");
   }

@@ -38,6 +38,8 @@ import com.runwaysdk.session.Session;
 
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.TaskActionType;
+import gov.geoplatform.uasdm.facade.IndexFacade;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.DocumentIF;
@@ -48,10 +50,8 @@ import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.processing.StatusMonitorIF;
 import gov.geoplatform.uasdm.processing.WorkflowTaskMonitor;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.remote.RemoteFileMetadata;
 import gov.geoplatform.uasdm.resource.LoggingCloseableFile;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class Util
 {
@@ -442,7 +442,7 @@ public class Util
 
     if (document.isNew())
     {
-      IndexService.updateOrCreateDocument(component.getAncestors(), component, key, fileName);
+      IndexFacade.updateOrCreateDocument(component.getAncestors(), component, key, fileName);
 
       if (product != null)
       {
@@ -469,7 +469,7 @@ public class Util
         final UasComponentIF component = imageryComponent.getUasComponent();
         component.createDocumentIfNotExist(key, name, metadata);
 
-        IndexService.updateOrCreateDocument(ancestors, component, key, name);
+        IndexFacade.updateOrCreateDocument(ancestors, component, key, name);
 
         if (component instanceof CollectionIF)
         {

@@ -34,6 +34,9 @@ import gov.geoplatform.uasdm.DevProperties;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.TaskActionType;
 import gov.geoplatform.uasdm.command.GenerateMetadataCommand;
+import gov.geoplatform.uasdm.facade.IndexFacade;
+import gov.geoplatform.uasdm.facade.ODMFacade;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.ODMRun;
 import gov.geoplatform.uasdm.graph.Product;
@@ -41,15 +44,12 @@ import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.ProductIF;
-import gov.geoplatform.uasdm.odm.ODMFacade;
 import gov.geoplatform.uasdm.odm.ODMProcessConfiguration;
 import gov.geoplatform.uasdm.odm.ODMProcessingTask;
 import gov.geoplatform.uasdm.odm.ODMProcessingTaskIF;
 import gov.geoplatform.uasdm.odm.ODMUploadTaskIF;
 import gov.geoplatform.uasdm.processing.ManagedDocument.DocumentInfo;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.resource.LoggingCloseableFile;
-import gov.geoplatform.uasdm.service.IndexService;
 import net.lingala.zip4j.ZipFile;
 
 /**
@@ -171,7 +171,7 @@ public class ODMZipPostProcessor
 
     product.updateBoundingBox(true);
 
-    IndexService.createStacItems(product);
+    IndexFacade.createStacItems(product);
 
     new GenerateMetadataCommand(this.collection, null, this.collection.getMetadata().orElseThrow()).doIt();
 

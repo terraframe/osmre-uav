@@ -30,9 +30,9 @@ import com.runwaysdk.session.Request;
 import com.runwaysdk.system.SingleActor;
 
 import gov.geoplatform.uasdm.UserInfo;
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Site;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.service.IndexService;
 import gov.geoplatform.uasdm.service.business.KnowStacBusinessService;
 import net.geoprism.registry.Organization;
 import net.geoprism.registry.graph.GraphOrganization;
@@ -56,7 +56,7 @@ public class SiteMissingOrganizationPatcher
     {
       if (args.length > 0 && Boolean.valueOf(args[0]))
       {
-        IndexService.shutdown();
+        IndexFacade.shutdown();
         CollectionReportFacade.finish();
         CacheShutdown.shutdown();
       }

@@ -30,6 +30,7 @@ import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.AppProperties;
 import gov.geoplatform.uasdm.Area51DataTest;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.Document;
 import gov.geoplatform.uasdm.graph.Product;

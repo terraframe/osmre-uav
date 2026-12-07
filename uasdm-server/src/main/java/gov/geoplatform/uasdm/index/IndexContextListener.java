@@ -17,22 +17,21 @@ package gov.geoplatform.uasdm.index;
 
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
-
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class IndexContextListener implements ServletContextListener
 {
   @Override
   public void contextInitialized(ServletContextEvent sce)
   {
-    IndexService.startup();
+    IndexFacade.startup();
   }
 
   @Override
   public void contextDestroyed(ServletContextEvent sce)
   {
-    IndexService.shutdown();
+    IndexFacade.shutdown();
     CollectionReportFacade.shutdown();
   }
 }

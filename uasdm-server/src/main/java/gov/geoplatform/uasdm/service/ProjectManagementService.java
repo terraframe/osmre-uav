@@ -83,6 +83,8 @@ import gov.geoplatform.uasdm.bus.WorkflowTask;
 import gov.geoplatform.uasdm.cog.CogPreviewParams;
 import gov.geoplatform.uasdm.cog.TiTillerProxy;
 import gov.geoplatform.uasdm.command.GenerateMetadataCommand;
+import gov.geoplatform.uasdm.facade.IndexFacade;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.graph.ArtifactQuery;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.CollectionFormat;
@@ -119,7 +121,6 @@ import gov.geoplatform.uasdm.odm.ODMProcessingTask;
 import gov.geoplatform.uasdm.odm.ODMStatus;
 import gov.geoplatform.uasdm.processing.ProcessingInProgressException;
 import gov.geoplatform.uasdm.processing.raw.UploadValidationProcessor;
-import gov.geoplatform.uasdm.remote.RemoteFileFacade;
 import gov.geoplatform.uasdm.remote.RemoteFileMetadata;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
 import gov.geoplatform.uasdm.resource.LoggingArchiveFileResource;
@@ -1120,7 +1121,7 @@ public class ProjectManagementService
   @Request(RequestType.SESSION)
   public List<QueryResult> search(String sessionId, String term)
   {
-    List<QueryResult> results = IndexService.query(term);
+    List<QueryResult> results = IndexFacade.query(term);
 
     // Filter private results
     results = results.stream().filter(result -> {
@@ -1151,7 +1152,7 @@ public class ProjectManagementService
   {
     JSONArray filters = ( filtersStr != null ) ? new JSONArray(filtersStr) : new JSONArray();
 
-    return IndexService.getTotals(text, filters);
+    return IndexFacade.getTotals(text, filters);
   }
 
   @Request(RequestType.SESSION)
@@ -1159,7 +1160,7 @@ public class ProjectManagementService
   {
     JSONObject criteria = ( criteriaStr != null ) ? new JSONObject(criteriaStr) : new JSONObject();
 
-    return IndexService.getItems(criteria, pageSize, pageNumber);
+    return IndexFacade.getItems(criteria, pageSize, pageNumber);
   }
 
   @Request(RequestType.SESSION)

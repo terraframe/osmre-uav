@@ -20,8 +20,8 @@ import org.slf4j.LoggerFactory;
 
 import com.runwaysdk.dataaccess.Command;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.model.ProductIF;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class IndexDeleteStacCommand implements Command
 {
@@ -43,7 +43,7 @@ public class IndexDeleteStacCommand implements Command
 
     try
     {
-      IndexService.removeStacItems(product);
+      IndexFacade.removeStacItems(product);
     }
     catch (RuntimeException e)
     {
@@ -61,7 +61,7 @@ public class IndexDeleteStacCommand implements Command
   {
     try
     {
-      IndexService.createStacItems(product);
+      IndexFacade.createStacItems(product);
     }
     catch (RuntimeException e)
     {

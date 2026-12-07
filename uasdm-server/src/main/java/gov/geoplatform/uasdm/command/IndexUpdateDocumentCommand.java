@@ -20,9 +20,9 @@ import org.slf4j.LoggerFactory;
 
 import com.runwaysdk.dataaccess.Command;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.model.ComponentFacade;
 import gov.geoplatform.uasdm.model.UasComponentIF;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class IndexUpdateDocumentCommand implements Command
 {
@@ -46,11 +46,11 @@ public class IndexUpdateDocumentCommand implements Command
       if (component.isPrivate())
       {
         component.getProducts().forEach(product -> {
-          IndexService.removeStacItems(product);
+          IndexFacade.removeStacItems(product);
         });
       }
 
-      IndexService.updateComponent(this.component, isNameModified);
+      IndexFacade.updateComponent(this.component, isNameModified);
     }
     catch (RuntimeException e)
     {
@@ -68,7 +68,7 @@ public class IndexUpdateDocumentCommand implements Command
     {
       UasComponentIF original = ComponentFacade.getComponent(this.component.getOid());
 
-      IndexService.updateComponent(original, isNameModified);
+      IndexFacade.updateComponent(original, isNameModified);
     }
     catch (RuntimeException e)
     {

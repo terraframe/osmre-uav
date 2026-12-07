@@ -20,6 +20,7 @@ import com.runwaysdk.dataaccess.metadata.graph.MdEdgeDAO;
 import com.runwaysdk.dataaccess.transaction.Transaction;
 import com.runwaysdk.resource.ApplicationFileResource;
 
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Document;
 import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.model.CollectionIF;
@@ -27,7 +28,6 @@ import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.DocumentIF.Metadata;
 import gov.geoplatform.uasdm.model.EdgeType;
 import gov.geoplatform.uasdm.model.UasComponentIF;
-import gov.geoplatform.uasdm.service.IndexService;
 
 public class ManagedDocument extends S3FileUpload
 {
@@ -150,7 +150,7 @@ public class ManagedDocument extends S3FileUpload
 
       if (info.isSearchable())
       {
-        IndexService.updateOrCreateDocument(this.component.getAncestors(), this.component, key, documentName);
+        IndexFacade.updateOrCreateDocument(this.component.getAncestors(), this.component, key, documentName);
       }
     }
     

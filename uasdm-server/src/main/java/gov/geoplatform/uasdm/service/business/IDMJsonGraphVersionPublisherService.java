@@ -28,7 +28,7 @@ import com.runwaysdk.system.metadata.MdVertex;
 
 import gov.geoplatform.uasdm.LPGGeometry;
 import gov.geoplatform.uasdm.LPGGeometryQuery;
-import gov.geoplatform.uasdm.service.IndexService;
+import gov.geoplatform.uasdm.facade.IndexFacade;
 import net.geoprism.registry.cache.ClassificationCache;
 import net.geoprism.registry.service.business.JsonGraphVersionPublisherService;
 import net.geoprism.registry.service.business.JsonGraphVersionPublisherServiceIF;
@@ -62,7 +62,7 @@ public class IDMJsonGraphVersionPublisherService extends JsonGraphVersionPublish
     VertexObject object = super.publish(state, mdVertex, geoObject, classiCache);
 
     // Index the object in elastic search for full text look up
-    IndexService.createDocument(state.synchronization, object);
+    IndexFacade.createDocument(state.synchronization, object);
 
     // Create the child in LPGGeometry table for fast creation of tiles
     LPGGeometry geometry = new LPGGeometry();
