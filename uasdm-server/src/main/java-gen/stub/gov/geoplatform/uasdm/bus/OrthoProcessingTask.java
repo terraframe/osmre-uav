@@ -110,8 +110,6 @@ public class OrthoProcessingTask extends OrthoProcessingTaskBase
         }
 
         new GdalPNGGenerator(ImageryComponent.ORTHO + "/" + infile.getBaseName() + ".png", product, component, monitor).process(infile);
-
-        throw new RuntimeException("Something bad happened");
       }
     }
 
