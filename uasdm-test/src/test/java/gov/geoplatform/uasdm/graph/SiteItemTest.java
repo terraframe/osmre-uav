@@ -19,8 +19,6 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.io.FileUtils;
-import org.json.JSONObject;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -122,10 +120,6 @@ public class SiteItemTest
     Assert.assertNotNull(properties.getDatetime());
     Assert.assertEquals("collection 2", properties.getTitle());
     Assert.assertEquals("collection 2", properties.getCollection());
-<<<<<<< HEAD
-=======
-//    Assert.assertNotNull(properties.getUpdated());
->>>>>>> refs/remotes/origin/master
     Assert.assertEquals("Sensor 1", properties.getSensor());
     Assert.assertEquals("Platform 1", properties.getPlatform());
     Assert.assertEquals("RGB", properties.getFaaNumber());

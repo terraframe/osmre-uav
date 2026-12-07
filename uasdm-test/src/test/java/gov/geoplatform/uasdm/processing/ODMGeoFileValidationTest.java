@@ -1,19 +1,21 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.processing;
+
+import java.util.TreeSet;
 
 import org.apache.commons.lang.StringUtils;
 import org.junit.Test;
@@ -40,19 +42,11 @@ public class ODMGeoFileValidationTest
   public void testValidate()
   {
     ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
-<<<<<<< HEAD
-    
-    payload.addImage("DSC00001.jpg", 0L);
-    payload.addImage("DSC00002.jpg", 0L);
-    payload.addImage("DSC00003.jpg", 0L);
-    
-=======
 
     payload.addImage("DSC00001.jpg", 10L);
     payload.addImage("DSC00002.jpg", 10L);
     payload.addImage("DSC00003.jpg", 10L);
 
->>>>>>> refs/remotes/origin/master
     payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg    -092.5672988  47.6537057    0589.32\nDSC00002.jpg   -092.5672988  47.6537057    0589.32\nDSC00003.jpg   -092.5672988  47.6537057    0589.32");
     validateThrowErrors(payload);
   }
@@ -61,19 +55,11 @@ public class ODMGeoFileValidationTest
   public void testValidateWhitespace()
   {
     ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
-<<<<<<< HEAD
-    
-    payload.addImage("DSC00001.jpg", 0L);
-    payload.addImage("DSC00002.jpg", 0L);
-    payload.addImage("DSC00003.jpg", 0L);
-    
-=======
 
     payload.addImage("DSC00001.jpg", 10L);
     payload.addImage("DSC00002.jpg", 10L);
     payload.addImage("DSC00003.jpg", 10L);
 
->>>>>>> refs/remotes/origin/master
     payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg	-092.5672988   47.6537057	0589.32\nDSC00002.jpg   -092.5672988  47.6537057	0589.32\nDSC00003.jpg   -092.5672988  47.6537057	0589.32");
     validateThrowErrors(payload);
   }
@@ -82,19 +68,11 @@ public class ODMGeoFileValidationTest
   public void testNoEPSG()
   {
     ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
-<<<<<<< HEAD
-    
-    payload.addImage("DSC00001.jpg", 0L);
-    payload.addImage("DSC00002.jpg", 0L);
-    payload.addImage("DSC00003.jpg", 0L);
-    
-=======
 
     payload.addImage("DSC00001.jpg", 10L);
     payload.addImage("DSC00002.jpg", 10L);
     payload.addImage("DSC00003.jpg", 10L);
 
->>>>>>> refs/remotes/origin/master
     payload.setGeoLocationFile("DSC00001.jpg    -092.5672988   47.6537057   0589.32\\nDSC00002.jpg   -092.5672988  47.6537057    0589.32\\nDSC00003.jpg   -092.5672988   47.6537057   0589.32");
     validateThrowErrors(payload);
   }
@@ -103,19 +81,11 @@ public class ODMGeoFileValidationTest
   public void testValidateBadCase()
   {
     ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
-<<<<<<< HEAD
-    
-    payload.addImage("DSC00001.JPG", 0L);
-    payload.addImage("DSC00002.JPG", 0L);
-    payload.addImage("DSC00003.JPG", 0L);
-    
-=======
 
     payload.addImage("DSC00001.jpg", 10L);
     payload.addImage("DSC00002.jpg", 10L);
     payload.addImage("DSC00003.jpg", 10L);
 
->>>>>>> refs/remotes/origin/master
     payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg -092.5672988 47.6537057 0589.32\nDSC00002.jpg -092.5672988 47.6537057 0589.32\nDSC00003.jpg -092.5672988 47.6537057 0589.32");
     validateThrowErrors(payload);
   }
@@ -137,19 +107,11 @@ public class ODMGeoFileValidationTest
   public void testValidateLatBounds()
   {
     ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
-<<<<<<< HEAD
-    
-    payload.addImage("DSC00001.jpg", 0L);
-    payload.addImage("DSC00002.jpg", 0L);
-    payload.addImage("DSC00003.jpg", 0L);
-    
-=======
 
     payload.addImage("DSC00001.jpg", 10L);
     payload.addImage("DSC00002.jpg", 10L);
     payload.addImage("DSC00003.jpg", 10L);
 
->>>>>>> refs/remotes/origin/master
     payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg -092.5672988 47.6537057 0589.32\nDSC00002.jpg 47.6537057 -092.5672988 0589.32\nDSC00003.jpg 47.6537057 -092.5672988 0589.32");
     validateThrowErrors(payload);
   }
@@ -158,26 +120,18 @@ public class ODMGeoFileValidationTest
   public void testValidateLongBounds()
   {
     ODMProcessingPayload payload = new ODMProcessingPayload(new ArchiveFileResource(new FileResource(new CloseableFile(""))));
-<<<<<<< HEAD
-    
-    payload.addImage("DSC00001.jpg", 0L);
-    payload.addImage("DSC00002.jpg", 0L);
-    payload.addImage("DSC00003.jpg", 0L);
-    
-=======
 
     payload.addImage("DSC00001.jpg", 10L);
     payload.addImage("DSC00002.jpg", 10L);
     payload.addImage("DSC00003.jpg", 10L);
 
->>>>>>> refs/remotes/origin/master
     payload.setGeoLocationFile("EPSG:4326\nDSC00001.jpg -0192.5672988 47.6537057 0589.32\nDSC00002.jpg -092.5672988 47.6537057 0589.32\nDSC00003.jpg -092.567298847.6537057  0589.32");
     validateThrowErrors(payload);
   }
 
   private void validateThrowErrors(ODMProcessingPayload payload)
   {
-    GeoLocationValidationResults results = GeoLocationFileValidator.validate(FileFormat.ODM, payload);
+    GeoLocationValidationResults results = GeoLocationFileValidator.validate(FileFormat.ODM, payload.getArchive(), new TreeSet<>());
 
     if (results.hasErrors())
     {

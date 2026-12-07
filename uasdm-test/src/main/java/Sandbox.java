@@ -1,17 +1,18 @@
+
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 
 /**
@@ -46,7 +47,6 @@
  * the License.
  */
 import java.io.File;
-import java.io.FileInputStream;
 import java.sql.SQLException;
 import java.util.LinkedList;
 import java.util.List;
@@ -57,10 +57,6 @@ import org.apache.http.auth.UsernamePasswordCredentials;
 import org.apache.http.client.CredentialsProvider;
 import org.apache.http.impl.client.BasicCredentialsProvider;
 import org.apache.http.impl.nio.client.HttpAsyncClientBuilder;
-import org.apache.tika.metadata.Metadata;
-import org.apache.tika.parser.ParseContext;
-import org.apache.tika.parser.xml.XMLParser;
-import org.apache.tika.sax.BodyContentHandler;
 import org.elasticsearch.client.RestClient;
 import org.elasticsearch.client.RestClientBuilder;
 import org.elasticsearch.client.RestClientBuilder.HttpClientConfigCallback;
@@ -88,7 +84,6 @@ import gov.geoplatform.uasdm.bus.WorkflowTask;
 import gov.geoplatform.uasdm.bus.WorkflowTaskQuery;
 import gov.geoplatform.uasdm.graph.ODMRun;
 import gov.geoplatform.uasdm.graph.Product;
-import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.index.elastic.ElasticSearchIndex;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.StacItem;
@@ -116,8 +111,7 @@ public class Sandbox
   {
     // HELLO
     File file = new File("/home/jsmethie/Documents/OSMRE/data/small-fix/DJI_0583.jpeg");
-    
-    
+
     SystemProcessExecutor executor = new SystemProcessExecutor();
     executor.execute(new String[] { "exiftool", "-GPSPosition", "-c", "%.9f", file.getAbsolutePath() });
 
@@ -129,7 +123,6 @@ public class Sandbox
 
       String token = tokens[1].trim();
 
-<<<<<<< HEAD
       String[] coordinates = token.split(",");
 
       String latitude = coordinates[0].trim();
@@ -147,62 +140,49 @@ public class Sandbox
 
       latitude = latitude.replaceAll("S", "").replaceAll("N", "");
       longitutde = longitutde.replaceAll("E", "").replaceAll("W", "");
-=======
-//    JSONObject criteria = new JSONObject("{\"should\":[{\"field\":\"bounds\",\"id\":\"4642708e-ea82-4591-8a11-ff7039925118\",\"label\":\"Bounds\",\"value\":{\"_sw\":{\"lng\":-127.25881772939388,\"lat\":20.357148832341863},\"_ne\":{\"lng\":-64.67488227060727,\"lat\":52.711281241966475}}}],\"must\":[{\"field\":\"site\",\"id\":\"51956c50-c514-4694-97dd-e5723dbbb344\",\"label\":\"Site\",\"value\":\"abc\"}]}\n");
-//
-//    Page<StacItem> items = IndexService.getItems(criteria, 30, 1);
-//
-//    System.out.println(items.toJSON().toString());
-//
-//    // testElasticSearch();
-//
-//    IndexService.shutdown();
-    
-    
+    }
+    // JSONObject criteria = new
+    // JSONObject("{\"should\":[{\"field\":\"bounds\",\"id\":\"4642708e-ea82-4591-8a11-ff7039925118\",\"label\":\"Bounds\",\"value\":{\"_sw\":{\"lng\":-127.25881772939388,\"lat\":20.357148832341863},\"_ne\":{\"lng\":-64.67488227060727,\"lat\":52.711281241966475}}}],\"must\":[{\"field\":\"site\",\"id\":\"51956c50-c514-4694-97dd-e5723dbbb344\",\"label\":\"Site\",\"value\":\"abc\"}]}\n");
+    //
+    // Page<StacItem> items = IndexService.getItems(criteria, 30, 1);
+    //
+    // System.out.println(items.toJSON().toString());
+    //
+    // // testElasticSearch();
+    //
+    // IndexService.shutdown();
+
     String statement = "SELECT FROM " + MdGraphClassDAO.getMdGraphClassDAO(ODMRun.CLASS).getDBClassName();
     statement += " WHERE saved = :saved";
-    
+
     GraphQuery<ODMRun> query = new GraphQuery<ODMRun>(statement);
     query.setParameter("saved", true);
-    
+
     List<ODMRun> results = query.getResults();
-    
+
     System.out.println("Results size: " + results.size());
-    
-    for(ODMRun run : results) {
-//      UasComponent component = run.getComponent();
->>>>>>> refs/remotes/origin/master
-      
-<<<<<<< HEAD
-      System.out.println(latitude);
-      System.out.println(longitutde);
-=======
-//      int items = RemoteFileFacade.getItemCount(component.getS3location() + ImageryComponent.ORTHO + "/" + run.getOid());
-//      
-//      System.out.println("Items for version " + component.getS3location() + " - " + run.getOid() + ": " + items);      
->>>>>>> refs/remotes/origin/master
-    }
 
   }
-//
+
+  //
   public static void testTika() throws Exception
   {
-    BodyContentHandler handler = new BodyContentHandler();
-    Metadata metadata = new Metadata();
-    FileInputStream inputstream = new FileInputStream(new File("pom.xml"));
-    ParseContext pcontext = new ParseContext();
-
-    // Xml parser
-    XMLParser xmlparser = new XMLParser();
-    xmlparser.parse(inputstream, handler, metadata, pcontext);
-    System.out.println("Contents of the document:" + handler.toString());
-    System.out.println("Metadata of the document:");
-    String[] metadataNames = metadata.names();
-
-    for (String name : metadataNames)
-    {
-      System.out.println(name + ": " + metadata.get(name));
-    }
+    // BodyContentHandler handler = new BodyContentHandler();
+    // Metadata metadata = new Metadata();
+    // FileInputStream inputstream = new FileInputStream(new File("pom.xml"));
+    // ParseContext pcontext = new ParseContext();
+    //
+    // // Xml parser
+    // XMLParser xmlparser = new XMLParser();
+    // xmlparser.parse(inputstream, handler, metadata, pcontext);
+    // System.out.println("Contents of the document:" + handler.toString());
+    // System.out.println("Metadata of the document:");
+    // String[] metadataNames = metadata.names();
+    //
+    // for (String name : metadataNames)
+    // {
+    // System.out.println(name + ": " + metadata.get(name));
+    // }
 
   }
 

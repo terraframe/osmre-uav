@@ -1,17 +1,17 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.mock;
 
@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
 import gov.geoplatform.uasdm.cog.TiTillerProxy.BBoxView;
 import gov.geoplatform.uasdm.graph.Product;
@@ -105,8 +106,6 @@ public class MockRemoteFileService implements RemoteFileService
   }
 
   @Override
-<<<<<<< HEAD
-=======
   public RemoteFileObject download(String key, String range)
   {
     this.actions.add(new RemoteFileAction(RemoteFileActionType.DOWNLOAD, key, range));
@@ -115,7 +114,6 @@ public class MockRemoteFileService implements RemoteFileService
   }
 
   @Override
->>>>>>> refs/remotes/origin/master
   public void createFolder(String key)
   {
     this.actions.add(new RemoteFileAction(RemoteFileActionType.CREATE_FOLDER, key));
@@ -156,11 +154,7 @@ public class MockRemoteFileService implements RemoteFileService
   {
     this.actions.add(new RemoteFileAction(RemoteFileActionType.UPLOAD, file, key, monitor));
 
-<<<<<<< HEAD
-    return "";
-=======
     return key;
->>>>>>> refs/remotes/origin/master
   }
 
   @Override
@@ -273,63 +267,34 @@ public class MockRemoteFileService implements RemoteFileService
 
     return new MockRemoteFileObject();
   }
-<<<<<<< HEAD
-=======
 
   @Override
   public String presignUrl(String key, Duration duration)
   {
     return null;
   }
->>>>>>> refs/remotes/origin/master
 
   @Override
   public void copyFolder(String sourceKey, String sourceBucket, String destKey, String destBucket)
   {
-<<<<<<< HEAD
 
   }
 
   @Override
   public void destroy()
   {
-    // TODO Auto-generated method stub
 
   }
 
   @Override
-  public RemoteFileObject download(String key, String range)
+  public Optional<String> findSuffix(String key, String suffix)
   {
-    this.actions.add(new RemoteFileAction(RemoteFileActionType.DOWNLOAD, key, range));
-
-    return this.getMockFile(key);
-  }
-
-  @Override
-  public String presignUrl(String key, Duration duration)
-  {
-    // TODO Auto-generated method stub
-    return null;
+    return Optional.empty();
   }
 
   @Override
   public String getUrl(String bucket, String key)
   {
-    // TODO Auto-generated method stub
     return null;
-=======
->>>>>>> refs/remotes/origin/master
   }
-
-  @Override
-  public void destroy()
-  {
-  }
-
-  @Override
-  public String getUrl(String bucket, String key)
-  {
-    return key;
-  }
-
 }

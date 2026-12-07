@@ -44,6 +44,9 @@
     <geotools.version>16.1</geotools.version>
     <spring.version>6.2.19</spring.version>
     <spring.security.version>6.5.11</spring.security.version>
+
+    <node.version>v22.23.3</node.version>
+    <npm.version>10.9.9</npm.version>
   </properties>
   
   <licenses>
