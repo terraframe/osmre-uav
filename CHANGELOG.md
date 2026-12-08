@@ -2,6 +2,22 @@
 # Release Notes
 
 
+## [1.8.8](https://github.com/terraframe/osmre-uav/releases/tag/1.8.8) (2026-12-08)
+
+### Features
+
+ - added ability to process raw images with a geo logger file which doesn&#x27;t contain entries for all images in the raw folder with anexplicit warning  ([3906d](https://github.com/terraframe/osmre-uav/commit/3906d909d317544f4cb6000648a94ebbaf9b5174))
+
+### Bug Fixes
+
+   - call the Spring ERoS push endpoint correctly; drop unused bureaus() pushToEros() still used the pre-Spring URL &#x27;/eros/push&#x27; and sent a JSONbody, but ErosController maps POST /api/eros/push and reads collectionIdas a @RequestParam. Use the /api URL and send collectionId as a queryparameter.ManagementService.bureaus() called the non-existent &#x27;/uav/bureaus&#x27; and hadno callers; the UAV screens get bureaus from /api/uav/get and/api/uav/new-instance.Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;  ([78bf4](https://github.com/terraframe/osmre-uav/commit/78bf4ef1dc06568ab417cbdc538621149e8b57fa))
+   - **dev** serve dev bundles locally instead of proxying them to the WAR The Vite-based dev server applies the proxy before serving its own files,so the &quot;/&quot; catch-all forwarded index.html, main.js and even/@vite/client to the backend, serving the WAR&#x27;s production build. Add abypass on the catch-all for the dev server&#x27;s own files (index, top-levelbundles, assets/, media/, Vite /@ internals); everything else, e.g./eros and /uav, is still proxied.Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;  ([97648](https://github.com/terraframe/osmre-uav/commit/976486043a74bbc2f28b775a8fd0429a03f37548))
+   - pom.xml to reduce vulnerabilities The following vulnerabilities are fixed with an upgrade:- https://snyk.io/vuln/SNYK-JAVA-IONETTY-18233079- https://snyk.io/vuln/SNYK-JAVA-ORGSPRINGFRAMEWORK-18326609  ([3b98f](https://github.com/terraframe/osmre-uav/commit/3b98fb0f6c4c5340ae33826ec6934b82fbba12a6))
+   - pom.xml to reduce vulnerabilities The following vulnerabilities are fixed with an upgrade:- https://snyk.io/vuln/SNYK-JAVA-IONETTY-18233079- https://snyk.io/vuln/SNYK-JAVA-ORGSPRINGFRAMEWORK-18326609  ([4b913](https://github.com/terraframe/osmre-uav/commit/4b91374a268059b164a480e3e4c5003a9785f90e))
+   - uasdm-fargate-erossync/pom.xml to reduce vulnerabilities The following vulnerabilities are fixed with an upgrade:- https://snyk.io/vuln/SNYK-JAVA-ORGAPACHECOMMONS-9511703- https://snyk.io/vuln/SNYK-JAVA-ORGAPACHECOMMONS-9511704  ([fbd6f](https://github.com/terraframe/osmre-uav/commit/fbd6fd4ec32506e59c2dc926b15374f8ba323503))
+
+
+
 ## [1.8.7](https://github.com/terraframe/osmre-uav/releases/tag/1.8.7) (2026-11-09)
 
 

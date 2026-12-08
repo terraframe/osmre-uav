@@ -20,7 +20,7 @@
 
   <groupId>gov.osmre.uasdm</groupId>
   <artifactId>uasdm</artifactId>
-  <version>1.8.8-SNAPSHOT</version>
+  <version>1.8.9-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <name>UASDM</name>
@@ -318,7 +318,7 @@
     								</goals>
     							</pluginExecutionFilter>
     							<action>
-    								<ignore/>
+    								<ignore />
     							</action>
     						</pluginExecution>
     					</pluginExecutions>
