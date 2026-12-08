@@ -38,6 +38,7 @@ public class SpringInstanceTestClassRunner extends SpringJUnit4ClassRunner
     if (test instanceof InstanceTestClassListener && InstanceSetupListener == null)
     {
       InstanceSetupListener = (InstanceTestClassListener) test;
+
       InstanceSetupListener.beforeClassSetup();
     }
     return test;

@@ -15,11 +15,14 @@
  */
 package gov.geoplatform.uasdm.remote;
 
+import static org.mockito.Mockito.clearInvocations;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.LinkedList;
-import java.util.List;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -38,22 +41,23 @@ import gov.geoplatform.uasdm.mock.MockRemoteFileMetadata;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.processing.InMemoryMonitor;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileAction;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileActionType;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.view.SiteObject;
 
+/**
+ * Checks that each RemoteFileFacade method passes its arguments through to the
+ * remote file service, and makes no other calls. TestDataSet clears the calls
+ * made while setting up the test data.
+ */
 public class RemoteFileFacadeTest extends Area51DataTest
 {
-  private Product               product;
+  private Product    product;
 
-  private Collection            collection;
+  private Collection collection;
 
-  private Document              target;
+  private Document   target;
 
-  private MockRemoteFileService service;
-
+  @Override
   @Before
   @Request
   public void setUp()
@@ -63,10 +67,9 @@ public class RemoteFileFacadeTest extends Area51DataTest
     collection = Area51DataSet.COLLECTION_FISHBED.getServerObject();
     product = collection.getProducts().get(0);
     target = Area51DataSet.ORTHO_DOCUMENT.getServerObject();
-
-    service = (MockRemoteFileService) RemoteFileFacade.getService();
   }
 
+  @Override
   @After
   @Request
   public void tearDown()
@@ -88,19 +91,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.download("test.JPG", tempFile);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.DOWNLOAD, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(2, parameters.length);
-    Assert.assertEquals("test.JPG", parameters[0]);
-    Assert.assertEquals(tempFile, parameters[1]);
+    verify(remoteFileService).download("test.JPG", tempFile);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -109,18 +101,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
   {
     RemoteFileFacade.proxy("test.JPG");
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.PROXY, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals("test.JPG", parameters[0]);
+    verify(remoteFileService).proxy("test.JPG");
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -129,18 +111,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
   {
     RemoteFileFacade.download("test.JPG");
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.DOWNLOAD, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals("test.JPG", parameters[0]);
+    verify(remoteFileService).download("test.JPG");
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -150,19 +122,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
     String range = "Range: bytes=0-499";
     RemoteFileFacade.download("test.JPG", range);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.DOWNLOAD, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(2, parameters.length);
-    Assert.assertEquals("test.JPG", parameters[0]);
-    Assert.assertEquals(range, parameters[1]);
+    verify(remoteFileService).download("test.JPG", range);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -171,18 +132,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
   {
     RemoteFileFacade.createFolder("site/");
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.CREATE_FOLDER, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals("site/", parameters[0]);
+    verify(remoteFileService).createFolder("site/");
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -196,21 +147,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.copyObject(sourceKey, sourceBucket, targetKey, targetBucket);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.COPY, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(4, parameters.length);
-    Assert.assertEquals(sourceKey, parameters[0]);
-    Assert.assertEquals(sourceBucket, parameters[1]);
-    Assert.assertEquals(targetKey, parameters[2]);
-    Assert.assertEquals(targetBucket, parameters[3]);
+    verify(remoteFileService).copyObject(sourceKey, sourceBucket, targetKey, targetBucket);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -221,18 +159,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.deleteObject(key);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.DELETE, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals(key, parameters[0]);
+    verify(remoteFileService).deleteObject(key);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -244,19 +172,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.deleteObject(key, bucket);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.DELETE, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(2, parameters.length);
-    Assert.assertEquals(key, parameters[0]);
-    Assert.assertEquals(bucket, parameters[1]);
+    verify(remoteFileService).deleteObject(key, bucket);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -267,18 +184,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.deleteObjects(key);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.DELETE_FOLDER, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals(key, parameters[0]);
+    verify(remoteFileService).deleteObjects(key);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -290,19 +197,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.deleteObjects(key, bucket);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.DELETE_FOLDER, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(2, parameters.length);
-    Assert.assertEquals(key, parameters[0]);
-    Assert.assertEquals(bucket, parameters[1]);
+    verify(remoteFileService).deleteObjects(key, bucket);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -312,22 +208,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
     LinkedList<SiteObject> items = new LinkedList<SiteObject>();
     RemoteFileFacade.getSiteObjects(collection, ImageryComponent.RAW, items, 1L, 20L);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.GET_ITEMS, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(5, parameters.length);
-    Assert.assertEquals(collection, parameters[0]);
-    Assert.assertEquals(ImageryComponent.RAW, parameters[1]);
-    Assert.assertEquals(items, parameters[2]);
-    Assert.assertEquals(Long.valueOf(1), parameters[3]);
-    Assert.assertEquals(Long.valueOf(20), parameters[4]);
+    verify(remoteFileService).getSiteObjects(collection, ImageryComponent.RAW, items, 1L, 20L);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -341,20 +223,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.uploadFile(tempFile, key, monitor);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.UPLOAD, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(3, parameters.length);
-    Assert.assertEquals(tempFile, parameters[0]);
-    Assert.assertEquals(key, parameters[1]);
-    Assert.assertEquals(monitor, parameters[2]);
+    verify(remoteFileService).uploadFile(tempFile, key, monitor);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -368,20 +238,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
     {
       RemoteFileFacade.uploadFile(key, metadata, stream);
 
-      List<RemoteFileAction> actions = service.getActions();
-
-      Assert.assertEquals(1, actions.size());
-
-      RemoteFileAction action = actions.get(0);
-
-      Assert.assertEquals(RemoteFileActionType.UPLOAD, action.getType());
-
-      Object[] parameters = action.getParameters();
-
-      Assert.assertEquals(3, parameters.length);
-      Assert.assertEquals(key, parameters[0]);
-      Assert.assertEquals(metadata, parameters[1]);
-      Assert.assertEquals(stream, parameters[2]);
+      verify(remoteFileService).putFile(key, metadata, stream);
+      verifyNoMoreInteractions(remoteFileService);
     }
   }
 
@@ -389,20 +247,12 @@ public class RemoteFileFacadeTest extends Area51DataTest
   @Request
   public void testCalculateSize()
   {
-    RemoteFileFacade.calculateSize(collection);
+    Long size = RemoteFileFacade.calculateSize(collection);
 
-    List<RemoteFileAction> actions = service.getActions();
+    Assert.assertEquals(Long.valueOf(1L), size);
 
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.SIZE, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals(collection, parameters[0]);
+    verify(remoteFileService).calculateSize(collection);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -416,21 +266,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.uploadDirectory(directory, key, monitor, false);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.UPLOAD_FOLDER, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(4, parameters.length);
-    Assert.assertEquals(directory, parameters[0]);
-    Assert.assertEquals(key, parameters[1]);
-    Assert.assertEquals(monitor, parameters[2]);
-    Assert.assertEquals(false, parameters[3]);
+    verify(remoteFileService).uploadDirectory(directory, key, monitor, false);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -445,22 +282,8 @@ public class RemoteFileFacadeTest extends Area51DataTest
 
     RemoteFileFacade.uploadDirectory(directory, key, bucket, monitor, false);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.UPLOAD_FOLDER, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(5, parameters.length);
-    Assert.assertEquals(directory, parameters[0]);
-    Assert.assertEquals(key, parameters[1]);
-    Assert.assertEquals(bucket, parameters[2]);
-    Assert.assertEquals(monitor, parameters[3]);
-    Assert.assertEquals(false, parameters[4]);
+    verify(remoteFileService).uploadDirectory(directory, key, bucket, monitor, false);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -469,20 +292,10 @@ public class RemoteFileFacadeTest extends Area51DataTest
   {
     String key = ImageryComponent.RAW + "/test.JPG";
 
-    RemoteFileFacade.objectExists(key);
+    Assert.assertFalse(RemoteFileFacade.objectExists(key));
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.EXISTS, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals(key, parameters[0]);
+    verify(remoteFileService).objectExists(key);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -491,22 +304,13 @@ public class RemoteFileFacadeTest extends Area51DataTest
   {
     StacItem item = product.toStacItem();
 
-    this.service.clear();
+    // Only check the call made by the facade
+    clearInvocations(remoteFileService);
 
     RemoteFileFacade.putStacItem(item);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.PUT_STAC_ITEM, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals(item, parameters[0]);
+    verify(remoteFileService).putStacItem(item);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
@@ -515,45 +319,30 @@ public class RemoteFileFacadeTest extends Area51DataTest
   {
     RemoteFileFacade.removeStacItem(product);
 
-    List<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.REMOVE_STAC_ITEM, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals(product, parameters[0]);
+    verify(remoteFileService).removeStacItem(product);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
   @Request
   public void testGetStacItem()
   {
-    RemoteFileFacade.getStacItem(product);
+    StacItem item = RemoteFileFacade.getStacItem(product);
 
-    List<RemoteFileAction> actions = service.getActions();
+    // Parsed from the stac_item.json test resource returned by the mock
+    Assert.assertNotNull(item);
 
-    Assert.assertEquals(1, actions.size());
-
-    RemoteFileAction action = actions.get(0);
-
-    Assert.assertEquals(RemoteFileActionType.GET_STAC_ITEM, action.getType());
-
-    Object[] parameters = action.getParameters();
-
-    Assert.assertEquals(1, parameters.length);
-    Assert.assertEquals(product, parameters[0]);
+    verify(remoteFileService).getStacItem(product);
+    verifyNoMoreInteractions(remoteFileService);
   }
 
   @Test
   @Request
   public void testGetBoundingBox()
   {
-    Assert.assertNotNull(service.getBoundingBox(product, target));
-  }
+    Assert.assertNotNull(RemoteFileFacade.getBoundingBox(product, target));
 
+    verify(remoteFileService).getBoundingBox(product, target);
+    verifyNoMoreInteractions(remoteFileService);
+  }
 }

@@ -1,14 +1,16 @@
 package gov.geoplatform.uasdm.config;
 
+import org.mockito.Mockito;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import org.springframework.test.context.bean.override.mockito.MockReset;
 
 import gov.geoplatform.uasdm.mock.MockIndex;
-import gov.geoplatform.uasdm.mock.MockODMService;
+import gov.geoplatform.uasdm.mock.ODMServiceDefaultAnswer;
+import gov.geoplatform.uasdm.mock.RemoteFileServiceDefaultAnswer;
 import gov.geoplatform.uasdm.odm.ODMServiceIF;
 import gov.geoplatform.uasdm.remote.RemoteFileService;
 import gov.geoplatform.uasdm.service.business.IndexService;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
 import gov.geoplatform.uasdm.service.business.MockTiTillerFactoryService;
 import gov.geoplatform.uasdm.service.business.NoOpEmailBusinessService;
 import gov.geoplatform.uasdm.service.business.TiTillerFactoryService;
@@ -17,24 +19,28 @@ import net.geoprism.registry.service.business.EmailBusinessServiceIF;
 public class TestConfig extends SpringAppConfig
 {
   /**
-   * Replaces the real ODMService, which talks to a NodeODM server, with a mock.
+   * Replaces the ODMService, which talks to a NodeODM server, with a Mockito
+   * mock. Its behaviour comes from its default answer rather than from stubs,
+   * so it is never re-stubbed while ODM tasks on background threads are using
+   * it. Spring resets it after each test, which clears recorded calls and any
+   * when(...) overrides but keeps the default answer.
    */
   @Bean
   @Primary
-  public ODMServiceIF mockOdmService()
+  public ODMServiceIF mockODMService()
   {
-    return new MockODMService();
+    return Mockito.mock(ODMServiceIF.class, MockReset.withSettings(MockReset.AFTER).defaultAnswer(new ODMServiceDefaultAnswer()));
   }
 
   /**
-   * Replaces the S3 service with a mock which records the actions it receives.
-   * Tests reset it with {@link MockRemoteFileService#clear()}.
+   * Replaces the S3 service with a Mockito mock. See
+   * {@link #mockODMService()}.
    */
   @Bean
   @Primary
   public RemoteFileService mockRemoteFileService()
   {
-    return new MockRemoteFileService();
+    return Mockito.mock(RemoteFileService.class, MockReset.withSettings(MockReset.AFTER).defaultAnswer(new RemoteFileServiceDefaultAnswer()));
   }
 
   /**

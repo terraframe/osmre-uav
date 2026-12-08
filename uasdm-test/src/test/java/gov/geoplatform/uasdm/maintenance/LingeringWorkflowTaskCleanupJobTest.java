@@ -30,10 +30,13 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+import com.runwaysdk.query.OIterator;
+import com.runwaysdk.query.QueryFactory;
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.Area51DataTest;
 import gov.geoplatform.uasdm.CollectionStatus;
+import gov.geoplatform.uasdm.CollectionStatusQuery;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.WorkflowTaskStatus;
 import gov.geoplatform.uasdm.bus.OrthoProcessingTask;
@@ -189,6 +192,20 @@ public class LingeringWorkflowTaskCleanupJobTest extends Area51DataTest
     catch (com.runwaysdk.dataaccess.cache.DataNotFoundException e)
     {
       return null;
+    }
+  }
+
+  private static void deleteStatusesForComponent(String componentId)
+  {
+    CollectionStatusQuery query = new CollectionStatusQuery(new QueryFactory());
+    query.WHERE(query.getComponent().EQ(componentId));
+
+    try (OIterator<? extends CollectionStatus> it = query.getIterator())
+    {
+      for (CollectionStatus status : it.getAll())
+      {
+        status.delete();
+      }
     }
   }
 
@@ -446,6 +463,12 @@ public class LingeringWorkflowTaskCleanupJobTest extends Area51DataTest
   public void testStatusWithTasksIsRecalculated()
   {
     this.createTask(new WorkflowTask(), ODMStatus.RUNNING.getLabel(), null);
+
+    // updateStatus only updates the first status it finds for a collection, so
+    // the collection must have exactly one. Applying the task created one, and
+    // earlier test classes may have left others.
+    deleteStatusesForComponent(getCollectionOid());
+
     CollectionStatus status = this.createStatus(getCollectionOid(), ODMStatus.NEW.getLabel());
 
     LingeringWorkflowTaskCleanupJob.Result result = daysLater(0).cleanupCollectionStatus();

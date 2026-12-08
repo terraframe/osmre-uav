@@ -24,6 +24,8 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.ArgumentMatchers;
+import org.mockito.Mockito;
 
 import com.runwaysdk.Pair;
 import com.runwaysdk.resource.ArchiveFileResource;
@@ -42,8 +44,6 @@ import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.odm.ODMProcessConfiguration;
 import gov.geoplatform.uasdm.odm.ODMProcessingTask;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileAction;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.test.TestDataSet;
 import gov.geoplatform.uasdm.util.FileTestUtils;
@@ -92,12 +92,10 @@ public class CollectionUploadEventTest extends Area51DataTest
 
         event.handleUploadFinish(pair.getFirst(), uploadTarget, resource, false, new ODMProcessConfiguration("test"));
 
-        // Validate the files were uploaded
-        MockRemoteFileService service = (MockRemoteFileService) RemoteFileFacade.getService();
-
-        java.util.Collection<RemoteFileAction> actions = service.getActions();
-
-        Assert.assertTrue(actions.size() > 5);
+        // Validate the four images and the video were uploaded, and the
+        // collection's size was recalculated
+        Mockito.verify(remoteFileService, Mockito.times(5)).uploadFile(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any());
+        Mockito.verify(remoteFileService, Mockito.atLeastOnce()).calculateSize(ArgumentMatchers.any());
 
         List<DocumentIF> documents = collection.getDocuments();
 
@@ -131,13 +129,11 @@ public class CollectionUploadEventTest extends Area51DataTest
 
         event.handleUploadFinish(pair.getFirst(), uploadTarget, resource, false, new ODMProcessConfiguration("test"));
 
-        // Validate the files were removed and upldated
-        MockRemoteFileService service = (MockRemoteFileService) RemoteFileFacade.getService();
-
-        java.util.Collection<RemoteFileAction> actions = service.getActions();
-
-        // Assert.assertTrue(actions.size() > 2);
-        Assert.assertEquals(2, actions.size());
+        // Validate the orthophoto was uploaded, the collection's size was
+        // recalculated, and nothing else was sent to S3
+        Mockito.verify(remoteFileService).uploadFile(ArgumentMatchers.any(File.class), ArgumentMatchers.endsWith("ortho/odm_orthophoto_test.tif"), ArgumentMatchers.any());
+        Mockito.verify(remoteFileService).calculateSize(ArgumentMatchers.any());
+        Mockito.verifyNoMoreInteractions(remoteFileService);
 
         List<DocumentIF> documents = collection.getDocuments();
 

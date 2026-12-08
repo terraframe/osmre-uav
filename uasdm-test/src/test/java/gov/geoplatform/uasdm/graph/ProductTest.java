@@ -25,6 +25,8 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.locationtech.jts.geom.Envelope;
+import org.mockito.ArgumentMatchers;
+import org.mockito.Mockito;
 
 import com.runwaysdk.session.Request;
 
@@ -39,9 +41,6 @@ import gov.geoplatform.uasdm.model.StacItem.Asset;
 import gov.geoplatform.uasdm.model.StacItem.Properties;
 import gov.geoplatform.uasdm.model.StacLink;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileAction;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileActionType;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.view.SiteObject;
 
@@ -243,19 +242,12 @@ public class ProductTest extends Area51DataTest
   {
     product.togglePublished();
 
-    MockRemoteFileService service = (MockRemoteFileService) RemoteFileFacade.getService();
-    java.util.Collection<RemoteFileAction> actions = service.getActions();
-
-    Assert.assertEquals(5, actions.size());
-
-    List<RemoteFileActionType> types = actions.stream().map(a -> a.getType()).collect(Collectors.toList());
-
     // On publish the data should be copied over to the public bucket
     // The stac items needs to be removed from the private bucket and
     // put into the public bucket as well as updating the asset urls
-    Assert.assertTrue(types.contains(RemoteFileActionType.COPY));
-    Assert.assertTrue(types.contains(RemoteFileActionType.REMOVE_STAC_ITEM));
-    Assert.assertTrue(types.contains(RemoteFileActionType.PUT_STAC_ITEM));
+    Mockito.verify(remoteFileService, Mockito.times(3)).copyObject(ArgumentMatchers.anyString(), ArgumentMatchers.anyString(), ArgumentMatchers.anyString(), ArgumentMatchers.anyString());
+    Mockito.verify(remoteFileService).removeStacItem(ArgumentMatchers.any());
+    Mockito.verify(remoteFileService).putStacItem(ArgumentMatchers.any());
   }
 
   @Test

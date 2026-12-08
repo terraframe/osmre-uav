@@ -23,6 +23,8 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.mockito.Mockito;
+
 import com.runwaysdk.ClientSession;
 import com.runwaysdk.business.BusinessFacade;
 import com.runwaysdk.business.graph.GraphQuery;
@@ -71,7 +73,6 @@ import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.mock.MockIndex;
 import gov.geoplatform.uasdm.odm.ODMStatusServer;
 import gov.geoplatform.uasdm.odm.OnceTaskService;
-import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
 import net.geoprism.GeoprismUser;
 import net.geoprism.GeoprismUserQuery;
 import net.geoprism.gis.geoserver.GeoserverFacade;
@@ -219,11 +220,25 @@ abstract public class TestDataSet
     });
   }
 
+  /**
+   * Forgets the calls recorded by the mocked remote file service, keeping its
+   * stubs, so tests only see the calls they make themselves.
+   */
+  public static void clearRemoteFileCalls()
+  {
+    Object service = RemoteFileFacade.getService();
+
+    if (Mockito.mockingDetails(service).isMock())
+    {
+      Mockito.clearInvocations(service);
+    }
+  }
+
   @Request
   public void setUpSuiteData()
   {
     // Setup mock services
-    ((MockRemoteFileService) RemoteFileFacade.getService()).clear();
+    clearRemoteFileCalls();
     ((MockIndex) IndexFacade.getIndex()).reset();
     ODMStatusServer.setService(new OnceTaskService());
 
@@ -267,7 +282,7 @@ abstract public class TestDataSet
     setUpAfterApply();
 
     // Reset mock services
-    ((MockRemoteFileService) RemoteFileFacade.getService()).clear();
+    clearRemoteFileCalls();
     ((MockIndex) IndexFacade.getIndex()).reset();
   }
 
