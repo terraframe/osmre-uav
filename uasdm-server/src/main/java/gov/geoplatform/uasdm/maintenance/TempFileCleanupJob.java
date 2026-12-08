@@ -16,95 +16,204 @@
 package gov.geoplatform.uasdm.maintenance;
 
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.attribute.FileTime;
+import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-import java.util.stream.Stream;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+/**
+ * Deletes files from the temp directory which have not been modified within
+ * the retention period, along with any directories which that leaves empty.
+ * The temp directory itself is never deleted.
+ */
 @Component
-public class TempFileCleanupJob {
+public class TempFileCleanupJob
+{
+  private static final Logger log = LoggerFactory.getLogger(TempFileCleanupJob.class);
 
-    private static final Logger log = LoggerFactory.getLogger(TempFileCleanupJob.class);
+  /**
+   * The number of files and directories deleted by one cleanup.
+   */
+  public static record Result(int filesDeleted, int directoriesDeleted)
+  {
+  }
 
-    /**
-     * Directory to clean.
-     * Defaults to java.io.tmpdir if not set.
-     */
-    @Value("${app.temp-dir:#{systemProperties['java.io.tmpdir']}}")
-    private String tempDir;
+  /**
+   * Directory to clean.
+   */
+  private final Path          root;
 
-    /**
-     * Retention in days. Files older than this are deleted.
-     */
-    @Value("${app.temp-retention-days:10}")
-    private long retentionDays;
+  /**
+   * Files and directories last modified longer ago than this are deleted.
+   */
+  private final Duration      retention;
 
-    /**
-     * Runs once a day at 03:00.
-     * Cron format: second minute hour day-of-month month day-of-week
-     */
-    @Scheduled(cron = "0 0 3 * * *")
-    public void cleanUpTempFiles() {
-        Path dir = Paths.get(tempDir);
+  private final Clock         clock;
 
-        if (!Files.isDirectory(dir)) {
-            log.trace("TempFileCleanupJob: '{}' is not a directory, skipping cleanup", dir);
-            return;
-        }
+  /**
+   * @param tempDir
+   *          Directory to clean. Defaults to java.io.tmpdir if not set.
+   * @param retentionDays
+   *          Retention in days. Files older than this are deleted.
+   */
+  @Autowired
+  public TempFileCleanupJob(@Value("${app.temp-dir:#{systemProperties['java.io.tmpdir']}}") String tempDir, @Value("${app.temp-retention-days:10}") long retentionDays)
+  {
+    this(Paths.get(tempDir), Duration.ofDays(retentionDays), Clock.systemUTC());
+  }
 
-        Instant cutoff = Instant.now().minus(retentionDays, ChronoUnit.DAYS);
-        log.trace("TempFileCleanupJob: cleaning '{}' for files older than {} ({} days)",
-                 dir, cutoff, retentionDays);
+  TempFileCleanupJob(Path root, Duration retention, Clock clock)
+  {
+    this.root = root;
+    this.retention = retention;
+    this.clock = clock;
+  }
 
-        // First delete old files
-        try (Stream<Path> paths = Files.walk(dir)) {
-            paths
-                .filter(Files::isRegularFile)
-                .forEach(path -> deleteIfOlderThan(path, cutoff));
-        } catch (IOException e) {
-            log.trace("TempFileCleanupJob: error walking directory {}", dir, e);
-        }
+  /**
+   * Runs once a day at 03:00. Cron format: second minute hour day-of-month
+   * month day-of-week
+   */
+  @Scheduled(cron = "0 0 3 * * *")
+  public void scheduledCleanup()
+  {
+    Result result = this.cleanUp();
 
-        // Optionally, delete empty directories afterwards
-        try (Stream<Path> paths = Files.walk(dir)) {
-            paths
-                .filter(Files::isDirectory)
-                .sorted((a, b) -> b.getNameCount() - a.getNameCount()) // deepest first
-                .forEach(this::deleteIfEmpty);
-        } catch (IOException e) {
-            log.trace("TempFileCleanupJob: error removing empty directories in {}", dir, e);
-        }
+    log.info("TempFileCleanupJob: deleted {} files and {} empty directories from '{}'", result.filesDeleted(), result.directoriesDeleted(), this.root);
+  }
+
+  /**
+   * Deletes regular files under the root which were last modified before the
+   * retention cutoff, then deletes any directory under the root which is empty
+   * and was last modified before the cutoff. A directory's age is taken from
+   * before this cleanup deleted anything from it, so a directory emptied by
+   * this cleanup is removed in the same run, while a recently created empty
+   * directory is kept.
+   *
+   * Failures to read or delete individual entries are logged and skipped.
+   */
+  public Result cleanUp()
+  {
+    if (!Files.isDirectory(this.root))
+    {
+      log.debug("TempFileCleanupJob: '{}' is not a directory, skipping cleanup", this.root);
+
+      return new Result(0, 0);
     }
 
-    private void deleteIfOlderThan(Path path, Instant cutoff) {
-        try {
-            FileTime lastModified = Files.getLastModifiedTime(path);
-            if (lastModified.toInstant().isBefore(cutoff)) {
-                Files.delete(path);
-                log.debug("TempFileCleanupJob: deleted {}", path);
+    final Instant cutoff = this.clock.instant().minus(this.retention);
+
+    log.debug("TempFileCleanupJob: cleaning '{}' for entries older than {} ({})", this.root, cutoff, this.retention);
+
+    final Map<Path, FileTime> directoryTimes = new HashMap<>();
+    final int[] files = { 0 };
+    final int[] directories = { 0 };
+
+    try
+    {
+      Files.walkFileTree(this.root, new SimpleFileVisitor<Path>()
+      {
+        @Override
+        public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs)
+        {
+          // Record the time before any of the directory's contents are deleted,
+          // which updates its last modified time
+          directoryTimes.put(dir, attrs.lastModifiedTime());
+
+          return FileVisitResult.CONTINUE;
+        }
+
+        @Override
+        public FileVisitResult visitFile(Path file, BasicFileAttributes attrs)
+        {
+          // Symbolic links and other special files are left alone
+          if (attrs.isRegularFile() && attrs.lastModifiedTime().toInstant().isBefore(cutoff))
+          {
+            try
+            {
+              Files.delete(file);
+              files[0]++;
+
+              log.debug("TempFileCleanupJob: deleted {}", file);
             }
-        } catch (IOException e) {
-            log.trace("TempFileCleanupJob: failed to delete {}", path, e);
+            catch (IOException e)
+            {
+              log.warn("TempFileCleanupJob: failed to delete {}", file, e);
+            }
+          }
+
+          return FileVisitResult.CONTINUE;
         }
+
+        @Override
+        public FileVisitResult visitFileFailed(Path file, IOException e)
+        {
+          log.warn("TempFileCleanupJob: unable to read {}", file, e);
+
+          return FileVisitResult.CONTINUE;
+        }
+
+        @Override
+        public FileVisitResult postVisitDirectory(Path dir, IOException e)
+        {
+          if (e != null)
+          {
+            log.warn("TempFileCleanupJob: error reading directory {}", dir, e);
+          }
+
+          FileTime lastModified = directoryTimes.remove(dir);
+
+          if (!dir.equals(root) && lastModified != null && lastModified.toInstant().isBefore(cutoff) && isEmpty(dir))
+          {
+            try
+            {
+              Files.delete(dir);
+              directories[0]++;
+
+              log.debug("TempFileCleanupJob: deleted empty directory {}", dir);
+            }
+            catch (IOException ex)
+            {
+              log.warn("TempFileCleanupJob: failed to delete directory {}", dir, ex);
+            }
+          }
+
+          return FileVisitResult.CONTINUE;
+        }
+      });
+    }
+    catch (IOException e)
+    {
+      log.warn("TempFileCleanupJob: error walking directory {}", this.root, e);
     }
 
-    private void deleteIfEmpty(Path dir) {
-        try (Stream<Path> children = Files.list(dir)) {
-            if (!children.findAny().isPresent() && !dir.equals(dir.getRoot())) {
-                Files.delete(dir);
-                log.debug("TempFileCleanupJob: deleted empty directory {}", dir);
-            }
-        } catch (IOException e) {
-            // Not critical
-        }
+    return new Result(files[0], directories[0]);
+  }
+
+  private static boolean isEmpty(Path dir)
+  {
+    try (DirectoryStream<Path> children = Files.newDirectoryStream(dir))
+    {
+      return !children.iterator().hasNext();
     }
+    catch (IOException e)
+    {
+      return false;
+    }
+  }
 }
