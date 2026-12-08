@@ -54,8 +54,8 @@ import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.odm.ODMProcessConfiguration;
 import gov.geoplatform.uasdm.odm.ODMProcessingTask;
 import gov.geoplatform.uasdm.odm.ODMStatus;
+import gov.geoplatform.uasdm.processing.ArtifactProcessorFactory;
 import gov.geoplatform.uasdm.processing.CogTifProcessor;
-import gov.geoplatform.uasdm.processing.CogTifValidator;
 import gov.geoplatform.uasdm.processing.raw.CollectionImageSizeCalculationProcessor;
 import gov.geoplatform.uasdm.processing.raw.FileUploadProcessor;
 import gov.geoplatform.uasdm.resource.LoggingCloseableFile;
@@ -63,6 +63,7 @@ import gov.geoplatform.uasdm.ws.MessageType;
 import gov.geoplatform.uasdm.ws.NotificationFacade;
 import gov.geoplatform.uasdm.ws.UserNotificationMessage;
 import net.geoprism.GeoprismUser;
+import net.geoprism.spring.core.ApplicationContextHolder;
 
 public class CollectionUploadEvent extends CollectionUploadEventBase
 {
@@ -119,7 +120,7 @@ public class CollectionUploadEvent extends CollectionUploadEventBase
         // upload-modal.component.ts
         if (processUpload && ( uploadTarget.equals(ImageryComponent.ORTHO) || uploadTarget.startsWith(ImageryComponent.DEM) ) && ( infile.getNameExtension().equals("tif") || infile.getNameExtension().equals("tiff") ))
         {
-          boolean isCog = new CogTifValidator().isValidCog(infile);
+          boolean isCog = ApplicationContextHolder.getBean(ArtifactProcessorFactory.class).isValidCog(infile);
 
           if (isCog && !infile.getName().endsWith(CogTifProcessor.COG_EXTENSION))
           {
@@ -143,7 +144,10 @@ public class CollectionUploadEvent extends CollectionUploadEventBase
             CloseableFile tempParent = new LoggingCloseableFile(Files.createTempDirectory("cogfailvalidate").toFile(), true);
 
             // TODO : If you get a compile error here while upgrading to the latest runway, you can fix the compile error by removing ", true, true);" and replacing it with ").deleteParentToo();"
-            CloseableFile newfile = new LoggingCloseableFile(new File(tempParent, infile.getBaseName() + ".tif").toURI(), true, true);
+            // Strip the whole .cog.tif extension: getBaseName() only strips .tif
+            String baseName = infile.getName().substring(0, infile.getName().length() - CogTifProcessor.COG_EXTENSION.length());
+
+            CloseableFile newfile = new LoggingCloseableFile(new File(tempParent, baseName + ".tif").toURI(), true, true);
             
             logger.info("Copying COG for validation: " + newfile.getAbsolutePath());
 

@@ -19,6 +19,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import gov.geoplatform.uasdm.graph.CollectionFormat;
 import gov.geoplatform.uasdm.graph.Sensor;
 import gov.geoplatform.uasdm.graph.SensorType;
 import gov.geoplatform.uasdm.graph.WaveLength;
@@ -43,6 +44,8 @@ public class TestSensorInfo
   protected Integer sensorHeight;
   
   protected List<String> wavelengthNames;
+
+  protected List<CollectionFormat> collectionFormats;
   
   public TestSensorInfo(String name, String description, String model, String sensorTypeName, Integer pixelSizeWidth, Integer pixelSizeHeight, Integer sensorWidth, Integer sensorHeight, String... wavelengthNames)
   {
@@ -133,6 +136,22 @@ public class TestSensorInfo
     this.sensorHeight = sensorHeight;
   }
 
+  /**
+   * Sets the formats the sensor can collect. Without this the sensor keeps the
+   * defaults of {@link Sensor}.
+   */
+  public TestSensorInfo withCollectionFormats(CollectionFormat... formats)
+  {
+    this.collectionFormats = Arrays.asList(formats);
+
+    return this;
+  }
+
+  public List<CollectionFormat> getCollectionFormats()
+  {
+    return collectionFormats;
+  }
+
   public List<WaveLength> getWavelengths()
   {
     return this.wavelengthNames.stream().map(name -> WaveLength.getByName(name)).collect(Collectors.toList());
@@ -148,7 +167,12 @@ public class TestSensorInfo
     sensor.setPixelSizeHeight(this.getPixelSizeHeight());
     sensor.setSensorWidth(this.getSensorWidth());
     sensor.setSensorHeight(this.getSensorHeight());
-    
+
+    if (this.collectionFormats != null)
+    {
+      sensor.setCollectionFormats(this.collectionFormats);
+    }
+
     for (WaveLength wl : this.getWavelengths())
     {
       sensor.addSensorHasWaveLengthChild(wl);

@@ -1,5 +1,6 @@
 package gov.geoplatform.uasdm.config;
 
+import org.mockito.Answers;
 import org.mockito.Mockito;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
@@ -9,6 +10,7 @@ import gov.geoplatform.uasdm.mock.MockIndex;
 import gov.geoplatform.uasdm.mock.ODMServiceDefaultAnswer;
 import gov.geoplatform.uasdm.mock.RemoteFileServiceDefaultAnswer;
 import gov.geoplatform.uasdm.odm.ODMServiceIF;
+import gov.geoplatform.uasdm.processing.ArtifactProcessorFactory;
 import gov.geoplatform.uasdm.remote.RemoteFileService;
 import gov.geoplatform.uasdm.service.business.IndexService;
 import gov.geoplatform.uasdm.service.business.MockTiTillerFactoryService;
@@ -41,6 +43,19 @@ public class TestConfig extends SpringAppConfig
   public RemoteFileService mockRemoteFileService()
   {
     return Mockito.mock(RemoteFileService.class, MockReset.withSettings(MockReset.AFTER).defaultAnswer(new RemoteFileServiceDefaultAnswer()));
+  }
+
+  /**
+   * Wraps the artifact processor factory in a Mockito mock which calls the
+   * real methods, so uploads are still processed with GDAL unless a test
+   * stubs the factory, as OrthoProcessingTaskTest does. Stub it with
+   * doReturn(...).when(...): when(...) would call the real method.
+   */
+  @Bean
+  @Primary
+  public ArtifactProcessorFactory mockArtifactProcessorFactory()
+  {
+    return Mockito.mock(ArtifactProcessorFactory.class, MockReset.withSettings(MockReset.AFTER).defaultAnswer(Answers.CALLS_REAL_METHODS));
   }
 
   /**

@@ -17,7 +17,6 @@ package gov.geoplatform.uasdm.bus;
 
 import java.util.stream.Collectors;
 
-import org.apache.commons.lang3.StringUtils;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,16 +35,13 @@ import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.odm.ODMStatus;
+import gov.geoplatform.uasdm.processing.ArtifactProcessorFactory;
 import gov.geoplatform.uasdm.processing.CogTifProcessor;
-import gov.geoplatform.uasdm.processing.CogTifValidator;
-import gov.geoplatform.uasdm.processing.GdalPNGGenerator;
-import gov.geoplatform.uasdm.processing.GeoreferenceArchiveProcessor;
-import gov.geoplatform.uasdm.processing.GeoreferenceValidator;
-import gov.geoplatform.uasdm.processing.HillshadeProcessor;
 import gov.geoplatform.uasdm.processing.ODMZipPostProcessor;
-import gov.geoplatform.uasdm.processing.PotreeConverterProcessor;
+import gov.geoplatform.uasdm.processing.S3FileUpload;
 import gov.geoplatform.uasdm.processing.StatusMonitorIF;
 import gov.geoplatform.uasdm.processing.WorkflowTaskMonitor;
+import net.geoprism.spring.core.ApplicationContextHolder;
 
 public class OrthoProcessingTask extends OrthoProcessingTaskBase
 {
@@ -93,63 +89,57 @@ public class OrthoProcessingTask extends OrthoProcessingTaskBase
 
     final StatusMonitorIF monitor = new WorkflowTaskMonitor(this);
 
+    final ArtifactProcessorFactory factory = getProcessorFactory();
+
     if (uploadTarget.equals(ImageryComponent.ORTHO) && this.getProcessOrtho())
     {
-      if (new GeoreferenceValidator().isValid(infile))
+      if (factory.isGeoreferencedArchive(infile))
       {
-        new GeoreferenceArchiveProcessor(ImageryComponent.ORTHO + "/" + "gdal_orthophoto.tif", product, component, monitor) //
-            .addDownstream(new CogTifProcessor(ImageryComponent.ORTHO + "/" + "gdal_orthophoto" + CogTifProcessor.COG_EXTENSION, product, component, new WorkflowTaskMonitor(this))) //
-            .addDownstream(new GdalPNGGenerator(ImageryComponent.ORTHO + "/" + "gdal_orthophoto" + ".png", product, component, new WorkflowTaskMonitor(this))) //
-            .process(infile);
+        S3FileUpload georeference = factory.georeferenceArchive(ImageryComponent.ORTHO + "/" + "gdal_orthophoto.tif", product, component, monitor);
+        georeference.addDownstream(factory.cogTif(ImageryComponent.ORTHO + "/" + "gdal_orthophoto" + CogTifProcessor.COG_EXTENSION, product, component, new WorkflowTaskMonitor(this)));
+        georeference.addDownstream(factory.png(ImageryComponent.ORTHO + "/" + "gdal_orthophoto" + ".png", product, component, new WorkflowTaskMonitor(this)));
+        georeference.process(infile);
       }
       else
       {
-        if (!new CogTifValidator().isValidCog(infile))
+        if (!factory.isValidCog(infile))
         {
-          new CogTifProcessor(ImageryComponent.ORTHO + "/" + infile.getBaseName() + CogTifProcessor.COG_EXTENSION, product, component, monitor).process(infile);
+          factory.cogTif(ImageryComponent.ORTHO + "/" + infile.getBaseName() + CogTifProcessor.COG_EXTENSION, product, component, monitor).process(infile);
         }
 
-        new GdalPNGGenerator(ImageryComponent.ORTHO + "/" + infile.getBaseName() + ".png", product, component, monitor).process(infile);
+        factory.png(ImageryComponent.ORTHO + "/" + infile.getBaseName() + ".png", product, component, monitor).process(infile);
       }
     }
 
     if (uploadTarget.equals(ImageryComponent.DEM) && this.getProcessDem())
     {
-      String finalName = ODMZipPostProcessor.DEM_GDAL + "/dsm" + CogTifProcessor.COG_EXTENSION;
+      final boolean isDtm = targetWithPathing.equals(ImageryComponent.DEM + "/dtm");
+      final String finalName = ODMZipPostProcessor.DEM_GDAL + ( isDtm ? "/dtm" : "/dsm" ) + CogTifProcessor.COG_EXTENSION;
 
-      if (targetWithPathing.equals(ImageryComponent.DEM + "/dtm"))
+      if (factory.isGeoreferencedArchive(infile))
       {
-        finalName = ODMZipPostProcessor.DEM_GDAL + "/dtm" + CogTifProcessor.COG_EXTENSION;
+        S3FileUpload cog = factory.cogTif(ImageryComponent.DEM + "/" + "gdal_dem" + CogTifProcessor.COG_EXTENSION, product, component, new WorkflowTaskMonitor(this));
+        cog.addDownstream(factory.hillshade(finalName, product, component, new WorkflowTaskMonitor(this)));
+
+        S3FileUpload georeference = factory.georeferenceArchive(ImageryComponent.DEM + "/" + "gdal_dem.tif", product, component, monitor);
+        georeference.addDownstream(cog);
+        georeference.process(infile);
       }
-
-      if (new GeoreferenceValidator().isValid(infile))
+      else if (!factory.isValidCog(infile))
       {
-        new GeoreferenceArchiveProcessor(ImageryComponent.DEM + "/" + "gdal_dem.tif", product, component, monitor) //
-            .addDownstream(new CogTifProcessor(ImageryComponent.DEM + "/" + "gdal_dem" + CogTifProcessor.COG_EXTENSION, product, component, new WorkflowTaskMonitor(this)) //
-                .addDownstream(new HillshadeProcessor(finalName, product, component, new WorkflowTaskMonitor(this)))) //
-            .process(infile);
-
+        S3FileUpload cog = factory.cogTif(ImageryComponent.DEM + ( isDtm ? "/dtm" : "/dsm" ) + CogTifProcessor.COG_EXTENSION, product, component, monitor);
+        cog.addDownstream(factory.hillshade(finalName, product, component, new WorkflowTaskMonitor(this)));
+        cog.process(infile);
       }
       else
       {
-        if (!new CogTifValidator().isValidCog(infile))
-        {
-          String dsmOrDtm = ( targetWithPathing.equals(ImageryComponent.DEM + "/dtm") ) ? "/dtm" : "/dsm";
-          new CogTifProcessor(ImageryComponent.DEM + dsmOrDtm + CogTifProcessor.COG_EXTENSION, product, component, monitor) //
-              .addDownstream(new HillshadeProcessor(finalName, product, component, new WorkflowTaskMonitor(this))) //
-              .process(infile);
-        }
-        else
-        {
-          new HillshadeProcessor(finalName, product, component, new WorkflowTaskMonitor(this)) //
-              .process(infile);
-        }
+        factory.hillshade(finalName, product, component, new WorkflowTaskMonitor(this)).process(infile);
       }
     }
 
-    if (uploadTarget.equals(ImageryComponent.PTCLOUD) && this.getProcessPtcloud() && !StringUtils.isEmpty(AppProperties.getPotreeConverterPath()))
+    if (uploadTarget.equals(ImageryComponent.PTCLOUD) && this.getProcessPtcloud() && factory.isPotreeEnabled())
     {
-      new PotreeConverterProcessor(ODMZipPostProcessor.POTREE, product, component, new WorkflowTaskMonitor(this)).process(infile);
+      factory.potreeConverter(ODMZipPostProcessor.POTREE, product, component, new WorkflowTaskMonitor(this)).process(infile);
     }
 
     if (product.getPublished())
@@ -195,6 +185,11 @@ public class OrthoProcessingTask extends OrthoProcessingTaskBase
     }).collect(Collectors.toList()));
 
     return product;
+  }
+
+  private static ArtifactProcessorFactory getProcessorFactory()
+  {
+    return ApplicationContextHolder.getBean(ArtifactProcessorFactory.class);
   }
 
   private String getConvertedUploadTarget(final String targetWithPathing)

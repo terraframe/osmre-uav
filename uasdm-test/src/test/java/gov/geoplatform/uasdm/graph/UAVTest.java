@@ -281,11 +281,20 @@ public class UAVTest extends Area51DataTest
 
     JSONArray sensors = object.getJSONArray("sensors");
 
-    Assert.assertEquals(1, sensors.length());
+    // Every test sensor is on the test platform
+    Assert.assertEquals(2, sensors.length());
 
-    JSONObject sensorObject = sensors.getJSONObject(0);
+    JSONObject sensorObject = null;
 
-    Assert.assertEquals(sensor.getOid(), sensorObject.getString(Sensor.OID));
+    for (int i = 0; i < sensors.length(); i++)
+    {
+      if (sensors.getJSONObject(i).getString(Sensor.OID).equals(sensor.getOid()))
+      {
+        sensorObject = sensors.getJSONObject(i);
+      }
+    }
+
+    Assert.assertNotNull(sensorObject);
     Assert.assertEquals(sensor.getName(), sensorObject.getString(Sensor.NAME));
   }
 

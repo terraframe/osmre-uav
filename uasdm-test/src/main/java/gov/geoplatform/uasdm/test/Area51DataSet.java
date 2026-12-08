@@ -19,6 +19,7 @@ import java.util.Date;
 
 import com.runwaysdk.business.rbac.RoleDAO;
 
+import gov.geoplatform.uasdm.graph.CollectionFormat;
 import gov.geoplatform.uasdm.graph.PlatformManufacturer;
 import gov.geoplatform.uasdm.graph.PlatformType;
 import gov.geoplatform.uasdm.graph.SensorType;
@@ -38,6 +39,12 @@ public class Area51DataSet extends TestDataSet
   public static final TestOrganizationInfo ORGANIZATION          = new TestOrganizationInfo("OSMRE", "OSMRE");
 
   public static final TestSensorInfo       SENSOR                = new TestSensorInfo("RGB", "RGB", "rgb-123", SensorType.LASER, 10, 10, 10, 10, WaveLength.NATURAL_COLOR_RGB);
+
+  /**
+   * A multispectral sensor, which no collection uses by default. Set it as a
+   * collection's metadata sensor to process the collection as multispectral.
+   */
+  public static final TestSensorInfo       SENSOR_MULTISPECTRAL  = new TestSensorInfo("Multispectral", "Multispectral", "ms-123", SensorType.MULTISPECTRAL, 10, 10, 10, 10, WaveLength.NATURAL_COLOR_RGB, WaveLength.NEAR_INFRARED, WaveLength.RED_EDGE).withCollectionFormats(CollectionFormat.STILL_MULTISPECTRAL);
 
   public static final TestPlatformInfo     PLATFORM              = new TestPlatformInfo("RGB_Platform", "RGB Platform", PlatformType.FIXED_WING, PlatformManufacturer.DJI, SENSOR);
 
@@ -67,6 +74,7 @@ public class Area51DataSet extends TestDataSet
     managedUsers.add(USER_ADMIN);
 
     managedSensors.add(SENSOR);
+    managedSensors.add(SENSOR_MULTISPECTRAL);
 
     managedPlatforms.add(PLATFORM);
 
