@@ -33,6 +33,13 @@
     <root.db>postgres</root.db>
     <root.user>postgres</root.user>
     <root.pass>postgres</root.pass>
+
+    <!-- Compile this module as part of the full build, but don't run its tests
+         (they need a database). Run them with -DskipTests=false. -->
+    <skipTests>true</skipTests>
+
+    <!-- Test-only module: never publish it to the artifact repository. -->
+    <maven.deploy.skip>true</maven.deploy.skip>
   </properties>
 
   <dependencies>
