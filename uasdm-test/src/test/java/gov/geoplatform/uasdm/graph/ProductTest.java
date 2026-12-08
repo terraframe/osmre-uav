@@ -39,9 +39,9 @@ import gov.geoplatform.uasdm.model.StacItem.Asset;
 import gov.geoplatform.uasdm.model.StacItem.Properties;
 import gov.geoplatform.uasdm.model.StacLink;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
-import gov.geoplatform.uasdm.service.MockRemoteFileService;
-import gov.geoplatform.uasdm.service.MockRemoteFileService.RemoteFileAction;
-import gov.geoplatform.uasdm.service.MockRemoteFileService.RemoteFileActionType;
+import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
+import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileAction;
+import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileActionType;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.view.SiteObject;
 

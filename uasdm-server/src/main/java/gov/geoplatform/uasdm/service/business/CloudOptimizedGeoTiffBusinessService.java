@@ -40,7 +40,6 @@ import gov.geoplatform.uasdm.cog.TiTillerProxy;
 import gov.geoplatform.uasdm.graph.Document;
 import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.model.DocumentIF;
-import gov.geoplatform.uasdm.service.TiTillerFactoryService;
 import net.geoprism.security.UnauthorizedAccessException;
 
 @Service

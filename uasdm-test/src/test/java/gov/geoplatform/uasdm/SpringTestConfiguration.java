@@ -10,6 +10,8 @@ import java.lang.annotation.Target;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.web.WebAppConfiguration;
 
+import gov.geoplatform.uasdm.config.TestConfig;
+
 /**
  * Spring configuration shared by all tests: loads {@link TestConfig} in a web
  * application context, which {@code @EnableWebMvc} in SpringAppConfig requires.

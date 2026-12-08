@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package gov.geoplatform.uasdm.service;
+package gov.geoplatform.uasdm.service.business;
 
 import java.io.IOException;
 import java.io.OutputStream;

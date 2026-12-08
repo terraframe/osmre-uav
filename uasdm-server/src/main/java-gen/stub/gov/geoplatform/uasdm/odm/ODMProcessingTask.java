@@ -38,7 +38,7 @@ import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.ODMRun;
 import gov.geoplatform.uasdm.odm.AutoscalerAwsConfigService.ImageSizeMapping;
 import gov.geoplatform.uasdm.odm.ODMProcessConfiguration.RadiometricCalibration;
-import gov.geoplatform.uasdm.service.ODMRunService;
+import gov.geoplatform.uasdm.service.request.ODMRunService;
 
 public class ODMProcessingTask extends ODMProcessingTaskBase implements ODMProcessingTaskIF
 {

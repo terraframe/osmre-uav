@@ -35,7 +35,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import gov.geoplatform.uasdm.controller.body.SynchronizeOrganizationBody;
-import gov.geoplatform.uasdm.service.OrganizationSynchronizationService;
+import gov.geoplatform.uasdm.service.request.OrganizationSynchronizationService;
 
 @RestController
 @Validated

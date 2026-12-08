@@ -1,4 +1,4 @@
-package gov.geoplatform.uasdm.service;
+package gov.geoplatform.uasdm.service.business;
 
 import gov.geoplatform.uasdm.cog.StacTiTillerProxy;
 import gov.geoplatform.uasdm.cog.TiTillerProxy;

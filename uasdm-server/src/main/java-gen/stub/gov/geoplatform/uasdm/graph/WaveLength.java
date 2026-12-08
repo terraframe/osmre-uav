@@ -28,6 +28,7 @@ import com.runwaysdk.dataaccess.MdVertexDAOIF;
 import com.runwaysdk.dataaccess.metadata.graph.MdEdgeDAO;
 import com.runwaysdk.dataaccess.metadata.graph.MdVertexDAO;
 
+import gov.geoplatform.uasdm.GenericException;
 import gov.geoplatform.uasdm.command.GenerateMetadataCommand;
 import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.Page;
@@ -93,6 +94,38 @@ public class WaveLength extends WaveLengthBase implements Classification
     query.setParameter("rid", this.getRID());
 
     return query.getResults();
+  }
+
+  /**
+   * @return true if any sensor is assigned this wavelength
+   */
+  public boolean isReferenced()
+  {
+    MdEdgeDAOIF mdEdge = MdEdgeDAO.getMdEdgeDAO("gov.geoplatform.uasdm.graph.SensorHasWaveLength");
+
+    StringBuilder statement = new StringBuilder();
+    statement.append("SELECT COUNT(*) FROM " + mdEdge.getDBClassName());
+    statement.append(" WHERE in = :rid");
+
+    final GraphQuery<Long> query = new GraphQuery<Long>(statement.toString());
+    query.setParameter("rid", this.getRID());
+
+    Long result = query.getSingleResult();
+
+    return ( result != null && result > 0 );
+  }
+
+  @Override
+  public void delete()
+  {
+    if (this.isReferenced())
+    {
+      GenericException message = new GenericException();
+      message.setUserMessage("The wavelength cannot be deleted because it is being used in a sensor");
+      throw message;
+    }
+
+    super.delete();
   }
 
   public static WaveLength getByName(String name)

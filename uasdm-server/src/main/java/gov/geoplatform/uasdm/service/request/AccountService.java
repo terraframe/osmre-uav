@@ -41,7 +41,7 @@ import gov.geoplatform.uasdm.UserInvite;
 import gov.geoplatform.uasdm.account.CSVUserImporter;
 import gov.geoplatform.uasdm.bus.Bureau;
 import gov.geoplatform.uasdm.bus.InvalidPasswordException;
-import gov.geoplatform.uasdm.service.AccountCSVExportService;
+import gov.geoplatform.uasdm.service.business.AccountCSVExportService;
 import gov.geoplatform.uasdm.view.IDMUserView;
 import gov.geoplatform.uasdm.view.Option;
 import net.geoprism.GeoprismUser;

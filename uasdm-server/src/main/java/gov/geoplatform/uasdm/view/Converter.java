@@ -59,7 +59,7 @@ import gov.geoplatform.uasdm.model.SiteIF;
 import gov.geoplatform.uasdm.model.UasComponentIF;
 import gov.geoplatform.uasdm.processing.ODMZipPostProcessor;
 import gov.geoplatform.uasdm.remote.s3.S3RemoteFileService;
-import gov.geoplatform.uasdm.service.PointcloudService;
+import gov.geoplatform.uasdm.service.request.PointcloudService;
 import net.geoprism.rbac.RoleConstants;
 import net.geoprism.registry.model.ServerOrganization;
 

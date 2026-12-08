@@ -33,7 +33,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import gov.geoplatform.uasdm.controller.body.PlatformBody;
-import gov.geoplatform.uasdm.service.PlatformService;
+import gov.geoplatform.uasdm.service.request.PlatformService;
 
 @RestController
 @Validated

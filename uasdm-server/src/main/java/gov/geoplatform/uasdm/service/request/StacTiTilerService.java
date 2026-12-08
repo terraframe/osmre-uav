@@ -32,7 +32,7 @@ import com.runwaysdk.web.json.JSONRunwayExceptionDTO;
 
 import gov.geoplatform.uasdm.cog.CogTileException;
 import gov.geoplatform.uasdm.cog.StacTiTillerProxy;
-import gov.geoplatform.uasdm.service.TiTillerFactoryService;
+import gov.geoplatform.uasdm.service.business.TiTillerFactoryService;
 
 @Service
 public class StacTiTilerService

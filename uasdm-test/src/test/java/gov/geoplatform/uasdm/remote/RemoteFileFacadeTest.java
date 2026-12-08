@@ -38,9 +38,9 @@ import gov.geoplatform.uasdm.mock.MockRemoteFileMetadata;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.processing.InMemoryMonitor;
-import gov.geoplatform.uasdm.service.MockRemoteFileService;
-import gov.geoplatform.uasdm.service.MockRemoteFileService.RemoteFileAction;
-import gov.geoplatform.uasdm.service.MockRemoteFileService.RemoteFileActionType;
+import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
+import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileAction;
+import gov.geoplatform.uasdm.service.business.MockRemoteFileService.RemoteFileActionType;
 import gov.geoplatform.uasdm.test.Area51DataSet;
 import gov.geoplatform.uasdm.view.SiteObject;
 

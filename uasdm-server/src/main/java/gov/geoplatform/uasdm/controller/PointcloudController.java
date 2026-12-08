@@ -46,8 +46,8 @@ import com.runwaysdk.dataaccess.ProgrammingErrorException;
 
 import gov.geoplatform.uasdm.remote.RemoteFileMetadata;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
-import gov.geoplatform.uasdm.service.PointcloudService;
-import gov.geoplatform.uasdm.service.ProjectManagementService;
+import gov.geoplatform.uasdm.service.request.PointcloudService;
+import gov.geoplatform.uasdm.service.request.ProjectManagementService;
 import jakarta.servlet.http.HttpServletRequest;
 
 @Controller

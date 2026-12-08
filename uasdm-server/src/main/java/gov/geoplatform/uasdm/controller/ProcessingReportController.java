@@ -35,7 +35,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import gov.geoplatform.uasdm.service.ProcessingReportService;
+import gov.geoplatform.uasdm.service.request.ProcessingReportService;
 import software.amazon.awssdk.utils.IoUtils;
 
 @Controller

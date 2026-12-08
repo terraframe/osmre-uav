@@ -13,25 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package gov.geoplatform.uasdm.service;
+package gov.geoplatform.uasdm.service.business;
 
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 
-import org.apache.commons.lang3.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.stereotype.Service;
 
 import com.opencsv.CSVWriter;
 import com.runwaysdk.dataaccess.ProgrammingErrorException;
-import com.runwaysdk.query.OIterator;
 
-import gov.geoplatform.uasdm.SessionEventLog;
 import gov.geoplatform.uasdm.UserInfo;
 import gov.geoplatform.uasdm.UserInfoPageQuery;
-import gov.geoplatform.uasdm.Util;
 import net.geoprism.GeoprismUser;
 
 

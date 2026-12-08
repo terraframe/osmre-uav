@@ -1,18 +1,17 @@
-package gov.geoplatform.uasdm;
+package gov.geoplatform.uasdm.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 
-import gov.geoplatform.uasdm.config.SpringAppConfig;
 import gov.geoplatform.uasdm.mock.MockIndex;
 import gov.geoplatform.uasdm.mock.MockODMService;
 import gov.geoplatform.uasdm.odm.ODMServiceIF;
 import gov.geoplatform.uasdm.remote.RemoteFileService;
-import gov.geoplatform.uasdm.service.IndexService;
-import gov.geoplatform.uasdm.service.MockRemoteFileService;
-import gov.geoplatform.uasdm.service.MockTiTillerFactoryService;
-import gov.geoplatform.uasdm.service.NoOpEmailBusinessService;
-import gov.geoplatform.uasdm.service.TiTillerFactoryService;
+import gov.geoplatform.uasdm.service.business.IndexService;
+import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
+import gov.geoplatform.uasdm.service.business.MockTiTillerFactoryService;
+import gov.geoplatform.uasdm.service.business.NoOpEmailBusinessService;
+import gov.geoplatform.uasdm.service.business.TiTillerFactoryService;
 import net.geoprism.registry.service.business.EmailBusinessServiceIF;
 
 public class TestConfig extends SpringAppConfig

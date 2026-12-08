@@ -55,7 +55,7 @@ import gov.geoplatform.uasdm.processing.gcp.GroundControlPointFileValidator;
 import gov.geoplatform.uasdm.processing.geolocation.GeoLocationFileValidator;
 import gov.geoplatform.uasdm.processing.geolocation.RX1R2GeoFileConverter;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
-import gov.geoplatform.uasdm.service.ProjectManagementService;
+import gov.geoplatform.uasdm.service.request.ProjectManagementService;
 import gov.geoplatform.uasdm.view.SiteObject;
 import software.amazon.awssdk.services.s3.model.S3Exception;
 

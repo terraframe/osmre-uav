@@ -13,7 +13,7 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-package gov.geoplatform.uasdm.service;
+package gov.geoplatform.uasdm.service.request;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -34,7 +34,6 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collector;
@@ -119,12 +118,13 @@ import gov.geoplatform.uasdm.odm.ODMProcessConfiguration.Quality;
 import gov.geoplatform.uasdm.odm.ODMProcessConfiguration.RadiometricCalibration;
 import gov.geoplatform.uasdm.odm.ODMProcessingTask;
 import gov.geoplatform.uasdm.odm.ODMStatus;
+import gov.geoplatform.uasdm.processing.ExcludeSiteObjectPredicate;
 import gov.geoplatform.uasdm.processing.ProcessingInProgressException;
-import gov.geoplatform.uasdm.processing.raw.UploadValidationProcessor;
 import gov.geoplatform.uasdm.remote.RemoteFileMetadata;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
 import gov.geoplatform.uasdm.resource.LoggingArchiveFileResource;
 import gov.geoplatform.uasdm.resource.LoggingCloseableFile;
+import gov.geoplatform.uasdm.service.business.TiTillerFactoryService;
 import gov.geoplatform.uasdm.view.Converter;
 import gov.geoplatform.uasdm.view.ODMRunView;
 import gov.geoplatform.uasdm.view.QueryResult;
@@ -140,7 +140,6 @@ import gov.geoplatform.uasdm.ws.UserNotificationMessage;
 import me.desair.tus.server.upload.UploadInfo;
 import net.geoprism.GeoprismUser;
 import net.geoprism.localization.LocalizationService;
-import net.geoprism.spring.core.ApplicationContextHolder;
 
 @Service
 public class ProjectManagementService

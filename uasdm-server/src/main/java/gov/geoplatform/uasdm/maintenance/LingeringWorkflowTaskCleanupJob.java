@@ -38,7 +38,7 @@ import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.odm.ODMProcessingTask;
 import gov.geoplatform.uasdm.odm.ODMStatus;
 import gov.geoplatform.uasdm.odm.ODMUploadTask;
-import gov.geoplatform.uasdm.service.WorkflowService;
+import gov.geoplatform.uasdm.service.request.WorkflowService;
 
 @Component
 public class LingeringWorkflowTaskCleanupJob {

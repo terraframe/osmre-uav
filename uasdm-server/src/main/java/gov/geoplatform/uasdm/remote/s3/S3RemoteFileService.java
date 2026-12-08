@@ -54,7 +54,7 @@ import gov.geoplatform.uasdm.processing.StatusMonitorIF;
 import gov.geoplatform.uasdm.remote.RemoteFileMetadata;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
 import gov.geoplatform.uasdm.remote.RemoteFileService;
-import gov.geoplatform.uasdm.service.TiTillerFactoryService;
+import gov.geoplatform.uasdm.service.business.TiTillerFactoryService;
 import gov.geoplatform.uasdm.view.SiteObject;
 import gov.geoplatform.uasdm.view.SiteObjectsResultSet;
 import net.geoprism.spring.core.ApplicationContextHolder;

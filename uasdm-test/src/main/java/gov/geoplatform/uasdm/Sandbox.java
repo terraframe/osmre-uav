@@ -90,7 +90,7 @@ import gov.geoplatform.uasdm.graph.Product;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.model.StacItem;
 import gov.geoplatform.uasdm.processing.SystemProcessExecutor;
-import gov.geoplatform.uasdm.service.ElasticSearchIndexService;
+import gov.geoplatform.uasdm.service.business.ElasticSearchIndexService;
 
 public class Sandbox
 {

@@ -71,7 +71,7 @@ import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.mock.MockIndex;
 import gov.geoplatform.uasdm.odm.ODMStatusServer;
 import gov.geoplatform.uasdm.odm.OnceTaskService;
-import gov.geoplatform.uasdm.service.MockRemoteFileService;
+import gov.geoplatform.uasdm.service.business.MockRemoteFileService;
 import net.geoprism.GeoprismUser;
 import net.geoprism.GeoprismUserQuery;
 import net.geoprism.gis.geoserver.GeoserverFacade;

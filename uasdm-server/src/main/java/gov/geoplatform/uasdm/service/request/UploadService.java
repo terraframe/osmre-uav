@@ -34,8 +34,6 @@ import com.runwaysdk.session.RequestType;
 import com.runwaysdk.session.Session;
 
 import gov.geoplatform.uasdm.bus.AbstractUploadTask;
-import gov.geoplatform.uasdm.service.ProjectManagementService;
-import gov.geoplatform.uasdm.service.WorkflowService;
 import me.desair.tus.server.TusFileUploadService;
 import me.desair.tus.server.exception.TusException;
 import me.desair.tus.server.upload.UploadInfo;

@@ -41,7 +41,7 @@ import com.runwaysdk.session.SessionIF;
 import com.runwaysdk.system.SingleActor;
 
 import gov.geoplatform.uasdm.SessionEventLog;
-import gov.geoplatform.uasdm.service.SessionEventCSVExportService;
+import gov.geoplatform.uasdm.service.business.SessionEventCSVExportService;
 
 @Service
 public class SessionEventService

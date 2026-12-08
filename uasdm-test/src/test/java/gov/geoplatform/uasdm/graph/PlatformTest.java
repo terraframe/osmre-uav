@@ -16,6 +16,9 @@
 package gov.geoplatform.uasdm.graph;
 
 import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -366,4 +369,275 @@ public class PlatformTest extends AbstractSpringTest implements InstanceTestClas
     Assert.assertEquals(platform.getName(), result.getString(Platform.NAME));
   }
 
+  private static Sensor createSensor(String name)
+  {
+    Sensor result = new Sensor();
+    result.setName(name);
+    result.setDescription("DESC");
+    result.setSensorType(sensorType);
+    result.setRealPixelSizeHeight(new BigDecimal(10));
+    result.setRealPixelSizeWidth(new BigDecimal(15));
+    result.setRealSensorHeight(new BigDecimal(1));
+    result.setRealSensorWidth(new BigDecimal(5));
+    result.apply();
+
+    return result;
+  }
+
+  private static JSONObject createJSON(String name, Sensor... sensors)
+  {
+    JSONArray array = new JSONArray();
+
+    for (Sensor s : sensors)
+    {
+      array.put(s.getOid());
+    }
+
+    JSONObject json = new JSONObject();
+    json.put(Platform.NAME, name);
+    json.put(Platform.DESCRIPTION, "Description of " + name);
+    json.put(Platform.PLATFORM_TYPE_OID, platformType.getOid());
+    json.put(Platform.MANUFACTURER, manufacturer.getOid());
+    json.put("sensors", array);
+
+    return json;
+  }
+
+  private static List<String> getSensorOids(Platform p)
+  {
+    return p.getPlatformHasSensorChildSensors().stream().map(s -> s.getOid()).sorted().collect(Collectors.toList());
+  }
+
+  @Test
+  @Request
+  public void testApplyCreate()
+  {
+    Platform result = Platform.apply(createJSON("CREATE", sensor));
+
+    try
+    {
+      Platform persisted = Platform.get(result.getOid());
+
+      Assert.assertNotNull(persisted);
+      Assert.assertEquals("CREATE", persisted.getName());
+      Assert.assertEquals("Description of CREATE", persisted.getDescription());
+      Assert.assertEquals(platformType.getOid(), persisted.getPlatformType().getOid());
+      Assert.assertEquals(manufacturer.getOid(), persisted.getManufacturer().getOid());
+      Assert.assertNotNull(persisted.getDateCreated());
+      Assert.assertNotNull(persisted.getDateUpdated());
+      Assert.assertEquals(List.of(sensor.getOid()), getSensorOids(persisted));
+    }
+    finally
+    {
+      Platform.get(result.getOid()).delete();
+    }
+  }
+
+  @Test
+  @Request
+  public void testApplyUpdate()
+  {
+    Sensor other = createSensor("TEST_OTHER");
+
+    try
+    {
+      Platform created = Platform.apply(createJSON("BEFORE_UPDATE", sensor));
+
+      try
+      {
+        // dateCreated is persisted as a date only, so read back the stored value
+        Date dateCreated = Platform.get(created.getOid()).getDateCreated();
+
+        // Update the existing platform: rename it, clear the description and
+        // swap the assigned sensor
+        JSONObject json = createJSON("AFTER_UPDATE", other);
+        json.put(Platform.OID, created.getOid());
+        json.remove(Platform.DESCRIPTION);
+
+        Platform updated = Platform.apply(json);
+
+        Assert.assertEquals(created.getOid(), updated.getOid());
+
+        Platform persisted = Platform.get(created.getOid());
+
+        Assert.assertEquals("AFTER_UPDATE", persisted.getName());
+        Assert.assertNull(persisted.getDescription());
+        Assert.assertEquals(platformType.getOid(), persisted.getPlatformType().getOid());
+        Assert.assertEquals(manufacturer.getOid(), persisted.getManufacturer().getOid());
+        Assert.assertEquals(List.of(other.getOid()), getSensorOids(persisted));
+        Assert.assertEquals(dateCreated, persisted.getDateCreated());
+      }
+      finally
+      {
+        Platform.get(created.getOid()).delete();
+      }
+    }
+    finally
+    {
+      Sensor.get(other.getOid()).delete();
+    }
+  }
+
+  @Test
+  @Request
+  public void testApplyUpdateKeepsExistingSensors()
+  {
+    Sensor other = createSensor("TEST_OTHER");
+
+    try
+    {
+      Platform created = Platform.apply(createJSON("KEEP_SENSORS", sensor));
+
+      try
+      {
+        JSONObject json = createJSON("KEEP_SENSORS", sensor, other);
+        json.put(Platform.OID, created.getOid());
+
+        Platform.apply(json);
+
+        List<String> expected = List.of(sensor.getOid(), other.getOid()).stream().sorted().collect(Collectors.toList());
+
+        Assert.assertEquals(expected, getSensorOids(Platform.get(created.getOid())));
+      }
+      finally
+      {
+        Platform.get(created.getOid()).delete();
+      }
+    }
+    finally
+    {
+      Sensor.get(other.getOid()).delete();
+    }
+  }
+
+  @Test(expected = GenericException.class)
+  @Request
+  public void testApplyUpdateRemovingAllSensors()
+  {
+    JSONObject json = platform.toJSON();
+    json.put("sensors", new JSONArray());
+
+    Platform.apply(json);
+  }
+
+  @Test
+  @Request
+  public void testToJSONSensors()
+  {
+    JSONArray sensors = platform.toJSON().getJSONArray("sensors");
+
+    Assert.assertEquals(1, sensors.length());
+    Assert.assertEquals(sensor.getOid(), sensors.getString(0));
+  }
+
+  @Test
+  @Request
+  public void testSearch()
+  {
+    List<Platform> results = Platform.search("es");
+
+    Assert.assertEquals(1, results.size());
+    Assert.assertEquals(platform.getOid(), results.get(0).getOid());
+
+    Assert.assertTrue(Platform.search("NO_SUCH_PLATFORM").isEmpty());
+    Assert.assertTrue(Platform.search(null).isEmpty());
+  }
+
+  @Test
+  @Request
+  public void testGetAllPlatformsOrderedByName()
+  {
+    Platform result = Platform.apply(createJSON("AAA_FIRST", sensor));
+
+    try
+    {
+      List<Platform> platforms = Platform.getAllPlatforms();
+
+      Assert.assertEquals(2, platforms.size());
+      Assert.assertEquals("AAA_FIRST", platforms.get(0).getName());
+      Assert.assertEquals("TEST", platforms.get(1).getName());
+
+      JSONArray all = Platform.getAll();
+
+      Assert.assertEquals(2, all.length());
+      Assert.assertEquals(result.getOid(), all.getJSONObject(0).getString(Platform.OID));
+      Assert.assertEquals("AAA_FIRST", all.getJSONObject(0).getString(Platform.NAME));
+    }
+    finally
+    {
+      Platform.get(result.getOid()).delete();
+    }
+  }
+
+  @Test
+  @Request
+  public void testGetReferencingMetadataNone()
+  {
+    Assert.assertTrue(platform.getReferencingMetadata().isEmpty());
+  }
+
+  @Test
+  @Request
+  public void testIsReferencedAfterDelete()
+  {
+    PlatformType otherType = new PlatformType();
+    otherType.setName("TEST_OTHER_TYPE");
+    otherType.apply();
+
+    try
+    {
+      JSONObject json = createJSON("REFERENCE", sensor);
+      json.put(Platform.PLATFORM_TYPE_OID, otherType.getOid());
+
+      Platform result = Platform.apply(json);
+
+      Assert.assertTrue(Platform.isPlatformTypeReferenced(otherType));
+
+      Platform.get(result.getOid()).delete();
+
+      Assert.assertFalse(Platform.isPlatformTypeReferenced(otherType));
+    }
+    finally
+    {
+      PlatformType.get(otherType.getOid()).delete();
+    }
+  }
+
+  @Test
+  @Request
+  public void testDeleteInUseByUav()
+  {
+    Platform result = Platform.apply(createJSON("IN_USE", sensor));
+
+    try
+    {
+      UAV uav = new UAV();
+      uav.setPlatform(result);
+      uav.setSerialNumber("PT_SERIAL");
+      uav.setFaaNumber("PT_FAA");
+      uav.apply();
+
+      try
+      {
+        Platform.get(result.getOid()).delete();
+
+        Assert.fail("Expected a GenericException when deleting a platform used by a UAV");
+      }
+      catch (GenericException e)
+      {
+        // Expected
+      }
+      finally
+      {
+        UAV.get(uav.getOid()).delete();
+      }
+    }
+    finally
+    {
+      // Once the UAV is gone the platform can be deleted
+      Platform.get(result.getOid()).delete();
+    }
+
+    Assert.assertNull(Platform.get(result.getOid()));
+  }
 }

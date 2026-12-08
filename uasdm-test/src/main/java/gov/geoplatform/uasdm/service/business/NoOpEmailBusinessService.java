@@ -1,4 +1,4 @@
-package gov.geoplatform.uasdm.service;
+package gov.geoplatform.uasdm.service.business;
 
 import java.util.Arrays;
 

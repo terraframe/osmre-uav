@@ -84,7 +84,7 @@ import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 import gov.geoplatform.uasdm.remote.BasicFileMetadata;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
 import gov.geoplatform.uasdm.remote.s3.InputStreamObjectWrapper;
-import gov.geoplatform.uasdm.service.TiTillerFactoryService;
+import gov.geoplatform.uasdm.service.business.TiTillerFactoryService;
 import gov.geoplatform.uasdm.view.AttributeType;
 import gov.geoplatform.uasdm.view.SiteObject;
 import gov.geoplatform.uasdm.view.SiteObjectsResultSet;
@@ -789,6 +789,12 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
     return product;
   }
 
+  @Override
+  public List<ComponentImageSet> getDerivedImageSets(String sortField, String sortOrder)
+  {
+    return new LinkedList<>();
+  }
+
   public static java.util.Collection<CollectionIF> getMissingMetadata(Integer pageNumber, Integer pageSize)
   {
     SingleActor singleActor = GeoprismUser.getCurrentUser();
@@ -883,13 +889,6 @@ public class Collection extends CollectionBase implements ImageryComponent, Coll
     UasComponentIF component = ImageryWorkflowTaskIF.createUasComponent(selections);
 
     return component.getOid();
-  }
-
-  @Override
-  public List<ComponentImageSet> getDerivedImageSets(String sortField, String sortOrder)
-  {
-    // TODO Auto-generated method stub
-    return null;
   }
 
 }

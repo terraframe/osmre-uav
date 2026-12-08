@@ -34,7 +34,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import gov.geoplatform.uasdm.cog.CogTileException;
-import gov.geoplatform.uasdm.service.CloudOptimizedGeoTiffService;
+import gov.geoplatform.uasdm.service.request.CloudOptimizedGeoTiffService;
 import gov.geoplatform.uasdm.view.TileAccessControl;
 
 @Controller
