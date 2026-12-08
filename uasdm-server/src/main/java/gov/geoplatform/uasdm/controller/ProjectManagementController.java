@@ -42,7 +42,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
-import gov.geoplatform.uasdm.bus.UasComponent;
 import gov.geoplatform.uasdm.controller.body.CollectionBody;
 import gov.geoplatform.uasdm.controller.body.EntityArtifactBody;
 import gov.geoplatform.uasdm.controller.body.EntityBody;
@@ -60,6 +59,7 @@ import gov.geoplatform.uasdm.controller.body.TaskIdBody;
 import gov.geoplatform.uasdm.controller.body.UploadArtifactFileBody;
 import gov.geoplatform.uasdm.controller.body.UploadIdBody;
 import gov.geoplatform.uasdm.controller.body.UploadToFolderBody;
+import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.model.InvalidRangeException;
 import gov.geoplatform.uasdm.model.Page;
 import gov.geoplatform.uasdm.model.ProcessConfiguration;

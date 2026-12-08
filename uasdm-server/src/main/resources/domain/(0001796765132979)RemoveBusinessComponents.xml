@@ -1,0 +1,17 @@
+<version xsi:noNamespaceSchemaLocation="classpath:com/runwaysdk/resources/xsd/version.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <doIt>
+    <delete>
+      <object key="gov.geoplatform.uasdm.bus.Imagery" type="com.runwaysdk.system.metadata.MdBusiness" />      
+      <object key="gov.geoplatform.uasdm.bus.Collection" type="com.runwaysdk.system.metadata.MdBusiness" />      
+      <object key="gov.geoplatform.uasdm.bus.Mission" type="com.runwaysdk.system.metadata.MdBusiness" />      
+      <object key="gov.geoplatform.uasdm.bus.Project" type="com.runwaysdk.system.metadata.MdBusiness" />      
+      <object key="gov.geoplatform.uasdm.bus.Site" type="com.runwaysdk.system.metadata.MdBusiness" />      
+      <object key="gov.geoplatform.uasdm.bus.UasComponent" type="com.runwaysdk.system.metadata.MdBusiness" />      
+      <object key="gov.geoplatform.uasdm.bus.Product" type="com.runwaysdk.system.metadata.MdBusiness" />      
+      <object key="gov.geoplatform.uasdm.bus.Document" type="com.runwaysdk.system.metadata.MdBusiness" />      
+    </delete>  
+  </doIt>
+  <undoIt>
+    <delete></delete>
+  </undoIt>
+</version>

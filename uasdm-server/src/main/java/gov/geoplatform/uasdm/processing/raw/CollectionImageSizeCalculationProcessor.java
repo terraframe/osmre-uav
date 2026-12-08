@@ -29,8 +29,8 @@ import com.runwaysdk.resource.ApplicationFileResource;
 import com.runwaysdk.resource.ArchiveFileResource;
 
 import gov.geoplatform.uasdm.MetadataXMLGenerator;
-import gov.geoplatform.uasdm.bus.Collection;
 import gov.geoplatform.uasdm.bus.ImageryUploadEvent;
+import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.view.FlightMetadata;
