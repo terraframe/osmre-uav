@@ -22,7 +22,6 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -70,6 +69,7 @@ import net.geoprism.graph.LabeledPropertyGraphSynchronization;
 import net.geoprism.graph.LabeledPropertyGraphTypeVersion;
 import net.geoprism.registry.service.business.LabeledPropertyGraphTypeVersionBusinessServiceIF;
 import net.geoprism.spring.core.ApplicationContextHolder;
+import net.geoprism.rbac.RoleConstants;
 
 public class ImageSet extends ImageSetBase
 {
@@ -135,13 +135,11 @@ public class ImageSet extends ImageSetBase
 
     if (session != null)
     {
-      Map<String, String> roles = session.getUserRoles();
-
       SingleActorDAOIF user = session.getUser();
 
       String ownerOid = this.getComponent().getOwnerOid();
 
-      if (user.getOid().equals(ownerOid) || roles.containsKey("geoprism.admin.Administrator"))
+      if (user.getOid().equals(ownerOid) || session.userHasRole(RoleConstants.ADMIN))
       {
         this.setLocked(!this.isLocked());
         this.setLockedById(user.getOid());

@@ -834,13 +834,11 @@ public class Product extends ProductBase implements ProductIF
 
     if (session != null)
     {
-      Map<String, String> roles = session.getUserRoles();
-
       SingleActorDAOIF user = session.getUser();
 
       String ownerOid = this.getComponent().getOwnerOid();
 
-      if (user.getOid().equals(ownerOid) || roles.containsKey("geoprism.admin.Administrator"))
+      if (user.getOid().equals(ownerOid) || session.userHasRole(RoleConstants.ADMIN))
       {
         this.setLocked(!this.isLocked());
         this.setLockedById(user.getOid());
