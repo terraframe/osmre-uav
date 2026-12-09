@@ -201,7 +201,8 @@ public class Product extends ProductBase implements ProductIF
 
     final SessionIF session = Session.getCurrentSession();
 
-    if (session != null && ! ( session.userHasRole(RoleConstants.ADMIN) || this.getComponent().getOwnerOid().equals(session.getUser().getOid()) ))
+    // The component may have no owner
+    if (session != null && ! ( session.userHasRole(RoleConstants.ADMIN) || session.getUser().getOid().equals(this.getComponent().getOwnerOid()) ))
     {
       final UasComponentDeleteException ex = new UasComponentDeleteException();
       ex.setTypeLabel(this.getClassDisplayLabel());

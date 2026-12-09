@@ -327,7 +327,7 @@ public abstract class UasComponent extends UasComponentBase implements UasCompon
       SessionIF session = Session.getCurrentSession();
 
       // Session will be null during a patch
-      if (session != null && ! ( session.userHasRole(RoleConstants.ADMIN) || this.getOwnerOid().equals(session.getUser().getOid()) ))
+      if (session != null && ! ( session.userHasRole(RoleConstants.ADMIN) || ( this.getOwnerOid() != null && this.getOwnerOid().equals(session.getUser().getOid()) ) ))
       {
         GenericException exception = new GenericException();
         exception.setUserMessage("Only the owner may change component visibility");
@@ -418,7 +418,7 @@ public abstract class UasComponent extends UasComponentBase implements UasCompon
     // the component
     final SessionIF session = Session.getCurrentSession();
 
-    if (session != null && ! ( session.userHasRole(RoleConstants.ADMIN) || this.getOwnerOid().equals(session.getUser().getOid()) ))
+    if (session != null && ! ( session.userHasRole(RoleConstants.ADMIN) || ( this.getOwnerOid() != null && this.getOwnerOid().equals(session.getUser().getOid()) ) ))
     {
       final UasComponentDeleteException ex = new UasComponentDeleteException();
       ex.setTypeLabel(this.getClassDisplayLabel());

@@ -474,7 +474,8 @@ public abstract class Converter<T extends UasComponentIF>
 
     final SessionIF session = Session.getCurrentSession();
 
-    if (session != null && ( session.userHasRole(RoleConstants.ADMIN) || component != null && component.getOwnerOid().equals(session.getUser().getOid()) ))
+    // The component may have no owner
+    if (session != null && ( session.userHasRole(RoleConstants.ADMIN) || component != null && session.getUser().getOid().equals(component.getOwnerOid()) ))
     {
       view.setRemovable(true);
     }

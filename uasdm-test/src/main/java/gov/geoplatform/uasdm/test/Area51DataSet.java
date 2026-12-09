@@ -26,6 +26,7 @@ import gov.geoplatform.uasdm.graph.SensorType;
 import gov.geoplatform.uasdm.graph.WaveLength;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.ProcessConfiguration.ProcessType;
+import net.geoprism.rbac.RoleConstants;
 
 public class Area51DataSet extends TestDataSet
 {
@@ -35,6 +36,12 @@ public class Area51DataSet extends TestDataSet
   public static final String               POINT_AREA_51         = "Point(1.5 1.5)";
 
   public static final TestUserInfo         USER_ADMIN            = new TestUserInfo(TEST_DATA_KEY + "_" + "admin", "admin", "admin@area51.com", new String[] { RoleDAO.ADMIN_ROLE });
+
+  /**
+   * A user with the field worker role and not the admin role, for testing
+   * access control: admins bypass it.
+   */
+  public static final TestUserInfo         USER_STANDARD         = new TestUserInfo(TEST_DATA_KEY + "_" + "standard", "standard", "standard@area51.com", new String[] { RoleConstants.DASHBOARD_BUILDER });
 
   public static final TestOrganizationInfo ORGANIZATION          = new TestOrganizationInfo("OSMRE", "OSMRE");
 
@@ -72,6 +79,7 @@ public class Area51DataSet extends TestDataSet
     managedOrganizations.add(ORGANIZATION);
 
     managedUsers.add(USER_ADMIN);
+    managedUsers.add(USER_STANDARD);
 
     managedSensors.add(SENSOR);
     managedSensors.add(SENSOR_MULTISPECTRAL);

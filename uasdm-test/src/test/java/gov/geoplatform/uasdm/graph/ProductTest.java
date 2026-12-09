@@ -31,6 +31,7 @@ import org.mockito.Mockito;
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.Area51DataTest;
+import gov.geoplatform.uasdm.bus.UasComponentDeleteException;
 import gov.geoplatform.uasdm.bus.CollectionReport;
 import gov.geoplatform.uasdm.cog.TiTillerProxy.BBoxView;
 import gov.geoplatform.uasdm.facade.RemoteFileFacade;
@@ -42,6 +43,8 @@ import gov.geoplatform.uasdm.model.StacItem.Properties;
 import gov.geoplatform.uasdm.model.StacLink;
 import gov.geoplatform.uasdm.remote.RemoteFileObject;
 import gov.geoplatform.uasdm.test.Area51DataSet;
+import gov.geoplatform.uasdm.test.TestDataSet;
+import gov.geoplatform.uasdm.test.TestUserInfo;
 import gov.geoplatform.uasdm.view.SiteObject;
 
 public class ProductTest extends Area51DataTest
@@ -154,6 +157,80 @@ public class ProductTest extends Area51DataTest
     // Assert.assertNull(report.getProduct());
 
     product = null;
+  }
+
+  @Test
+  public void testDeleteWithoutOwner()
+  {
+    // The test collection has no owner, so only an admin may delete its
+    // products
+    TestDataSet.executeRequestAsUser(Area51DataSet.USER_STANDARD, () -> {
+      Product product = Product.get(this.product.getOid());
+
+      Assert.assertNull(product.getComponent().getOwnerOid());
+
+      try
+      {
+        product.delete();
+
+        Assert.fail("A user deleted a product of a component without an owner");
+      }
+      catch (UasComponentDeleteException e)
+      {
+        // Expected
+      }
+    });
+
+    Assert.assertNotNull(getProduct(this.product.getOid()));
+  }
+
+  @Test
+  public void testDeleteByOtherUser()
+  {
+    setCollectionOwner(Area51DataSet.USER_ADMIN);
+
+    TestDataSet.executeRequestAsUser(Area51DataSet.USER_STANDARD, () -> {
+      try
+      {
+        Product.get(this.product.getOid()).delete();
+
+        Assert.fail("A user deleted a product of a component they do not own");
+      }
+      catch (UasComponentDeleteException e)
+      {
+        // Expected
+      }
+    });
+
+    Assert.assertNotNull(getProduct(this.product.getOid()));
+  }
+
+  @Test
+  public void testDeleteByOwner()
+  {
+    setCollectionOwner(Area51DataSet.USER_STANDARD);
+
+    TestDataSet.executeRequestAsUser(Area51DataSet.USER_STANDARD, () -> {
+      Product.get(this.product.getOid()).delete();
+    });
+
+    Assert.assertNull(getProduct(this.product.getOid()));
+
+    this.product = null;
+  }
+
+  @Request
+  private static void setCollectionOwner(TestUserInfo user)
+  {
+    Collection collection = Area51DataSet.COLLECTION_FISHBED.getServerObject();
+    collection.setOwner(user.getServerObject());
+    collection.apply(false);
+  }
+
+  @Request
+  private static Product getProduct(String oid)
+  {
+    return Product.get(oid);
   }
 
   @Test
