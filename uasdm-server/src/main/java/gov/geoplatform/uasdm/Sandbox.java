@@ -26,9 +26,9 @@ import com.fasterxml.jackson.databind.ObjectReader;
 import com.runwaysdk.build.domain.PatchConfig;
 import com.runwaysdk.dataaccess.cache.globalcache.ehcache.CacheShutdown;
 
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
 import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.model.StacItem;
-import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 import gov.geoplatform.uasdm.service.business.KnowStacBusinessService;
 
 public class Sandbox

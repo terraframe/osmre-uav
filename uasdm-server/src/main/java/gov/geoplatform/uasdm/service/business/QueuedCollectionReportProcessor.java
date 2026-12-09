@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package gov.geoplatform.uasdm.processing.report;
+package gov.geoplatform.uasdm.service.business;
 
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
@@ -24,7 +24,11 @@ import java.util.concurrent.TimeUnit;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
+import gov.geoplatform.uasdm.processing.report.CollectionReportTask;
+
+@Service
 public class QueuedCollectionReportProcessor implements CollectionReportProcessor
 {
   private static final Logger                 logger = LoggerFactory.getLogger(QueuedCollectionReportProcessor.class);

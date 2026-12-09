@@ -29,13 +29,13 @@ import com.runwaysdk.dataaccess.metadata.graph.MdVertexDAO;
 import com.runwaysdk.dataaccess.transaction.Transaction;
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
 import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.CollectionMetadata;
 import gov.geoplatform.uasdm.graph.Sensor;
 import gov.geoplatform.uasdm.graph.SensorType;
 import gov.geoplatform.uasdm.model.EdgeType;
-import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 import software.amazon.awssdk.utils.StringUtils;
 
 public class MetadataFormatPatch implements Runnable

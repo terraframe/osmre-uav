@@ -37,10 +37,10 @@ import com.runwaysdk.session.SessionIF;
 
 import gov.geoplatform.uasdm.GenericException;
 import gov.geoplatform.uasdm.command.GenerateMetadataCommand;
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
 import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.JSONSerializable;
 import gov.geoplatform.uasdm.model.Page;
-import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 import net.geoprism.GeoprismUser;
 import net.geoprism.registry.Organization;
 import net.geoprism.registry.model.ServerOrganization;

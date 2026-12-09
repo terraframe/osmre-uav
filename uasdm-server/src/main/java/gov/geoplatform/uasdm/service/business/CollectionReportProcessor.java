@@ -13,7 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package gov.geoplatform.uasdm.processing.report;
+package gov.geoplatform.uasdm.service.business;
+
+import gov.geoplatform.uasdm.processing.report.CollectionReportTask;
 
 public interface CollectionReportProcessor
 {

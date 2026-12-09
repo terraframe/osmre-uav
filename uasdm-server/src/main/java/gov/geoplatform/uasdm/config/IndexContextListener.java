@@ -22,8 +22,8 @@ import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
 import gov.geoplatform.uasdm.facade.IndexFacade;
-import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 
 @Component
 public class IndexContextListener

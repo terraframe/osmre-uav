@@ -26,10 +26,10 @@ import com.runwaysdk.dataaccess.metadata.graph.MdVertexDAO;
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.bus.CollectionReport;
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
 import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Collection;
 import gov.geoplatform.uasdm.graph.UasComponent;
-import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 
 public class CollectionReportQualityPatcher implements Runnable
 {

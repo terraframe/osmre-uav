@@ -17,6 +17,8 @@ package gov.geoplatform.uasdm.processing.report;
 
 import com.runwaysdk.dataaccess.Command;
 
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
+
 public class CollectionReportTaskCommand implements Command
 {
   private CollectionReportTask task;

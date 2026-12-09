@@ -30,9 +30,9 @@ import com.runwaysdk.session.Request;
 import com.runwaysdk.system.SingleActor;
 
 import gov.geoplatform.uasdm.UserInfo;
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
 import gov.geoplatform.uasdm.facade.IndexFacade;
 import gov.geoplatform.uasdm.graph.Site;
-import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 import gov.geoplatform.uasdm.service.business.KnowStacBusinessService;
 import net.geoprism.registry.Organization;
 import net.geoprism.registry.graph.GraphOrganization;

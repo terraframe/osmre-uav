@@ -21,8 +21,8 @@ import org.slf4j.LoggerFactory;
 import com.runwaysdk.dataaccess.cache.globalcache.ehcache.CacheShutdown;
 import com.runwaysdk.session.Request;
 
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
 import gov.geoplatform.uasdm.facade.IndexFacade;
-import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
 
 public class ResetStacIndexPatch implements Runnable
 {

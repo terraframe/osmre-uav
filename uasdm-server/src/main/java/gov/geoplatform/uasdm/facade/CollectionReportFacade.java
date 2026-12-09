@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package gov.geoplatform.uasdm.processing.report;
+package gov.geoplatform.uasdm.facade;
 
 import com.runwaysdk.dataaccess.Command;
 
@@ -26,26 +26,33 @@ import gov.geoplatform.uasdm.graph.UasComponent;
 import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.DocumentIF;
 import gov.geoplatform.uasdm.model.UasComponentIF;
+import gov.geoplatform.uasdm.processing.report.CollectionReportTask;
+import gov.geoplatform.uasdm.processing.report.CollectionReportTaskCommand;
 import gov.geoplatform.uasdm.processing.report.CollectionReportTask.Type;
+import gov.geoplatform.uasdm.service.business.CollectionReportProcessor;
 import net.geoprism.account.GeoprismActorIF;
+import net.geoprism.spring.core.ApplicationContextHolder;
 
 public class CollectionReportFacade
 {
-  private static CollectionReportProcessor processor = new QueuedCollectionReportProcessor();
+  public static CollectionReportProcessor getService()
+  {
+    return ApplicationContextHolder.getBean(CollectionReportProcessor.class);
+  }
 
   public static void finish()
   {
-    processor.finish();
+    getService().finish();
   }
 
   public static void shutdown()
   {
-    processor.shutdown();
+    getService().shutdown();
   }
 
   public static void process(CollectionReportTask task)
   {
-    processor.process(task);
+    getService().process(task);
   }
 
   public static Command update(UasComponentIF component)

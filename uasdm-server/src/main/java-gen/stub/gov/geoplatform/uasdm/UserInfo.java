@@ -37,7 +37,7 @@ import com.runwaysdk.query.QueryFactory;
 import com.runwaysdk.system.SingleActor;
 
 import gov.geoplatform.uasdm.bus.Bureau;
-import gov.geoplatform.uasdm.processing.report.CollectionReportFacade;
+import gov.geoplatform.uasdm.facade.CollectionReportFacade;
 import net.geoprism.GeoprismUser;
 import net.geoprism.account.ExternalProfile;
 import net.geoprism.account.ExternalProfileQuery;
