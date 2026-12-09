@@ -31,13 +31,13 @@ import com.runwaysdk.session.Session;
 
 import gov.geoplatform.uasdm.DevProperties;
 import gov.geoplatform.uasdm.facade.ODMFacade;
+import gov.geoplatform.uasdm.facade.RemoteFileFacade;
 import gov.geoplatform.uasdm.graph.ODMRun;
 import gov.geoplatform.uasdm.model.AbstractWorkflowTaskIF;
 import gov.geoplatform.uasdm.model.CollectionIF;
 import gov.geoplatform.uasdm.model.ImageryComponent;
 import gov.geoplatform.uasdm.model.ProductIF;
 import gov.geoplatform.uasdm.processing.ODMZipPostProcessor;
-import gov.geoplatform.uasdm.remote.s3.S3RemoteFileService;
 import gov.geoplatform.uasdm.ws.GlobalNotificationMessage;
 import gov.geoplatform.uasdm.ws.MessageType;
 import gov.geoplatform.uasdm.ws.NotificationFacade;
@@ -212,13 +212,11 @@ public class ODMTaskProcessor
    */
   public static void removeOdmWorkerAllZip(String uuid)
   {
-    S3RemoteFileService s3 = new S3RemoteFileService();
-    
     String key = uuid + "/all.zip";
-    
-    if (s3.objectExists(key))
+
+    if (RemoteFileFacade.objectExists(key))
     {
-      s3.deleteObject(key);
+      RemoteFileFacade.deleteObject(key);
     }
   }
 
