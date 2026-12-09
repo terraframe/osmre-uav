@@ -41,6 +41,7 @@ import org.mockito.Mockito;
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.Area51DataTest;
+import gov.geoplatform.uasdm.DevProperties;
 import gov.geoplatform.uasdm.GenericException;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.TaskActionType;
 import gov.geoplatform.uasdm.bus.WorkflowAction;
@@ -64,6 +65,10 @@ import net.geoprism.spring.core.ApplicationContextHolder;
  * The test context's email service only logs, so {@link ApplicationContextHolder}
  * is mocked for the test thread to return a mock email service, to check which
  * emails are sent.
+ *
+ * {@link DevProperties#isLocalODM()} is also mocked for the test thread, so
+ * the upload tests download the results from the mocked ODM service whatever
+ * dev.isLocalODM is set to in the environment's envcfg.properties.
  */
 public class ODMTaskProcessorTest extends Area51DataTest
 {
@@ -76,6 +81,8 @@ public class ODMTaskProcessorTest extends Area51DataTest
   private EmailBusinessServiceIF             email;
 
   private MockedStatic<ApplicationContextHolder> context;
+
+  private MockedStatic<DevProperties>        devProperties;
 
   private final List<ODMProcessingTask>      tasks             = new ArrayList<>();
 
@@ -94,6 +101,11 @@ public class ODMTaskProcessorTest extends Area51DataTest
 
     this.context = Mockito.mockStatic(ApplicationContextHolder.class, Answers.CALLS_REAL_METHODS);
     this.context.when(() -> ApplicationContextHolder.getBean(EmailBusinessServiceIF.class)).thenReturn(this.email);
+
+    // Otherwise the all.zip is downloaded from S3 when dev.isLocalODM is not
+    // set to true, and the mocked S3 service returns no file for it
+    this.devProperties = Mockito.mockStatic(DevProperties.class, Answers.CALLS_REAL_METHODS);
+    this.devProperties.when(DevProperties::isLocalODM).thenReturn(true);
   }
 
   @Override
@@ -102,6 +114,7 @@ public class ODMTaskProcessorTest extends Area51DataTest
   public void tearDown()
   {
     this.context.close();
+    this.devProperties.close();
 
     for (ODMUploadTaskIF task : this.uploadTasks)
     {
