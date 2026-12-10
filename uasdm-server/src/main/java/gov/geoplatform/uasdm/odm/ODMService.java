@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Queue;
-import java.util.stream.Collectors;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.http.NameValuePair;
@@ -175,7 +174,7 @@ public class ODMService implements ODMServiceIF
             continue;
 
           if (Product.GEO_LOCATION_FILE.equals(res.getName()))
-            res = ODMGeoLocationProcessConverter.convert(payload.getImageNames().stream().map(n -> n.toLowerCase()).collect(Collectors.toSet()), res, task);
+            res = ODMGeoLocationProcessConverter.convert(payload.getImageNames(), res, task);
 
           ODMResponse uploadResp = this.taskNewUpload(uuid, res);
 

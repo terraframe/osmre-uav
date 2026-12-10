@@ -51,8 +51,10 @@ public class ODMGeoLocationProcessConverter
 {
   public static ApplicationFileResource convert(Set<String> colImageNames, ApplicationFileResource res, AbstractWorkflowTask task)
   {
+    // Names which only differ by case can't be told apart in the geo-location
+    // file, so the first one wins
     Map<String, String> collectionNamesByLowercase = colImageNames.stream()
-      .collect(Collectors.toMap(n -> n.toLowerCase(), n -> n));
+      .collect(Collectors.toMap(n -> n.toLowerCase(), n -> n, (first, second) -> first));
 
     Set<String> geologImageNamesLowercase = new HashSet<>();
     List<String> lines = new ArrayList<>();

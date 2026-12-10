@@ -32,7 +32,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Queue;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -239,7 +238,7 @@ public class ProjectManagementService
 
           try (OutputStream ostream = new BufferedOutputStream(new FileOutputStream(zip)))
           {
-            downloadAll(this.collection, ostream, predicate, false, null, ImageryComponent.RAW);
+            downloadAll(this.collection, ostream, predicate, false, ImageryComponent.RAW);
           }
 
           task.initiate(new ArchiveFileResource(new FileResource(zip)));
@@ -524,10 +523,10 @@ public class ProjectManagementService
   {
     UasComponentIF component = ComponentFacade.getComponent(id);
 
-    this.downloadAll(component, out, null, incrementDownloadCount, null, key);
+    this.downloadAll(component, out, null, incrementDownloadCount, key);
   }
 
-  private void downloadAll(UasComponentIF component, OutputStream out, Predicate<SiteObject> predicate, boolean incrementDownloadCount, Function<String, String> nameTransform, String... keys)
+  private void downloadAll(UasComponentIF component, OutputStream out, Predicate<SiteObject> predicate, boolean incrementDownloadCount, String... keys)
   {
     List<SiteObject> items = new LinkedList<>();
 
@@ -556,11 +555,6 @@ public class ProjectManagementService
             Matcher matcher = pattern.matcher(item.getKey());
 
             String name = matcher.matches() ? matcher.group(1) : item.getName();
-
-            if (nameTransform != null)
-            {
-              name = nameTransform.apply(name);
-            }
 
             zos.putNextEntry(new ZipEntry(name));
 
@@ -596,11 +590,11 @@ public class ProjectManagementService
 
         if (format != null && format.isVideo())
         {
-          downloadAll(component, ostream, predicate, false, null, ImageryComponent.VIDEO);
+          downloadAll(component, ostream, predicate, false, ImageryComponent.VIDEO);
         }
         else
         {
-          downloadAll(component, ostream, predicate, false, (name) -> name.toLowerCase(), ImageryComponent.RAW, Imagery.DATA);
+          downloadAll(component, ostream, predicate, false, ImageryComponent.RAW, Imagery.DATA);
         }
       }
 
