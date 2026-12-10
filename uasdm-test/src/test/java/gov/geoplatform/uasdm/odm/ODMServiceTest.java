@@ -290,7 +290,33 @@ public class ODMServiceTest extends Area51DataTest
   }
 
   @Test
-  public void testOnlyImagesAndGeoLocationFileAreSent() throws Exception
+  public void testGroundControlPointFileIsSent() throws Exception
+  {
+    TestDataSet.executeRequestAsUser(Area51DataSet.USER_ADMIN, () -> {
+      WorkflowTask task = createTask();
+
+      String gcp = String.join("\n", HEADER, "-92.5 47.6 589.3 100 200 DJI_0001.JPG");
+
+      ODMProcessConfiguration configuration = new ODMProcessConfiguration("test");
+
+      Map<String, String> entries = new LinkedHashMap<>();
+      entries.put("DJI_0001.JPG", "image");
+      entries.put(Product.GCP_FILE, gcp);
+
+      service.taskNew(createArchive(entries), false, configuration, collection, task);
+
+      // The file is sent as it was uploaded, and isn't counted as an image
+      Assert.assertEquals(List.of("DJI_0001.JPG", Product.GCP_FILE), sorted(uploads.keySet()));
+      Assert.assertEquals(gcp, uploads.get(Product.GCP_FILE));
+      Assert.assertTrue(configuration.isIncludeGroundControlPointFile());
+
+      verify(service).taskNewInit(eq(collection), eq(1), eq(false), any());
+      verify(service).taskNewCommit(UUID_ODM);
+    });
+  }
+
+  @Test
+  public void testOnlyImagesAndOdmFilesAreSent() throws Exception
   {
     TestDataSet.executeRequestAsUser(Area51DataSet.USER_ADMIN, () -> {
       WorkflowTask task = createTask();
