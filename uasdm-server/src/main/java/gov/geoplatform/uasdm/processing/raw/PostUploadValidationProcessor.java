@@ -70,28 +70,29 @@ public class PostUploadValidationProcessor
       final UasComponentIF component = task.getImageryComponent().getUasComponent();
       
       if (configuration.isODM() && component instanceof Collection) {
-        Set<String> allImageNames = new HashSet<String>();
-        final Sensor sensor = ((Collection)component).getMetadata().get().getSensor();
+        final Sensor sensor = ((Collection)component).getMetadata().map(CollectionMetadata::getSensor).orElse(null);
+        final boolean hasGeologger = sensor != null && Boolean.TRUE.equals(sensor.getHasGeologger());
         final ODMProcessConfiguration odmConfig = configuration.toODM();
-        
-        if (!sensor.getHasGeologger() && !odmConfig.isIncludeGroundControlPointFile()) return;
-        
+
+        if (!hasGeologger && !odmConfig.isIncludeGroundControlPointFile()) return;
+
         // We need to calculate the full set of raw inside this collection, after the upload. We'll start with imagery that's inside the zip.
-        allImageNames = ProjectManagementService.fileNamesInArchive(archive).stream().filter(n -> !Product.GEO_LOCATION_FILE.equals(n) && !Product.GCP_FILE.equals(n)).collect(Collectors.toSet());
-        
+        Set<String> allImageNames = new HashSet<String>(ProjectManagementService.fileNamesInArchive(archive));
+
         // Now we need to check what's in S3 and merge it with what's in the archive. This is necessary because the upload could be a partial upload.
-        allImageNames = RemoteFileFacade.getSiteObjects(component, Collection.RAW, new LinkedList<SiteObject>(), null, null).getObjects().stream()
-            .filter(n -> !Product.GEO_LOCATION_FILE.equals(n) && !Product.GCP_FILE.equals(n))
-            .filter(n -> !n.getKey().toLowerCase().contains("/thumbnails/"))
+        RemoteFileFacade.getSiteObjects(component, Collection.RAW, new LinkedList<SiteObject>(), null, null).getObjects().stream()
+            .filter(so -> !so.getKey().toLowerCase().contains("/thumbnails/"))
             .map(so -> so.getName())
-            .collect(Collectors.toSet());
+            .forEach(allImageNames::add);
+
+        allImageNames.removeIf(n -> Product.GEO_LOCATION_FILE.equals(n) || Product.GCP_FILE.equals(n));
         
         // Strip unsupported extensions since they won't be uploaded to ODM anyway
         List<String> supportedExtensions = ImageryProcessingJob.getSupportedExtensions(ImageryComponent.RAW, false, false, false, configuration);
         allImageNames = allImageNames.stream().filter(n -> supportedExtensions.contains(FilenameUtils.getExtension(n).toLowerCase())).collect(Collectors.toSet());
       
         // If the sensor has a geologger, we need to validate if they upload a new geo file or if they upload new imagery, regardless of whether they checked "includes geo location file" on upload.
-        if (sensor.getHasGeologger()) {
+        if (hasGeologger) {
           if (glFile == null) {
             try {
               RemoteFileObject remoteGeo = component.download(component.getS3location() + Collection.RAW + "/" + Product.GEO_LOCATION_FILE);
@@ -139,7 +140,9 @@ public class PostUploadValidationProcessor
         if (odmConfig.isIncludeGroundControlPointFile()) {
           if (gcpFile == null)
           {
-            throw new GenericException("Could not find the specified ground control point file [" + odmConfig.getGroundControlPointFileName() + "] inside the uploaded archive.");
+            GenericException ex = new GenericException();
+            ex.setUserMessage("Could not find the specified ground control point file [" + odmConfig.getGroundControlPointFileName() + "] inside the uploaded archive.");
+            throw ex;
           }
           
           GroundControlPointFileValidator.validate(ODMProcessConfiguration.FileFormat.ODM, gcpFile, allImageNames, task);
@@ -147,7 +150,9 @@ public class PostUploadValidationProcessor
       }
     }
     catch (IOException | CsvValidationException t) {
-      throw new GenericException("Exception occurred while validating uploaded geo location or gcp file: " + RunwayException.localizeThrowable(t, Session.getCurrentLocale()));
+      GenericException ex = new GenericException(t);
+      ex.setUserMessage("Exception occurred while validating uploaded geo location or gcp file: " + RunwayException.localizeThrowable(t, Session.getCurrentLocale()));
+      throw ex;
     }
     finally {
       if (downloadedFile != null)
