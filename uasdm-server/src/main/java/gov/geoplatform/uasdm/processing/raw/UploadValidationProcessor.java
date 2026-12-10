@@ -429,11 +429,8 @@ public class UploadValidationProcessor
         }
         catch (Exception e)
         {
-          task.lock();
-          task.setStatus(WorkflowTaskStatus.ERROR.toString());
-          task.setMessage("The file [" + res.getName() + " is not a valid image file]");
-          task.apply();
-          
+          task.createAction("The file [" + res.getName() + "] is not a valid image file and will be ignored.", TaskActionType.ERROR);
+
           return false;
         }
       }

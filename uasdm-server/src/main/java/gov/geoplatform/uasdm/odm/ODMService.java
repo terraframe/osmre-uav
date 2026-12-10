@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Queue;
-import java.util.stream.Collectors;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.http.NameValuePair;
@@ -157,38 +156,56 @@ public class ODMService implements ODMServiceIF
 
         String uuid = resp.getUUID();
 
-        Queue<ApplicationFileResource> queue = new LinkedList<>();
-        queue.add(payload.getArchive());
-        while (!queue.isEmpty())
+        try
         {
-          var res = queue.poll();
-
-          if (res.hasChildren())
+          Queue<ApplicationFileResource> queue = new LinkedList<>();
+          queue.add(payload.getArchive());
+          while (!queue.isEmpty())
           {
-            for (var child : res.getChildrenFiles())
-              queue.add(child);
+            var res = queue.poll();
 
-            continue;
+            if (res.hasChildren())
+            {
+              for (var child : res.getChildrenFiles())
+                queue.add(child);
+
+              continue;
+            }
+
+            if (!Product.GEO_LOCATION_FILE.equals(res.getName()) && !payload.getImageNames().contains(res.getName()))
+              continue;
+
+            if (Product.GEO_LOCATION_FILE.equals(res.getName()))
+              res = ODMGeoLocationProcessConverter.convert(payload.getImageNames(), res, task);
+
+            ODMResponse uploadResp = this.taskNewUpload(uuid, res);
+
+            if (uploadResp.hasError() || uploadResp.getHTTPResponse().isError())
+            {
+              this.taskRemove(uuid);
+              return new HttpNewResponse(uploadResp.getHTTPResponse(), uuid, payload);
+            }
           }
 
-          if (!Product.GEO_LOCATION_FILE.equals(res.getName()) && !payload.getImageNames().contains(res.getName()))
-            continue;
+          ODMResponse commitResp = this.taskNewCommit(uuid);
 
-          if (Product.GEO_LOCATION_FILE.equals(res.getName()))
-            res = ODMGeoLocationProcessConverter.convert(payload.getImageNames().stream().map(n -> n.toLowerCase()).collect(Collectors.toSet()), res, task);
-
-          ODMResponse uploadResp = this.taskNewUpload(uuid, res);
-
-          if (uploadResp.hasError() || uploadResp.getHTTPResponse().isError())
+          return new HttpNewResponse(commitResp.getHTTPResponse(), uuid, payload);
+        }
+        catch (RuntimeException e)
+        {
+          // Don't leave a partially uploaded task on the ODM server, for
+          // example when the geo location file is invalid
+          try
           {
             this.taskRemove(uuid);
-            return new HttpNewResponse(uploadResp.getHTTPResponse(), uuid, payload);
           }
+          catch (RuntimeException ex)
+          {
+            e.addSuppressed(ex);
+          }
+
+          throw e;
         }
-
-        ODMResponse commitResp = this.taskNewCommit(uuid);
-
-        return new HttpNewResponse(commitResp.getHTTPResponse(), uuid, payload);
       }
       else
       {

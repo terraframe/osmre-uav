@@ -1,43 +1,32 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.graph;
 
-import java.util.Date;
 import java.util.List;
 
-import org.junit.After;
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 
-import com.runwaysdk.business.graph.GraphQuery;
-import com.runwaysdk.business.graph.VertexObject;
 import com.runwaysdk.session.Request;
 
-import gov.geoplatform.uasdm.Area51DataTest;
-import gov.geoplatform.uasdm.mock.MockRegistryConnectionBuilder;
+import gov.geoplatform.uasdm.AbstractLabelPropertyGraphTest;
 import gov.geoplatform.uasdm.test.Area51DataSet;
-import gov.geoplatform.uasdm.test.TestDataSet;
 import gov.geoplatform.uasdm.view.CollectionCriteria;
 import gov.geoplatform.uasdm.view.CollectionCriteria.Condition;
 import gov.geoplatform.uasdm.view.ComponentProductDTO;
-import net.geoprism.graph.LabeledPropertyGraphSynchronization;
-import net.geoprism.registry.lpg.adapter.RegistryConnectorFactory;
-import net.geoprism.registry.service.business.LabeledPropertyGraphSynchronizationBusinessServiceIF;
 
 /**
  * Tests {@link Product#getProducts(CollectionCriteria)}, which lists the
@@ -46,98 +35,13 @@ import net.geoprism.registry.service.business.LabeledPropertyGraphSynchronizatio
  * LabeledPropertyGraphTest does. The synchronization links the location to the
  * Area51 site.
  */
-public class ProductCriteriaTest extends Area51DataTest
+public class ProductCriteriaTest extends AbstractLabelPropertyGraphTest
 {
-  @Autowired
-  private LabeledPropertyGraphSynchronizationBusinessServiceIF service;
-
-  private LabeledPropertyGraphSynchronization                  synchronization;
-
-  /**
-   * The uid of the location the site is linked to
-   */
-  private String                                               uid;
-
-  @Override
-  @Before
-  @Request
-  public void setUp()
-  {
-    super.setUp();
-
-    RegistryConnectorFactory.setBuilder(new MockRegistryConnectionBuilder());
-
-    // The synchronization needs a user session
-    this.execute(() -> {
-      LabeledPropertyGraphSynchronization synchronization = new LabeledPropertyGraphSynchronization();
-      synchronization.setUrl("https://localhost:8443/georegistry/");
-      synchronization.setRemoteType("TEST");
-      synchronization.getDisplayLabel().setValue("Test");
-      synchronization.setRemoteEntry("TEST");
-      synchronization.setForDate(new Date());
-      synchronization.setRemoteVersion("TEST");
-      synchronization.setVersionNumber(0);
-      synchronization.apply();
-
-      this.synchronization = synchronization;
-
-      this.service.execute(synchronization);
-
-      SynchronizationEdge edge = SynchronizationEdge.get(synchronization.getVersion());
-
-      List<VertexObject> locations = new GraphQuery<VertexObject>("SELECT EXPAND(out) FROM " + edge.getGraphEdge().getDbClassName()).getResults();
-
-      Assert.assertEquals(1, locations.size());
-
-      this.uid = locations.get(0).getObjectValue("uid");
-    });
-  }
-
-  /**
-   * Not a request itself: the synchronization is deleted in its own session
-   * request before the test data is torn down
-   */
-  @Override
-  @After
-  public void tearDown()
-  {
-    if (this.synchronization != null)
-    {
-      String oid = this.synchronization.getOid();
-
-      // The synchronization takes long enough for the session to expire
-      testData.logOut();
-      testData.logIn();
-
-      this.execute(() -> {
-        this.service.delete(LabeledPropertyGraphSynchronization.get(oid));
-      });
-    }
-
-    super.tearDown();
-  }
-
-  private void execute(TestDataSet.RequestExecutor executor)
-  {
-    try
-    {
-      testData.execute(executor);
-    }
-    catch (RuntimeException e)
-    {
-      throw e;
-    }
-    catch (Exception e)
-    {
-      throw new RuntimeException(e);
-    }
-  }
-
   private CollectionCriteria criteria(String sortField)
   {
     CollectionCriteria criteria = new CollectionCriteria();
-    criteria.setHierarchy(this.synchronization.getOid());
-    criteria.setUid(this.uid);
+    criteria.setHierarchy(synchronization.getOid());
+    criteria.setUid(uid);
     criteria.setSortField(sortField);
     criteria.setSortOrder("ASC");
 
@@ -211,7 +115,16 @@ public class ProductCriteriaTest extends Area51DataTest
     collection.setIsPrivate(true);
     collection.apply(false);
 
-    // Without a session only public collections are listed
-    Assert.assertEquals(0, Product.getProducts(this.criteria("name")).size());
+    try
+    {
+
+      // Without a session only public collections are listed
+      Assert.assertEquals(0, Product.getProducts(this.criteria("name")).size());
+    }
+    finally
+    {
+      collection.setIsPrivate(false);
+      collection.apply(false);
+    }
   }
 }
