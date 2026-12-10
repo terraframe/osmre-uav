@@ -33,6 +33,7 @@ import com.runwaysdk.resource.ApplicationFileResource;
 import com.runwaysdk.resource.FileResource;
 import com.runwaysdk.resource.ResourceException;
 
+import gov.geoplatform.uasdm.GenericException;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.TaskActionType;
 import gov.geoplatform.uasdm.resource.LoggingCloseableFile;
@@ -44,7 +45,7 @@ import gov.geoplatform.uasdm.resource.LoggingCloseableFile;
  *
  * This class will loop through all items in the geolog file and validate them against what's in the
  * collection. If one is referenced in the geolog that doesn't exist in collection, log a WARNING. If
- * an image exists in the collection but not the geolog file, throw an error. Convert all filename
+ * an image exists in the collection but not the geolog file, log a WARNING. Convert all filename
  * case to match the image filename.
  */
 public class ODMGeoLocationProcessConverter
@@ -153,15 +154,14 @@ public class ODMGeoLocationProcessConverter
       {
         if (!geologImageNamesLowercase.contains(lowercaseName))
         {
-          task.createAction("Image [" + collectionNamesByLowercase.get(lowercaseName) + "] exists in the collection but is not referenced in the geo-location file.", TaskActionType.ERROR);
-          hasError = true;
+          task.createAction("Image [" + collectionNamesByLowercase.get(lowercaseName) + "] exists in the collection but is not referenced in the geo-location file.", TaskActionType.WARNING);
         }
       }
 
-//      if (hasError)
-//      {
-//        throw new RuntimeException("Geo-location file is invalid and cannot be sent to ODM. Upload a new geolocation file and try processsing again. View messages for more information.");
-//      }
+      if (hasError)
+      {
+        throw new GenericException("Geo-location file is invalid and cannot be sent to ODM. Upload a new geolocation file and try processing again. View messages for more information.");
+      }
 
       File parent = Files.createTempDirectory(res.getName()).toFile();
 

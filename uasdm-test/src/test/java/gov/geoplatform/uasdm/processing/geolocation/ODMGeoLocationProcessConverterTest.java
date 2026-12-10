@@ -37,6 +37,7 @@ import com.runwaysdk.resource.FileResource;
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.Area51DataTest;
+import gov.geoplatform.uasdm.GenericException;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.TaskActionType;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.WorkflowTaskStatus;
 import gov.geoplatform.uasdm.bus.WorkflowAction;
@@ -165,7 +166,7 @@ public class ODMGeoLocationProcessConverterTest extends Area51DataTest
   }
 
   @Test
-  public void testUnreferencedImageIsAnError() throws Exception
+  public void testUnreferencedImageIsAWarning() throws Exception
   {
     TestDataSet.executeRequestAsUser(Area51DataSet.USER_ADMIN, () -> {
       WorkflowTask task = createTask();
@@ -176,7 +177,7 @@ public class ODMGeoLocationProcessConverterTest extends Area51DataTest
       List<String> lines = convert(Set.of("a.jpg", "B.jpg"), geo, task);
 
       Assert.assertEquals(List.of(HEADER, "a.jpg -92.5 47.6 589.3"), lines);
-      Assert.assertEquals(List.of("Image [B.jpg] exists in the collection but is not referenced in the geo-location file."), getActions(task, TaskActionType.ERROR));
+      Assert.assertEquals(List.of("Image [B.jpg] exists in the collection but is not referenced in the geo-location file."), getActions(task, TaskActionType.WARNING));
     });
   }
 
@@ -192,10 +193,18 @@ public class ODMGeoLocationProcessConverterTest extends Area51DataTest
           "c.jpg -92.7 47.8 high", //
           "d.jpg -92.8 47.9 591.0 1 2 3 4 5 6 ignored");
 
-      List<String> lines = convert(Set.of("a.jpg", "b.jpg", "c.jpg", "d.jpg"), geo, task);
+      try
+      {
+        convert(Set.of("a.jpg", "b.jpg", "c.jpg", "d.jpg"), geo, task);
 
-      Assert.assertEquals(5, lines.size());
+        Assert.fail("Expected a GenericException");
+      }
+      catch (GenericException e)
+      {
+        Assert.assertTrue(e.getUserMessage(), e.getUserMessage().startsWith("Geo-location file is invalid and cannot be sent to ODM."));
+      }
 
+      // Every invalid value is reported before the exception is thrown.
       // Values past the ninth column aren't checked
       Assert.assertEquals(List.of( //
           "Geo-location file line [2] contains a non-numeric longitude.", //

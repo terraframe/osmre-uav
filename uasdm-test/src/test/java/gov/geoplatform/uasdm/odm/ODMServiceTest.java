@@ -54,6 +54,7 @@ import com.runwaysdk.resource.FileResource;
 import com.runwaysdk.session.Request;
 
 import gov.geoplatform.uasdm.Area51DataTest;
+import gov.geoplatform.uasdm.GenericException;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.TaskActionType;
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask.WorkflowTaskStatus;
 import gov.geoplatform.uasdm.bus.WorkflowAction;
@@ -249,8 +250,42 @@ public class ODMServiceTest extends Area51DataTest
           "DJI_0001.JPG -92.5 47.6 589.3", //
           "dji_0009.jpg -92.6 47.7 590.1"), getGeoLocationLines());
 
-      Assert.assertEquals(List.of("Geo-location file line [3] references image [dji_0009.jpg] but it does not exist in the collection."), getActions(task, TaskActionType.WARNING));
-      Assert.assertEquals(List.of("Image [DJI_0002.JPG] exists in the collection but is not referenced in the geo-location file."), getActions(task, TaskActionType.ERROR));
+      Assert.assertEquals(List.of( //
+          "Geo-location file line [3] references image [dji_0009.jpg] but it does not exist in the collection.", //
+          "Image [DJI_0002.JPG] exists in the collection but is not referenced in the geo-location file."), sorted(getActions(task, TaskActionType.WARNING)));
+      Assert.assertTrue(getActions(task, TaskActionType.ERROR).isEmpty());
+    });
+  }
+
+  @Test
+  public void testInvalidGeoLocationFileRemovesTask() throws Exception
+  {
+    TestDataSet.executeRequestAsUser(Area51DataSet.USER_ADMIN, () -> {
+      WorkflowTask task = createTask();
+      doReturn(null).when(service).taskRemove(anyString());
+
+      Map<String, String> entries = new LinkedHashMap<>();
+      entries.put("DJI_0001.JPG", "image");
+      entries.put(Product.GEO_LOCATION_FILE, String.join("\n", HEADER, "DJI_0001.JPG west 47.6 589.3"));
+
+      try
+      {
+        service.taskNew(createArchive(entries), false, new ODMProcessConfiguration("test"), collection, task);
+
+        Assert.fail("Expected a GenericException");
+      }
+      catch (GenericException e)
+      {
+        Assert.assertTrue(e.getUserMessage(), e.getUserMessage().startsWith("Geo-location file is invalid and cannot be sent to ODM."));
+      }
+
+      // The task created on the ODM server is removed, and the invalid file
+      // is never sent
+      verify(service).taskRemove(UUID_ODM);
+      verify(service, never()).taskNewCommit(anyString());
+      Assert.assertFalse(uploads.containsKey(Product.GEO_LOCATION_FILE));
+
+      Assert.assertEquals(List.of("Geo-location file line [2] contains a non-numeric longitude."), getActions(task, TaskActionType.ERROR));
     });
   }
 
