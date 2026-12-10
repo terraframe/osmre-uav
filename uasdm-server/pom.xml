@@ -29,6 +29,12 @@
   <name>UASDM Server</name>
   <description>The back-end database server for the uasdm project</description>
 
+  <properties>
+    <jackson.version>2.21.4</jackson.version>
+    <!-- Since 2.20, jackson-annotations is versioned without a patch number -->
+    <jackson.annotations.version>2.21</jackson.annotations.version>
+  </properties>
+
   <repositories>
     <repository>
       <id>central</id>
@@ -290,17 +296,17 @@
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-core</artifactId>
-      <version>2.21.2</version>
+      <version>${jackson.version}</version>
     </dependency>    
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-annotations</artifactId>
-      <version>2.21</version>
+      <version>${jackson.annotations.version}</version>
     </dependency>    
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
-      <version>2.21.2</version>
+      <version>${jackson.version}</version>
     </dependency>   
     
     <!-- https://mvnrepository.com/artifact/org.apache.zookeeper/zookeeper -->

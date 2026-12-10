@@ -1,25 +1,23 @@
 /**
  * Copyright 2020 The Department of Interior
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  */
 package gov.geoplatform.uasdm.service;
 
-import java.util.Date;
 import java.util.List;
 
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -30,104 +28,56 @@ import com.runwaysdk.session.Request;
 import com.runwaysdk.system.metadata.MdEdge;
 import com.runwaysdk.system.metadata.MdVertex;
 
-import gov.geoplatform.uasdm.Area51DataTest;
+import gov.geoplatform.uasdm.AbstractLabelPropertyGraphTest;
 import gov.geoplatform.uasdm.graph.SynchronizationEdge;
-import gov.geoplatform.uasdm.mock.MockRegistryConnectionBuilder;
 import net.geoprism.graph.GeoObjectTypeSnapshot;
 import net.geoprism.graph.GraphTypeSnapshot;
-import net.geoprism.graph.HierarchyTypeSnapshot;
-import net.geoprism.graph.LabeledPropertyGraphSynchronization;
 import net.geoprism.graph.LabeledPropertyGraphTypeVersion;
-import net.geoprism.registry.lpg.adapter.RegistryConnectorFactory;
-import net.geoprism.registry.lpg.adapter.RegistryConnectorIF;
-import net.geoprism.registry.service.business.LabeledPropertyGraphSynchronizationBusinessServiceIF;
 import net.geoprism.registry.service.business.LabeledPropertyGraphTypeVersionBusinessServiceIF;
 
-public class LabeledPropertyGraphTest extends Area51DataTest
+public class LabeledPropertyGraphTest extends AbstractLabelPropertyGraphTest
 {
   @Autowired
-  private LabeledPropertyGraphSynchronizationBusinessServiceIF service;
-
-  @Autowired
-  private LabeledPropertyGraphTypeVersionBusinessServiceIF     vService;
-
-  @Before
-  @Request
-  public void setUp()
-  {
-    testData.setUpInstanceData();
-
-    testData.logIn();
-  }
+  private LabeledPropertyGraphTypeVersionBusinessServiceIF vService;
 
   @Test
   @Request
   public void testSynchronization() throws Exception
   {
-    // https://localhost:8444/georegistry/
-    testData.execute(() -> {
-      String url = "https://localhost:8443/georegistry/";
+    LabeledPropertyGraphTypeVersion version = synchronization.getVersion();
 
-      RegistryConnectorFactory.setBuilder(new MockRegistryConnectionBuilder());
+    List<GeoObjectTypeSnapshot> vertices = this.vService.getTypes(version);
 
-      try (RegistryConnectorIF connector = RegistryConnectorFactory.getConnector(url))
-      {
-        LabeledPropertyGraphSynchronization synchronization = new LabeledPropertyGraphSynchronization();
-        synchronization.setUrl(url);
-        synchronization.setRemoteType("TEST");
-        synchronization.getDisplayLabel().setValue("Test");
-        synchronization.setRemoteEntry("TEST");
-        synchronization.setForDate(new Date());
-        synchronization.setRemoteVersion("TEST");
-        synchronization.setVersionNumber(0);
-        synchronization.apply();
+    Assert.assertEquals(11, vertices.size());
 
-        try
-        {
-          this.service.execute(synchronization);
+    List<GraphTypeSnapshot> edges = this.vService.getGraphSnapshots(version);
 
-          LabeledPropertyGraphTypeVersion version = synchronization.getVersion();
+    Assert.assertEquals(1, edges.size());
 
-          List<GeoObjectTypeSnapshot> vertices = this.vService.getTypes(version);
+    // Test that the database instance is populated
+    GeoObjectTypeSnapshot graphVertex = vertices.get(0);
+    MdVertex mdVertex = graphVertex.getGraphMdVertex();
 
-          Assert.assertEquals(11, vertices.size());
+    GraphTypeSnapshot graphEdge = edges.get(0);
+    MdEdge mdEdge = graphEdge.getGraphMdEdge();
 
-          List<GraphTypeSnapshot> edges = this.vService.getGraphSnapshots(version);
+    List<VertexObject> results = new GraphQuery<VertexObject>("SELECT FROM " + mdVertex.getDbClassName()).getResults();
 
-          Assert.assertEquals(1, edges.size());
+    Assert.assertEquals(13, results.size());
 
-          // Test that the database instance is populated
-          GeoObjectTypeSnapshot graphVertex = vertices.get(0);
-          MdVertex mdVertex = graphVertex.getGraphMdVertex();
+    VertexObject result = results.get(0);
 
-          GraphTypeSnapshot graphEdge = edges.get(0);
-          MdEdge mdEdge = graphEdge.getGraphMdEdge();
+    List<VertexObject> children = result.getChildren(mdEdge.definesType(), VertexObject.class);
 
-          List<VertexObject> results = new GraphQuery<VertexObject>("SELECT FROM " + mdVertex.getDbClassName()).getResults();
+    Assert.assertEquals(2, children.size());
 
-          Assert.assertEquals(13, results.size());
+    SynchronizationEdge edge = SynchronizationEdge.get(version);
 
-          VertexObject result = results.get(0);
+    Assert.assertNotNull(edge);
 
-          List<VertexObject> children = result.getChildren(mdEdge.definesType(), VertexObject.class);
+    List<EdgeObject> siteEdges = new GraphQuery<EdgeObject>("SELECT FROM " + edge.getGraphEdge().getDbClassName()).getResults();
 
-          Assert.assertEquals(2, children.size());
-
-          SynchronizationEdge edge = SynchronizationEdge.get(version);
-
-          Assert.assertNotNull(edge);
-
-          List<EdgeObject> siteEdges = new GraphQuery<EdgeObject>("SELECT FROM " + edge.getGraphEdge().getDbClassName()).getResults();
-
-          Assert.assertEquals(1, siteEdges.size());
-        }
-        finally
-        {
-          this.service.delete(synchronization);
-        }
-      }
-    });
-
+    Assert.assertEquals(1, siteEdges.size());
   }
 
 }
