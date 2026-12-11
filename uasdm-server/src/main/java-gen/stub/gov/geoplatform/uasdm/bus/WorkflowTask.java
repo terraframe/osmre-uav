@@ -353,7 +353,8 @@ public class WorkflowTask extends WorkflowTaskBase implements ImageryWorkflowTas
 
     List<String> components = new LinkedList<String>();
 
-    try (OIterator<ValueObject> iterator = vQuery.getIterator(pageSize, pageNumber))
+    // The paging, if any, is already applied by restrictRows above
+    try (OIterator<ValueObject> iterator = vQuery.getIterator())
     {
       while (iterator.hasNext())
       {

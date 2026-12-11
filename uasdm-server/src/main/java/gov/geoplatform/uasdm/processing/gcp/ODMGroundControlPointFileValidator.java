@@ -51,8 +51,10 @@ public class ODMGroundControlPointFileValidator extends GroundControlPointFileVa
                     if (!line.strip().equals("EPSG:4326")) {
                         results.addError("First line must be 'EPSG:4326'");
                     }
-                } else {
-                    String[] vals = line.split("\\s+");
+                } else if (!line.isBlank()) {
+                    // Blank lines are skipped, and leading whitespace would
+                    // otherwise produce an empty first value
+                    String[] vals = line.strip().split("\\s+");
 
                     if (vals.length < 6) {
                         results.addError("Line [" + num + "] must contain at least six values.");
@@ -102,6 +104,11 @@ public class ODMGroundControlPointFileValidator extends GroundControlPointFileVa
                 }
 
                 num++;
+            }
+
+            // An empty file has no header
+            if (num == 1) {
+                results.addError("First line must be 'EPSG:4326'");
             }
         } catch (GroundControlPointFileInvalidFormatException e) {
             throw e;

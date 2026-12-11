@@ -172,7 +172,9 @@ public class ODMService implements ODMServiceIF
               continue;
             }
 
-            if (!Product.GEO_LOCATION_FILE.equals(res.getName()) && !payload.getImageNames().contains(res.getName()))
+            // Only the images, the geo location file and the ground control
+            // point file are sent to ODM
+            if (!Product.GEO_LOCATION_FILE.equals(res.getName()) && !Product.GCP_FILE.equals(res.getName()) && !payload.getImageNames().contains(res.getName()))
               continue;
 
             if (Product.GEO_LOCATION_FILE.equals(res.getName()))

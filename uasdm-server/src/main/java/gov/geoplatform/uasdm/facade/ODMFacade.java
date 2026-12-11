@@ -141,7 +141,6 @@ public class ODMFacade
     }
   }
 
-  @SuppressWarnings("resource")
   private static ODMProcessingPayload filterArchive(ArchiveFileResource archive, ODMProcessConfiguration configuration) throws IOException, CsvValidationException
   {
     List<String> extensions = ImageryProcessingJob.getSupportedExtensions(ImageryComponent.RAW, false, false, false, configuration);
