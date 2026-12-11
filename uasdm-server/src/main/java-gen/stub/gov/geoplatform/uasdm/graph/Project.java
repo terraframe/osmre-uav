@@ -22,7 +22,6 @@ import java.util.List;
 
 import com.runwaysdk.dataaccess.MdEdgeDAOIF;
 import com.runwaysdk.dataaccess.metadata.graph.MdEdgeDAO;
-import com.runwaysdk.system.metadata.MdBusiness;
 
 import gov.geoplatform.uasdm.bus.AbstractWorkflowTask;
 import gov.geoplatform.uasdm.model.EdgeType;
@@ -75,32 +74,6 @@ public class Project extends ProjectBase implements ProjectIF, ImageryComponent
     attributes.add(AttributeType.create(this.getMdAttributeDAO(Project.PROJECTTYPE)));
 
     return attributes;
-  }
-
-  /**
-   * Create the child of the given type.
-   * 
-   * @param return
-   *          the child of the given type. It assumes the type is valid. It is
-   *          the type name of the Runway {@link MdBusiness}.
-   * 
-   * @return a new {@link UasComponent} of the correct type.
-   */
-  @Override
-  public UasComponent createChild(String typeName)
-  {
-    MdBusiness imageryMdBusiness = MdBusiness.getMdBusiness(Imagery.CLASS);
-
-    if (typeName != null && typeName.equals(imageryMdBusiness.getTypeName()))
-    {
-      // return this.createImagery();
-      return null;
-    }
-    else
-    {
-      return this.createDefaultChild();
-    }
-
   }
 
   @Override
